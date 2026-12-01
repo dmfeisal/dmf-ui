@@ -1,6 +1,6 @@
 # DMF UI roadmap
 
-Recorded 12 November 2026. This is the single place for direction and sequencing. Milestone reports (M1–M6, React alpha) remain the evidence for what each stage shipped; this page links to them instead of repeating them. Nothing here promises a date, a stable API or publication.
+Updated 1 December 2026 (first recorded 12 November 2026). This is the single place for direction and sequencing. Milestone reports (M1–M6, React alpha) remain the evidence for what each stage shipped; this page links to them instead of repeating them. Nothing here promises a date, a stable API or publication.
 
 ## Purpose
 
@@ -25,16 +25,16 @@ The brand registry is `contracts/brands.json`; token source is `tokens/design.to
 
 - Astro package `dmf-ui@0.7.1`, framework-neutral `@dmf-ui/core@0.1.0` and `@dmf-ui/react@0.2.0-alpha.0`, all private and experimental. React depends on core, not on the Astro package. dmf-web runs the recorded 0.7.0 archive.
 - 80 Astro families, Authentication and discovery Blocks, 15 React families. Counts come from `contracts/catalog.json`.
+- Done: Astro shadcn/ui parity audit ([M15](DMF-UI-M15.md)) and parity fixes in six batches ([M16](DMF-UI-M16.md)). The Astro parity record has no gaps. The static React parity record has no gaps either: React Select is now a custom listbox ([React parity record](DMF-UI-M17.md), a report labelled M17 that is not the roadmap's M17).
 - Done: foundations ([M1](DMF-UI-M1.md)), portable tokens in 0.3.0 ([tokens](DMF-UI-TOKENS.md)), Blocks ([M4](DMF-UI-M4-BLOCKS.md)), documentation and production quality ([M5](DMF-UI-M5.md)), React alpha ([notes](DMF-UI-0.5.0-REACT-ALPHA-RELEASE-NOTES.md)), Authentication Blocks ([M6.1](DMF-UI-M6.md), [M6.2](DMF-UI-M6-2-RESET.md), [M6.3](DMF-UI-M6-3-OTP.md)), Nova profile ([Nova](DMF-UI-NOVA.md)), 0.5.0 release, release records and the [new-brand guide](DMF-UI-NEW-BRAND.md) ([M7](DMF-UI-M7.md)), preset showcase pages in dmf-web ([M8](DMF-UI-M8.md)), shared core for React ([M9](DMF-UI-M9.md)), preset completeness from recorded sources ([M10](DMF-UI-M10.md)), docs site performance ([M11](DMF-UI-M11.md)), the 0.7.0 release (M12), the docs browser suite in CI ([M13](DMF-UI-M13.md)).
 - Every archive given to dmf-web has a record in `releases/`. See `releases/README.md`.
 - The 26 docs browser scenarios run in CI (`DMF UI browser`, 4 shards, about 2 min 20 s wall clock). The check stays non-blocking until 27 November 2026. After that, if it has had no flaky failures, the owner makes it required in the repository settings.
 - 0.7.1 packs the shipped-file fixes made since 0.7.0 (Tabs, EmptyState and Button reflow) and drops the upstream name from example copy.
 
-## Now: M14 — manual acceptance pass
+## Now
 
-Goal: check what CI cannot automate.
-
-- Safari and Firefox, including the geckodriver profile error that blocks Firefox automation.
+- **M14 — manual acceptance pass** (owner-run). Goal: check what CI cannot automate.
+  - Safari and Firefox, including the geckodriver profile error that blocks Firefox automation.
 - Real phones and tablets, password managers, and VoiceOver and NVDA, for the Authentication Blocks and the React adapter.
 - *Ships in:* nothing, or `dmf-ui` patches for bugs it finds.
 
@@ -44,27 +44,11 @@ Milestones are units of work; versions are what a consumer receives. A milestone
 
 ## Next
 
-Ready to start, in this order, after M14. First the Astro families are brought to shadcn/ui parity, so that React ports start from audited specifications instead of copying today's differences. Then React becomes a real option for future products.
+M15 (parity audit) and M16 (parity fixes) are done for Astro and listed under "Where it stands". Next is M17, the missing families, which has not started. Then the React rounds, M18 to M20.
 
 "Parity" means matching shadcn/ui's Nova specification: variants, sizes, attributes, parts and behaviour. It does not mean adopting its runtime. DMF UI keeps native elements, Data Slot and its own enhancement scripts, and adds no Radix or Base UI dependency. Natural sizing, preset rules and the CB/HUI white-label exceptions still apply.
 
-- **M15 — shadcn parity audit.** Measure the gap; change no component file. Part 1 (static audit), part 2a (rendered measurement of 95 cases), part 2b (the optimization baseline in `docs/DMF-UI-BASELINE.json`, checked by `npm run baseline:check`) and part 2c (94 compound and open-overlay parts measured in 18 families) are reported in [M15](DMF-UI-M15.md), with the ordered M16 batches.
-  - **References:** vendor each shared family's Nova source and docs from the pinned shadcn snapshot into `vendor/shadcn`. Today only Button and the Nova stylesheet are vendored. Each file keeps its text extension, the pin is recorded in `contracts/design-profile.json`, and the files stay out of the packed archive.
-  - **Parity record:** add `docs/DMF-UI-SHADCN-PARITY.json` (kept out of the packed archive), with one entry per family that both libraries have. Each entry records shadcn's value, DMF's value and a status (`match`, `intentional` with a reason, or `gap`) for:
-    - **Variants:** every `variant` value and its colours in rest, hover, focus-visible, active, disabled and `aria-invalid` states, in light and dark.
-    - **Sizes:** every size (`xs`, `sm`, `default`, `lg`, the icon sizes, and family-specific ones): height, inline and block padding, gap, radius, font size and weight, and icon size.
-    - **Attributes:** public props and their defaults, `data-slot` names, state attributes (`data-state`, `data-orientation`, `data-side`, `data-align`, `data-disabled`, `data-variant`, `data-size`), ARIA roles and properties, and icon placement (`data-icon="inline-start"` and `"inline-end"`).
-    - **Parts:** sub-components (for example `DialogHeader`, `DialogFooter`, `DialogClose`) and how they nest.
-    - **Behaviour:** keyboard support, focus management, dismissal, RTL and reduced motion.
-  - **Check:** `npm run shadcn:check` (part of `npm run check`) keeps the record in step with the catalog. A browser scenario renders every variant × size, measures computed dimensions, and reads attributes against the record. `gap` entries are reported, not failed, until M16 closes them.
-  - **Optimization baseline:** per family, record CSS and JavaScript bytes, axe results, and whether it works without JavaScript.
-  - **Exit:** all shared families recorded, with a gap list ordered by family.
-  - *Ships in:* nothing.
-- **M16 — shadcn parity fixes.** Close the gaps from M15 in six batches, listed in `docs/DMF-UI-M16-BATCHES.json` with their reasons in [M15](DMF-UI-M15.md): shared foundations, actions and inputs, selection, overlays and menus, navigation, then data display and feedback.
-  - Each batch turns its `gap` entries into `match` or `intentional`, and its scenario then fails on any new gap.
-  - DMF additions (for example Button's `md` alias and per-preset size variables) stay, recorded as `intentional`. Presets change theme only.
-  - Axe and no-JavaScript results must not get worse than the M15 baseline. Bytes may grow only where a batch adds parts shadcn has or matches Nova's styling, and the PR states the growth.
-  - *Ships in:* `dmf-ui` minors, one per batch or a few batches together.
+- **M15 and M16 — done.** See "Where it stands". They are not repeated here.
 - **M17 — missing shadcn families.** Add the general-purpose shadcn families that DMF UI lacks:
   - Context Menu, Menubar and Scroll Area.
   - Input OTP, extracted from the OTP verification Block as a family, with the Block then using it.

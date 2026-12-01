@@ -1,12 +1,12 @@
-# M17: React parity
+# React parity record (static)
 
-**In progress.** Planned in the [roadmap](DMF-UI-ROADMAP.md).
+**Status: complete for the static record.** This report was first written under the label M17. The roadmap's M17 is the missing Astro families (Context Menu, Menubar, Scroll Area, Input OTP, Data Table), which has not started. The React parity work is in the roadmap's M18 to M20 rounds. See [roadmap](DMF-UI-ROADMAP.md).
 
 This record covers the React adapter (`packages/react`, `@dmf-ui/react`) against shadcn/ui base-nova. It uses the same extractor and status rules as the Astro record (`docs/DMF-UI-SHADCN-PARITY.json`). It is static: names, data-slot values, props and defaults, button variant axes and data attributes. Rendered measurement of the React components is not part of it yet.
 
 - **Record:** `docs/DMF-UI-REACT-PARITY.json`, written by `scripts/react-parity.mjs`.
 - **Decisions:** `docs/DMF-UI-REACT-PARITY-DECISIONS.json`.
-- **Checks:** `npm run react:check` runs in `npm run precheck`. The record fails when it is stale or a decision matches nothing.
+- **Checks:** `npm run react:check` runs in `npm run precheck`. The record fails when it is stale or a decision matches nothing. Last run on 1 December 2026: passes.
 
 ## Results
 
@@ -14,30 +14,27 @@ This record covers the React adapter (`packages/react`, `@dmf-ui/react`) against
 
 | | Count |
 | --- | --- |
-| Match | 80 |
-| Intentional | 25 |
-| Gap | 16 |
-| Extra | 0 |
+| Match | 93 |
+| Intentional | 31 |
+| Gap | 0 |
+| Differs | 0 |
+| Extra | 13 |
 
-**Fixed in this milestone**
-- **Switch:** the input and thumb carry data-slot names, and `size` (`default`, `sm`) sets the track and thumb sizes. Switch now matches in all four measured parts.
+"Extra" counts DMF props and attributes that shadcn does not have. They are listed per family in the record; none is a parity gap.
 
-**Gaps**
-- **Select (16):** the React Select is a native `<select>` with native options and groups. shadcn's Select is a popup listbox with trigger, content, item, label, separator, value and scroll buttons. Closing these gaps means building a custom listbox, which is a decision for the owner: keep the native select as the React design, or build the listbox.
+**Select (closed).** The earlier native `<select>` (16 gaps) was replaced with a custom listbox in `4283afb`, in the shadcn shape: Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem, SelectLabel and SelectSeparator. The two scroll buttons are recorded as `intentional`: the listbox scrolls natively inside its max-height container. This is a breaking change for React consumers and ships in `@dmf-ui/react` 0.2.0-alpha.0.
 
-**Intentional (25)**
+**Intentional (31)**
 - Native inputs for checkbox and radio: no indicator element, as in the Astro record.
 - Defaults the adapter sets: button `type`, alert and field `role`, the separator's `decorative`.
-- Field and radio props that the React form needs: `onValueChange`, `onChange`, controlled `value`, `name`, `required`, `orientation`.
+- Field, radio and select props that the React form needs: `onValueChange`, `onChange`, controlled `value`, `name`, `required`, `orientation`.
+- Select: no portal or flip placement, and no scroll buttons.
 
-## What's left for Astro
+## What's left
 
-- Batch 5 part 2 is in review ([dmfeisal/dmf-ui#42](https://github.com/dmfeisal/dmf-ui/pull/42)). When it merges, Navigation Menu has no gaps and Sidebar has two: the mobile sheet and `data-open`.
-- Combobox multi-select chips (9 gaps).
-- Drawer snap-point list (3 gaps). The runtime takes one snap point.
-- Batch 6, data display and feedback: 41 gaps, and 152 DMF-only props and attributes still to decide.
-- Two extras in the shared foundations still need a decision.
-- A dropdown bug: a second dropdown on a page stops the first from opening. It affects any page with two menus.
+- **Astro:** nothing in the shadcn parity record is a gap. The families M17 adds on the roadmap are not started.
+- **Dropdown Menu, two menus on one page:** see [M16](DMF-UI-M16.md#dropdown-check-1-december-2026). The reported bug did not reproduce in an isolated page.
+- **Site build:** `npm run build` failed in the worktree on 1 December 2026 with a Rolldown tsconfig error (`Tsconfig not found astro/tsconfigs/strict`), on Node 26 and Node 24. Browser scenarios need the build, so they could not run.
 
 ## Presets: theme only
 
