@@ -489,6 +489,10 @@ The drawer's snap-point list is recorded as an intentional decision. DMF UI's dr
 
 ## Dropdown check, 1 December 2026
 
-The "two dropdown menus on one page" report above is not confirmed yet. On 1 December 2026 I ran a standalone page with two Dropdown Menus, built from the same Data Slot runtime (`@data-slot/dropdown-menu` 1.1.2) and markup shaped like `dropdown-menu*.astro`, with the same root script and scope handling. Each menu was opened by pointer, by keyboard (Enter, then Escape), after an outside click, and after selecting an item. Both menus opened and closed correctly in every sequence.
+The "two dropdown menus on one page" report above did not reproduce. Three checks, all with the Data Slot runtime (`@data-slot/dropdown-menu` 1.1.2):
 
-This does not prove the bug is absent. The real docs page could not be built in that worktree (see the [M17 report](DMF-UI-M17.md#whats-left)), so the page's own markup, styles and other scripts were not exercised. The next step is to reproduce on `/components/dropdown-menu/` once the build runs, and fix it there if it reproduces.
+1. **Isolated page.** Two Dropdown Menus built from markup shaped like `dropdown-menu*.astro`, with the same root script and scope handling. Each menu was opened by pointer, by keyboard (Enter, then Escape), after an outside click, and after selecting an item. Both opened and closed correctly in every sequence.
+2. **Live preview, second menu in the server HTML.** The Netlify deploy preview for PR #56 (`deploy-preview-56--dmf-ui.netlify.app/components/dropdown-menu/`), with a second copy of the dropdown root inserted before the page scripts run. Both menus were bound, and clicking each in turn opened only that menu.
+3. **Live preview, second menu added at runtime.** A clone of the dropdown root added after load, followed by the `astro:page-load` hook. The original menu still opened with the second one present, and so did the second.
+
+The preview is built from the same code as `main`. The original report did not include repro steps, so the bug may have been fixed by a later change, or it may depend on something none of these checks covers, such as a submenu, link items or other page content. Treat it as unconfirmed until someone has a repro.
