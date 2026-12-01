@@ -486,3 +486,9 @@ Batch 3 left nine Combobox gaps: multi-select chips. They are closed.
 The drawer's snap-point list is recorded as an intentional decision. DMF UI's drawer runs on Data Slot, which supports one snap point (`snapPoint` and `defaultSnapPoint`) and no list. Supporting a list means writing the snapping and gesture handling ourselves, which the owner chose not to do now. The three gaps are closed as decisions.
 
 **Results:** drawer has no gaps.
+
+## Dropdown check, 1 December 2026
+
+The "two dropdown menus on one page" report above is not confirmed yet. On 1 December 2026 I ran a standalone page with two Dropdown Menus, built from the same Data Slot runtime (`@data-slot/dropdown-menu` 1.1.2) and markup shaped like `dropdown-menu*.astro`, with the same root script and scope handling. Each menu was opened by pointer, by keyboard (Enter, then Escape), after an outside click, and after selecting an item. Both menus opened and closed correctly in every sequence.
+
+This does not prove the bug is absent. The real docs page could not be built in that worktree (see the [M17 report](DMF-UI-M17.md#whats-left)), so the page's own markup, styles and other scripts were not exercised. The next step is to reproduce on `/components/dropdown-menu/` once the build runs, and fix it there if it reproduces.
