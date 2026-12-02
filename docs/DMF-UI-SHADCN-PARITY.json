@@ -33,7 +33,7 @@
  "totals": {
   "families": 51,
   "match": 931,
-  "intentional": 831,
+  "intentional": 832,
   "gap": 1,
   "differs": 0,
   "extra": 1
@@ -10766,7 +10766,7 @@
    },
    "counts": {
     "match": 11,
-    "intentional": 25,
+    "intentional": 26,
     "gap": 1,
     "differs": 0,
     "extra": 1
@@ -11052,7 +11052,7 @@
      "shadcn": false,
      "dmf": true,
      "status": "intentional",
-     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, so styles and tests can read the state without the input-otp library."
+     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, and data-ready on the root once the runtime has started (it removes the native focus outline only then), so styles and tests can read the state without the input-otp library."
     },
     {
      "id": "dataAttributes:data-filled",
@@ -11060,7 +11060,7 @@
      "shadcn": false,
      "dmf": true,
      "status": "intentional",
-     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, so styles and tests can read the state without the input-otp library."
+     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, and data-ready on the root once the runtime has started (it removes the native focus outline only then), so styles and tests can read the state without the input-otp library."
     },
     {
      "id": "dataAttributes:data-index",
@@ -11068,7 +11068,7 @@
      "shadcn": false,
      "dmf": true,
      "status": "intentional",
-     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, so styles and tests can read the state without the input-otp library."
+     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, and data-ready on the root once the runtime has started (it removes the native focus outline only then), so styles and tests can read the state without the input-otp library."
     },
     {
      "id": "dataAttributes:data-invalid",
@@ -11076,7 +11076,7 @@
      "shadcn": false,
      "dmf": true,
      "status": "intentional",
-     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, so styles and tests can read the state without the input-otp library."
+     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, and data-ready on the root once the runtime has started (it removes the native focus outline only then), so styles and tests can read the state without the input-otp library."
     },
     {
      "id": "dataAttributes:data-max-length",
@@ -11084,7 +11084,15 @@
      "shadcn": false,
      "dmf": true,
      "status": "intentional",
-     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, so styles and tests can read the state without the input-otp library."
+     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, and data-ready on the root once the runtime has started (it removes the native focus outline only then), so styles and tests can read the state without the input-otp library."
+    },
+    {
+     "id": "dataAttributes:data-ready",
+     "value": "data-ready",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, and data-ready on the root once the runtime has started (it removes the native focus outline only then), so styles and tests can read the state without the input-otp library."
     },
     {
      "id": "dataAttributes:data-show",
@@ -11092,7 +11100,7 @@
      "shadcn": false,
      "dmf": true,
      "status": "intentional",
-     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, so styles and tests can read the state without the input-otp library."
+     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, and data-ready on the root once the runtime has started (it removes the native focus outline only then), so styles and tests can read the state without the input-otp library."
     }
    ],
    "stateHooks": [

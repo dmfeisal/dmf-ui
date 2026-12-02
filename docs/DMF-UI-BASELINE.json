@@ -7,12 +7,12 @@
  },
  "stylesheet": {
   "compiled": {
-   "bytes": 74145,
-   "gzip": 12505
+   "bytes": 74370,
+   "gzip": 12542
   },
   "componentRules": {
-   "bytes": 29733,
-   "gzip": 5732
+   "bytes": 29958,
+   "gzip": 5767
   },
   "note": "dmf-ui.css compiled without utilities: theme, tokens, presets and hand-written rules. componentRules is the part attributed to a family; the rest is shared."
  },
@@ -20,14 +20,14 @@
   "families": 81,
   "withScripts": 33,
   "js": {
-   "bytes": 355061,
-   "gzip": 128553
+   "bytes": 355084,
+   "gzip": 128563
   },
   "sharedFamilies": {
    "count": 51,
    "dmfCss": {
-    "bytes": 349220,
-    "gzip": 79633
+    "bytes": 349445,
+    "gzip": 79719
    },
    "shadcnCss": {
     "bytes": 341419,
@@ -36,13 +36,13 @@
    "smallerThanShadcn": 16
   },
   "axe": {
-   "audited": 79,
+   "audited": 80,
    "withViolations": 0
   },
   "withoutJs": {
    "static": 33,
    "same": 10,
-   "reduced": 20,
+   "reduced": 21,
    "more": 16,
    "no-preview": 1
   }
@@ -1538,12 +1538,12 @@
      "gzip": 1639
     },
     "rules": {
-     "bytes": 0,
-     "gzip": 20
+     "bytes": 225,
+     "gzip": 152
     },
     "total": {
-     "bytes": 6442,
-     "gzip": 1639
+     "bytes": 6667,
+     "gzip": 1725
     }
    },
    "shadcnCss": {
@@ -1553,11 +1553,26 @@
    "js": {
     "scripts": 1,
     "consumerRuntime": false,
-    "bytes": 1358,
-    "gzip": 583
+    "bytes": 1381,
+    "gzip": 593
    },
-   "axe": null,
-   "withoutJs": null
+   "axe": {
+    "light": [],
+    "dark": []
+   },
+   "withoutJs": {
+    "status": "reduced",
+    "js": {
+     "visible": 21,
+     "focusable": 1,
+     "text": 48
+    },
+    "noJs": {
+     "visible": 21,
+     "focusable": 1,
+     "text": 44
+    }
+   }
   },
   "item": {
    "shadcn": true,

@@ -893,7 +893,7 @@
       "props.InputOTP.*": "DMF's root takes the native input's props (defaultValue, name, id, required, disabled, numeric, pattern, autocomplete, and aria-* forwarded to the input). The value lives in one native input, which keeps autofill, paste and form submission without a runtime.",
       "props.InputOTP.containerClassName": "DMF families put class on the root. inputClass styles the native input, so containerClassName would only duplicate class.",
       "slots:input-otp-input": "The native input that holds the value. It is hidden behind the slots and has no shadcn counterpart.",
-      "dataAttributes:data-*": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, so styles and tests can read the state without the input-otp library.",
+      "dataAttributes:data-*": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, and data-ready on the root once the runtime has started (it removes the native focus outline only then), so styles and tests can read the state without the input-otp library.",
       "stateHooks:data-show": "Set by the runtime on the caret: shown only on the active, empty slot.",
       "variants.aria-invalid:*": "Validation is passed as aria-invalid on the native input, the same convention as DMF's Input and Field. The runtime copies it to the root's data-invalid, and the slots use that to show the invalid border and ring."
     }
