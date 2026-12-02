@@ -136,6 +136,7 @@ const initial = defaultValue.slice(0, maxLength)
       form?.removeEventListener('reset', onReset);
     });
     update();
+    root.dataset.ready = "true";
   }
 
   function initialize() {
