@@ -15114,6 +15114,439 @@
       ]
     },
     {
+      "slug": "input-otp",
+      "name": "Input OTP",
+      "category": "Forms & Inputs",
+      "description": "A one-time code field: one native input with visible slots, for codes of a fixed length.",
+      "options": [
+        [
+          "maxLength",
+          "integer 1–32",
+          "Required"
+        ],
+        [
+          "name",
+          "string",
+          "None"
+        ],
+        [
+          "id",
+          "string",
+          "None"
+        ],
+        [
+          "defaultValue",
+          "string",
+          "\"\""
+        ],
+        [
+          "numeric",
+          "boolean",
+          "true"
+        ],
+        [
+          "pattern",
+          "string",
+          "[0-9]{maxLength} when numeric"
+        ],
+        [
+          "autocomplete",
+          "string",
+          "one-time-code"
+        ],
+        [
+          "disabled",
+          "boolean",
+          "false"
+        ],
+        [
+          "required",
+          "boolean",
+          "false"
+        ]
+      ],
+      "accessibility": [
+        "One native text input holds the value. Browsers can autofill it, password managers and paste work, and the value submits with the form. Input OTP sends nothing on its own.",
+        "The visible slots are hidden from assistive technology. The label, description and error belong on the input: use aria-label, aria-labelledby, aria-describedby and aria-invalid, or a Label with the input id.",
+        "numeric sets inputmode=numeric and a digit pattern. Set numeric={false} and an explicit pattern for other characters.",
+        "Slots and the active caret are filled by a small runtime after the page loads. Without JavaScript the input still works, but the slots stay empty.",
+        "Reset clears the value and the slots when the enclosing form resets."
+      ],
+      "documentation": "src/data/input-otp-documentation.ts",
+      "previousCategory": "Forms",
+      "domains": [
+        "Authentication",
+        "Food Discovery",
+        "Commerce & Campaigns"
+      ],
+      "kind": "component",
+      "package": "dmf-ui",
+      "entry": "./src/components/dmf-ui/input-otp/index.ts",
+      "parts": [
+        {
+          "file": "src/components/dmf-ui/input-otp/input-otp-group.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [
+            "input-otp-group"
+          ],
+          "properties": [],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\">"
+        },
+        {
+          "file": "src/components/dmf-ui/input-otp/input-otp-separator.astro",
+          "slots": [],
+          "dataSlots": [
+            "input-otp-separator"
+          ],
+          "properties": [],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\">"
+        },
+        {
+          "file": "src/components/dmf-ui/input-otp/input-otp-slot.astro",
+          "slots": [],
+          "dataSlots": [
+            "input-otp-slot"
+          ],
+          "properties": [
+            {
+              "name": "index",
+              "type": "number",
+              "optional": false
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\"> & { index: number }"
+        },
+        {
+          "file": "src/components/dmf-ui/input-otp/input-otp.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [
+            "input-otp",
+            "input-otp-input",
+            "input-otp-slot"
+          ],
+          "properties": [
+            {
+              "name": "maxLength",
+              "type": "number",
+              "optional": false
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "defaultValue",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "numeric",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "pattern",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "autocomplete",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "aria-label",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "aria-labelledby",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "aria-describedby",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "aria-invalid",
+              "type": "\"true\" | \"false\"",
+              "optional": true
+            },
+            {
+              "name": "inputClass",
+              "type": "string",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = Omit<HTMLAttributes<\"div\">, \"dir\"> & {\n  maxLength: number\n  name?: string\n  id?: string\n  defaultValue?: string\n  disabled?: boolean\n  required?: boolean\n  numeric?: boolean\n  pattern?: string\n  autocomplete?: string\n  \"aria-label\"?: string\n  \"aria-labelledby\"?: string\n  \"aria-describedby\"?: string\n  \"aria-invalid\"?: \"true\" | \"false\"\n  inputClass?: string\n}"
+        }
+      ],
+      "variants": {},
+      "defaults": {
+        "input-otp.astro:defaultValue": "\"\"",
+        "input-otp.astro:disabled": "false",
+        "input-otp.astro:required": "false",
+        "input-otp.astro:numeric": "true",
+        "input-otp.astro:autocomplete": "\"one-time-code\""
+      },
+      "states": {
+        "default": {
+          "status": "authored-default",
+          "note": "Default authored composition."
+        },
+        "hover": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "pressed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "focus": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "focus-visible": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "disabled": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "unselected": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "selected": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "checked": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "unchecked": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "indeterminate": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "on": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "off": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "current": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "open": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "closed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "expanded": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "collapsed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "valid": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "invalid": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "warning": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "required": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "idle": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "loading": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "pending": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "success": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "error": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "empty": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "skeleton": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "highlighted": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "dragging": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "drag-over": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "sorting": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "resizing": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "editing": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "read-only": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "visited": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        }
+      },
+      "tokens": [
+        "background",
+        "destructive",
+        "foreground",
+        "input",
+        "muted-foreground",
+        "ring"
+      ],
+      "reviewedContract": null,
+      "presets": {
+        "scope": "Shared semantic CSS variables; per-family brand acceptance remains partial.",
+        "available": [
+          "dmf",
+          "cb-ui",
+          "hui",
+          "portfolio",
+          "qdi"
+        ]
+      },
+      "tests": {
+        "status": "references-only",
+        "sources": []
+      },
+      "status": "partial",
+      "sources": [
+        {
+          "path": "src/components/dmf-ui/input-otp/index.ts",
+          "sha256": "3d838c4da4175619b12973d554485634ee24c4af69426fe5fc7fac1e0cd2776e"
+        },
+        {
+          "path": "src/components/dmf-ui/input-otp/input-otp-group.astro",
+          "sha256": "dccf3829b42dd94043bd6c5292e2f88738242f4d7ac86fcdff1083fbd0acb38f"
+        },
+        {
+          "path": "src/components/dmf-ui/input-otp/input-otp-separator.astro",
+          "sha256": "1198bb9705424a5c6176ac3ea6f5c17e9b5678750a426f9eba3af53a4ed58339"
+        },
+        {
+          "path": "src/components/dmf-ui/input-otp/input-otp-slot.astro",
+          "sha256": "56d1ce91bbc300582ae2a47df73156a1757d87c09bb09c3943b42426a850cbdd"
+        },
+        {
+          "path": "src/components/dmf-ui/input-otp/input-otp.astro",
+          "sha256": "8991f9006c855deb822da70b99d53df495ff7d62abc3b3ca3c45970d10035f6b"
+        }
+      ],
+      "gaps": [
+        "Source extraction does not resolve imported runtime option types or expand every inherited native attribute.",
+        "State evidence is lexical; manual applicability, behavior and preset acceptance must be reviewed per part.",
+        "Do not infer loading, controlled state or a size option from another family."
+      ],
+      "support": {
+        "astro": {
+          "status": "experimental",
+          "entry": "dmf-ui/input-otp"
+        },
+        "react": {
+          "status": "not-implemented",
+          "entry": null,
+          "exportName": null
+        },
+        "platform": "web",
+        "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
+      },
+      "dependencies": [
+        "../utils",
+        "./input-otp-group.astro",
+        "./input-otp-separator.astro",
+        "./input-otp-slot.astro",
+        "./input-otp.astro",
+        "astro/types"
+      ]
+    },
+    {
       "slug": "item",
       "name": "Item",
       "category": "Data Display",

@@ -75,6 +75,14 @@
         "Commerce & Campaigns"
       ]
     },
+    "input-otp": {
+      "category": "Forms & Inputs",
+      "domains": [
+        "Authentication",
+        "Food Discovery",
+        "Commerce & Campaigns"
+      ]
+    },
     "textarea": {
       "category": "Forms & Inputs",
       "domains": [

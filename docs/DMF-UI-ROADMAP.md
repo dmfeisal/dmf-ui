@@ -49,7 +49,7 @@ M15 (parity audit) and M16 (parity fixes) are done for Astro and listed under "W
 "Parity" means matching shadcn/ui's Nova specification: variants, sizes, attributes, parts and behaviour. It does not mean adopting its runtime. DMF UI keeps native elements, Data Slot and its own enhancement scripts, and adds no Radix or Base UI dependency. Natural sizing, preset rules and the CB/HUI white-label exceptions still apply.
 
 - **M15 and M16 — done.** See "Where it stands". They are not repeated here.
-- **M17 — missing shadcn families.** Add the general-purpose shadcn families that DMF UI lacks:
+- **M17 — missing shadcn families.** In progress: Input OTP is built ([status](DMF-UI-M17-INPUT-OTP.md)). Add the general-purpose shadcn families that DMF UI lacks:
   - Context Menu, Menubar and Scroll Area.
   - Input OTP, extracted from the OTP verification Block as a family, with the Block then using it.
   - Data Table, as a documented composition of Table, Pagination, Dropdown Menu and Checkbox, not a new runtime.
