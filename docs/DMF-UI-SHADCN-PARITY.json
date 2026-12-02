@@ -26,18 +26,17 @@
   "calendar",
   "chart",
   "context-menu",
-  "input-otp",
   "menubar",
   "scroll-area",
   "sonner"
  ],
  "totals": {
-  "families": 50,
-  "match": 920,
-  "intentional": 806,
-  "gap": 0,
+  "families": 51,
+  "match": 931,
+  "intentional": 831,
+  "gap": 1,
   "differs": 0,
-  "extra": 0
+  "extra": 1
  },
  "families": {
   "accordion": {
@@ -10757,6 +10756,389 @@
      "dark": 0
     }
    }
+  },
+  "input-otp": {
+   "name": "Input OTP",
+   "shadcn": {
+    "source": "vendor/shadcn/base/input-otp.tsx.txt",
+    "sha256": "8f540b9de861859602b3fbfffa5af76045877498aad5401aa4d1e8d94e1f8922",
+    "docs": "vendor/shadcn/docs/input-otp.mdx"
+   },
+   "counts": {
+    "match": 11,
+    "intentional": 25,
+    "gap": 1,
+    "differs": 0,
+    "extra": 1
+   },
+   "parts": [
+    {
+     "id": "parts:InputOTP",
+     "value": "InputOTP",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:InputOTPGroup",
+     "value": "InputOTPGroup",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:InputOTPSeparator",
+     "value": "InputOTPSeparator",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:InputOTPSlot",
+     "value": "InputOTPSlot",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "slots": [
+    {
+     "id": "slots:input-otp",
+     "value": "input-otp",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:input-otp-group",
+     "value": "input-otp-group",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:input-otp-input",
+     "value": "input-otp-input",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "The native input that holds the value. It is hidden behind the slots and has no shadcn counterpart."
+    },
+    {
+     "id": "slots:input-otp-separator",
+     "value": "input-otp-separator",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:input-otp-slot",
+     "value": "input-otp-slot",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "variants": {
+    "aria-invalid": [
+     {
+      "id": "variants.aria-invalid:false",
+      "value": "false",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Validation is passed as aria-invalid on the native input, the same convention as DMF's Input and Field. The runtime copies it to the root's data-invalid, and the slots use that to show the invalid border and ring."
+     },
+     {
+      "id": "variants.aria-invalid:true",
+      "value": "true",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Validation is passed as aria-invalid on the native input, the same convention as DMF's Input and Field. The runtime copies it to the root's data-invalid, and the slots use that to show the invalid border and ring."
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "props.InputOTP.aria-describedby",
+     "component": "InputOTP",
+     "prop": "aria-describedby",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "DMF's root takes the native input's props (defaultValue, name, id, required, disabled, numeric, pattern, autocomplete, and aria-* forwarded to the input). The value lives in one native input, which keeps autofill, paste and form submission without a runtime."
+    },
+    {
+     "id": "props.InputOTP.aria-invalid",
+     "component": "InputOTP",
+     "prop": "aria-invalid",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "DMF's root takes the native input's props (defaultValue, name, id, required, disabled, numeric, pattern, autocomplete, and aria-* forwarded to the input). The value lives in one native input, which keeps autofill, paste and form submission without a runtime."
+    },
+    {
+     "id": "props.InputOTP.aria-label",
+     "component": "InputOTP",
+     "prop": "aria-label",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "DMF's root takes the native input's props (defaultValue, name, id, required, disabled, numeric, pattern, autocomplete, and aria-* forwarded to the input). The value lives in one native input, which keeps autofill, paste and form submission without a runtime."
+    },
+    {
+     "id": "props.InputOTP.aria-labelledby",
+     "component": "InputOTP",
+     "prop": "aria-labelledby",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "DMF's root takes the native input's props (defaultValue, name, id, required, disabled, numeric, pattern, autocomplete, and aria-* forwarded to the input). The value lives in one native input, which keeps autofill, paste and form submission without a runtime."
+    },
+    {
+     "id": "props.InputOTP.autocomplete",
+     "component": "InputOTP",
+     "prop": "autocomplete",
+     "shadcn": null,
+     "dmf": {
+      "default": "one-time-code"
+     },
+     "status": "intentional",
+     "reason": "DMF's root takes the native input's props (defaultValue, name, id, required, disabled, numeric, pattern, autocomplete, and aria-* forwarded to the input). The value lives in one native input, which keeps autofill, paste and form submission without a runtime."
+    },
+    {
+     "id": "props.InputOTP.containerClassName",
+     "component": "InputOTP",
+     "prop": "containerClassName",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": null,
+     "status": "intentional",
+     "reason": "DMF families put class on the root. inputClass styles the native input, so containerClassName would only duplicate class."
+    },
+    {
+     "id": "props.InputOTP.defaultValue",
+     "component": "InputOTP",
+     "prop": "defaultValue",
+     "shadcn": null,
+     "dmf": {
+      "default": ""
+     },
+     "status": "intentional",
+     "reason": "DMF's root takes the native input's props (defaultValue, name, id, required, disabled, numeric, pattern, autocomplete, and aria-* forwarded to the input). The value lives in one native input, which keeps autofill, paste and form submission without a runtime."
+    },
+    {
+     "id": "props.InputOTP.disabled",
+     "component": "InputOTP",
+     "prop": "disabled",
+     "shadcn": null,
+     "dmf": {
+      "default": "false"
+     },
+     "status": "intentional",
+     "reason": "DMF's root takes the native input's props (defaultValue, name, id, required, disabled, numeric, pattern, autocomplete, and aria-* forwarded to the input). The value lives in one native input, which keeps autofill, paste and form submission without a runtime."
+    },
+    {
+     "id": "props.InputOTP.id",
+     "component": "InputOTP",
+     "prop": "id",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "DMF's root takes the native input's props (defaultValue, name, id, required, disabled, numeric, pattern, autocomplete, and aria-* forwarded to the input). The value lives in one native input, which keeps autofill, paste and form submission without a runtime."
+    },
+    {
+     "id": "props.InputOTP.inputClass",
+     "component": "InputOTP",
+     "prop": "inputClass",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "DMF's root takes the native input's props (defaultValue, name, id, required, disabled, numeric, pattern, autocomplete, and aria-* forwarded to the input). The value lives in one native input, which keeps autofill, paste and form submission without a runtime."
+    },
+    {
+     "id": "props.InputOTP.maxLength",
+     "component": "InputOTP",
+     "prop": "maxLength",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "DMF's root takes the native input's props (defaultValue, name, id, required, disabled, numeric, pattern, autocomplete, and aria-* forwarded to the input). The value lives in one native input, which keeps autofill, paste and form submission without a runtime."
+    },
+    {
+     "id": "props.InputOTP.name",
+     "component": "InputOTP",
+     "prop": "name",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "DMF's root takes the native input's props (defaultValue, name, id, required, disabled, numeric, pattern, autocomplete, and aria-* forwarded to the input). The value lives in one native input, which keeps autofill, paste and form submission without a runtime."
+    },
+    {
+     "id": "props.InputOTP.numeric",
+     "component": "InputOTP",
+     "prop": "numeric",
+     "shadcn": null,
+     "dmf": {
+      "default": "true"
+     },
+     "status": "intentional",
+     "reason": "DMF's root takes the native input's props (defaultValue, name, id, required, disabled, numeric, pattern, autocomplete, and aria-* forwarded to the input). The value lives in one native input, which keeps autofill, paste and form submission without a runtime."
+    },
+    {
+     "id": "props.InputOTP.pattern",
+     "component": "InputOTP",
+     "prop": "pattern",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "DMF's root takes the native input's props (defaultValue, name, id, required, disabled, numeric, pattern, autocomplete, and aria-* forwarded to the input). The value lives in one native input, which keeps autofill, paste and form submission without a runtime."
+    },
+    {
+     "id": "props.InputOTP.required",
+     "component": "InputOTP",
+     "prop": "required",
+     "shadcn": null,
+     "dmf": {
+      "default": "false"
+     },
+     "status": "intentional",
+     "reason": "DMF's root takes the native input's props (defaultValue, name, id, required, disabled, numeric, pattern, autocomplete, and aria-* forwarded to the input). The value lives in one native input, which keeps autofill, paste and form submission without a runtime."
+    },
+    {
+     "id": "props.InputOTPSlot.index",
+     "component": "InputOTPSlot",
+     "prop": "index",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    }
+   ],
+   "dataAttributes": [
+    {
+     "id": "dataAttributes:data-active",
+     "value": "data-active",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "dataAttributes:data-disabled",
+     "value": "data-disabled",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, so styles and tests can read the state without the input-otp library."
+    },
+    {
+     "id": "dataAttributes:data-filled",
+     "value": "data-filled",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, so styles and tests can read the state without the input-otp library."
+    },
+    {
+     "id": "dataAttributes:data-index",
+     "value": "data-index",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, so styles and tests can read the state without the input-otp library."
+    },
+    {
+     "id": "dataAttributes:data-invalid",
+     "value": "data-invalid",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, so styles and tests can read the state without the input-otp library."
+    },
+    {
+     "id": "dataAttributes:data-max-length",
+     "value": "data-max-length",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, so styles and tests can read the state without the input-otp library."
+    },
+    {
+     "id": "dataAttributes:data-show",
+     "value": "data-show",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "Input OTP's runtime sets data-active, data-filled and data-show on slots and carets, and data-max-length and data-disabled on the root, so styles and tests can read the state without the input-otp library."
+    }
+   ],
+   "stateHooks": [
+    {
+     "id": "stateHooks:aria-invalid",
+     "value": "aria-invalid",
+     "shadcn": true,
+     "dmf": false,
+     "status": "gap"
+    },
+    {
+     "id": "stateHooks:data-active",
+     "value": "data-active",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "stateHooks:data-invalid",
+     "value": "data-invalid",
+     "shadcn": false,
+     "dmf": true,
+     "status": "extra"
+    },
+    {
+     "id": "stateHooks:data-show",
+     "value": "data-show",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "Set by the runtime on the caret: shown only on the active, empty slot."
+    }
+   ],
+   "nova": {
+    "classes": [
+     "cn-input-otp",
+     "cn-input-otp-caret",
+     "cn-input-otp-caret-line",
+     "cn-input-otp-group",
+     "cn-input-otp-input",
+     "cn-input-otp-separator",
+     "cn-input-otp-slot"
+    ],
+    "cva": {}
+   },
+   "measured": null
   },
   "item": {
    "name": "Item",

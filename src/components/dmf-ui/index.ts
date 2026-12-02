@@ -65,6 +65,7 @@ export * from "./icon/index";
 export * from "./image/index";
 export * from "./item/index";
 export * from "./kbd/index";
+export * from "./input-otp/index";
 export * from "./layout/index";
 export * from "./logo/index";
 export * from "./marquee/index";

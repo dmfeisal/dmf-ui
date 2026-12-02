@@ -1,0 +1,150 @@
+---
+import type { HTMLAttributes } from "astro/types"
+
+import { cn } from "../utils"
+
+// One native text input holds the value, so autofill, paste, password managers and form submission
+// work as they do for any input. The visible slots mirror it. Input OTP never sends the value anywhere.
+type Props = Omit<HTMLAttributes<"div">, "dir"> & {
+  maxLength: number
+  name?: string
+  id?: string
+  defaultValue?: string
+  disabled?: boolean
+  required?: boolean
+  numeric?: boolean
+  pattern?: string
+  autocomplete?: string
+  "aria-label"?: string
+  "aria-labelledby"?: string
+  "aria-describedby"?: string
+  "aria-invalid"?: "true" | "false"
+  inputClass?: string
+}
+
+const {
+  class: className,
+  maxLength,
+  name,
+  id,
+  defaultValue = "",
+  disabled = false,
+  required = false,
+  numeric = true,
+  pattern,
+  autocomplete = "one-time-code",
+  inputClass,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledby,
+  "aria-describedby": ariaDescribedby,
+  "aria-invalid": ariaInvalid,
+  ...props
+} = Astro.props
+
+if (!Number.isInteger(maxLength) || maxLength < 1 || maxLength > 32) {
+  throw Error("InputOTP maxLength must be an integer from 1 to 32.")
+}
+if (id !== undefined && !id.trim()) throw Error("InputOTP id must not be empty.")
+const inputPattern = pattern ?? (numeric ? `[0-9]{${maxLength}}` : undefined)
+const initial = defaultValue.slice(0, maxLength)
+---
+
+<div
+  data-slot="input-otp"
+  data-dmf-input-otp
+  data-max-length={maxLength}
+  data-disabled={disabled || undefined}
+  class={cn(
+    "group/input-otp relative inline-flex items-center gap-2 has-disabled:opacity-50",
+    className
+  )}
+  {...props}
+>
+  <input
+    data-slot="input-otp-input"
+    type="text"
+    id={id}
+    name={name}
+    value={initial}
+    inputmode={numeric ? "numeric" : "text"}
+    autocomplete={autocomplete}
+    autocapitalize="none"
+    spellcheck={false}
+    maxlength={maxLength}
+    pattern={inputPattern}
+    disabled={disabled}
+    required={required}
+    dir="ltr"
+    aria-label={ariaLabel}
+    aria-labelledby={ariaLabelledby}
+    aria-describedby={ariaDescribedby}
+    aria-invalid={ariaInvalid}
+    class={cn(
+      "absolute inset-0 z-10 m-0 h-full w-full cursor-text appearance-none rounded-md border-0 bg-transparent p-0 text-transparent caret-transparent outline-none disabled:cursor-not-allowed",
+      inputClass
+    )}
+  />
+  <slot />
+</div>
+
+<script>
+  // Mirrors the native input into the slots and keeps one active slot. Each root is bound once; Astro
+  // page transitions rebind the new roots and drop the old ones.
+  const bound = new WeakSet<HTMLElement>();
+  const cleanups: Array<() => void> = [];
+
+  function sync(root: HTMLElement) {
+    const input = root.querySelector<HTMLInputElement>('[data-slot="input-otp-input"]');
+    if (!input) return;
+    const max = Number(root.dataset.maxLength);
+    const focused = root.matches(':focus-within');
+    root.dataset.invalid = String(input.getAttribute('aria-invalid') === 'true');
+    const length = Math.min(input.value.length, max);
+    const active = focused ? Math.min(length, max - 1) : -1;
+    root.querySelectorAll<HTMLElement>('[data-slot="input-otp-slot"]').forEach((slot, index) => {
+      const char = slot.querySelector<HTMLElement>('[data-otp-char]');
+      const isActive = index === active;
+      const filled = index < length;
+      if (char) char.textContent = input.value[index] ?? '';
+      slot.dataset.active = String(isActive);
+      slot.dataset.filled = String(filled);
+      const caret = slot.querySelector<HTMLElement>('[data-otp-caret]');
+      if (caret) caret.dataset.show = String(isActive && !filled);
+    });
+  }
+
+  function bind(root: HTMLElement) {
+    if (bound.has(root)) return;
+    const input = root.querySelector<HTMLInputElement>('[data-slot="input-otp-input"]');
+    if (!input) return;
+    bound.add(root);
+    const form = input.form;
+    const update = () => sync(root);
+    const onReset = () => setTimeout(update, 0);
+    input.addEventListener('input', update);
+    input.addEventListener('focus', update);
+    input.addEventListener('blur', update);
+    input.addEventListener('keydown', update);
+    input.addEventListener('keyup', update);
+    form?.addEventListener('reset', onReset);
+    cleanups.push(() => {
+      input.removeEventListener('input', update);
+      input.removeEventListener('focus', update);
+      input.removeEventListener('blur', update);
+      input.removeEventListener('keydown', update);
+      input.removeEventListener('keyup', update);
+      form?.removeEventListener('reset', onReset);
+    });
+    update();
+  }
+
+  function initialize() {
+    document.querySelectorAll<HTMLElement>('[data-dmf-input-otp]').forEach(bind);
+  }
+
+  initialize();
+  document.addEventListener('astro:page-load', initialize);
+  document.addEventListener('astro:before-swap', () => {
+    cleanups.splice(0).forEach(fn => fn());
+  });
+</script>

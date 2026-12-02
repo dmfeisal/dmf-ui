@@ -168,6 +168,7 @@
     "./icon": "./src/components/dmf-ui/icon/index.ts",
     "./image": "./src/components/dmf-ui/image/index.ts",
     "./item": "./src/components/dmf-ui/item/index.ts",
+    "./input-otp": "./src/components/dmf-ui/input-otp/index.ts",
     "./kbd": "./src/components/dmf-ui/kbd/index.ts",
     "./layout": "./src/components/dmf-ui/layout/index.ts",
     "./logo": "./src/components/dmf-ui/logo/index.ts",

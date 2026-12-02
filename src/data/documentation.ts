@@ -7,6 +7,7 @@ import {fulldevComponents,fulldevGuide} from './fulldev-documentation';
 import {modalComponents} from './modal-documentation';
 import {formCompositionComponents} from './form-composition-documentation';
 import {selectionComponents} from './selection-documentation';
+import {inputOtpComponents} from './input-otp-documentation';
 import {dataDisplayComponents} from './data-display-documentation';
 import {feedbackComponents} from './feedback-documentation';
 import {navigationPatterns} from './navigation-patterns-documentation';
@@ -27,6 +28,7 @@ const componentEntries: ComponentDoc[] = [
  ...modalComponents,
  ...formCompositionComponents,
  ...selectionComponents,
+ ...inputOtpComponents,
  ...dataDisplayComponents,
  ...feedbackComponents,
  ...contentComponents,

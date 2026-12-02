@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from "astro/types"
+
+import { cn } from "../utils"
+
+// Visual only: the hidden native input owns the value and focus. The slot is hidden from assistive
+// technology, and the runtime fills its character and caret.
+type Props = HTMLAttributes<"div"> & { index: number }
+
+const { class: className, index, ...props } = Astro.props
+
+if (!Number.isInteger(index) || index < 0) throw Error("InputOTPSlot index must be a non-negative integer.")
+---
+
+<div
+  data-slot="input-otp-slot"
+  data-index={index}
+  data-active="false"
+  data-filled="false"
+  aria-hidden="true"
+  class={cn(
+    "relative flex size-9 items-center justify-center border-y border-e border-input bg-background text-sm shadow-xs transition-all first:rounded-s-md first:border-s last:rounded-e-md data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-[3px] data-[active=true]:ring-ring/50 group-data-[invalid=true]/input-otp:border-destructive data-[active=true]:group-data-[invalid=true]/input-otp:ring-destructive/20",
+    className
+  )}
+  {...props}
+>
+  <span data-otp-char></span>
+  <span
+    data-otp-caret
+    class="pointer-events-none absolute inset-0 hidden items-center justify-center data-[show=true]:flex"
+    aria-hidden="true"
+  >
+    <span class="h-4 w-px animate-pulse bg-foreground"></span>
+  </span>
+</div>

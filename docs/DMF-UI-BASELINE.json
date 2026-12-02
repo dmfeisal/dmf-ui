@@ -17,21 +17,21 @@
   "note": "dmf-ui.css compiled without utilities: theme, tokens, presets and hand-written rules. componentRules is the part attributed to a family; the rest is shared."
  },
  "totals": {
-  "families": 80,
-  "withScripts": 32,
+  "families": 81,
+  "withScripts": 33,
   "js": {
-   "bytes": 353703,
-   "gzip": 127970
+   "bytes": 355061,
+   "gzip": 128553
   },
   "sharedFamilies": {
-   "count": 50,
+   "count": 51,
    "dmfCss": {
-    "bytes": 342778,
-    "gzip": 77994
+    "bytes": 349220,
+    "gzip": 79633
    },
    "shadcnCss": {
-    "bytes": 335824,
-    "gzip": 71327
+    "bytes": 341419,
+    "gzip": 72593
    },
    "smallerThanShadcn": 16
   },
@@ -1529,6 +1529,35 @@
      "text": 115
     }
    }
+  },
+  "input-otp": {
+   "shadcn": true,
+   "css": {
+    "utilities": {
+     "bytes": 6442,
+     "gzip": 1639
+    },
+    "rules": {
+     "bytes": 0,
+     "gzip": 20
+    },
+    "total": {
+     "bytes": 6442,
+     "gzip": 1639
+    }
+   },
+   "shadcnCss": {
+    "bytes": 5595,
+    "gzip": 1266
+   },
+   "js": {
+    "scripts": 1,
+    "consumerRuntime": false,
+    "bytes": 1358,
+    "gzip": 583
+   },
+   "axe": null,
+   "withoutJs": null
   },
   "item": {
    "shadcn": true,
