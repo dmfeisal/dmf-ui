@@ -7,12 +7,12 @@
  },
  "stylesheet": {
   "compiled": {
-   "bytes": 74145,
-   "gzip": 12505
+   "bytes": 74337,
+   "gzip": 12527
   },
   "componentRules": {
-   "bytes": 29733,
-   "gzip": 5732
+   "bytes": 29925,
+   "gzip": 5754
   },
   "note": "dmf-ui.css compiled without utilities: theme, tokens, presets and hand-written rules. componentRules is the part attributed to a family; the rest is shared."
  },
@@ -26,8 +26,8 @@
   "sharedFamilies": {
    "count": 51,
    "dmfCss": {
-    "bytes": 349220,
-    "gzip": 79633
+    "bytes": 349412,
+    "gzip": 79705
    },
    "shadcnCss": {
     "bytes": 341419,
@@ -1538,12 +1538,12 @@
      "gzip": 1639
     },
     "rules": {
-     "bytes": 0,
-     "gzip": 20
+     "bytes": 192,
+     "gzip": 137
     },
     "total": {
-     "bytes": 6442,
-     "gzip": 1639
+     "bytes": 6634,
+     "gzip": 1711
     }
    },
    "shadcnCss": {

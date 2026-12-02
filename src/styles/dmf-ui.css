@@ -406,3 +406,7 @@
 .dmf-ui[data-density="compact"] { --dmf-layout-gap:var(--dmf-space-4); --dmf-surface-padding:var(--dmf-space-4); }
 .dmf-ui[data-density="comfortable"] { --dmf-layout-gap:var(--dmf-space-6); --dmf-surface-padding:var(--dmf-space-6); }
 .dmf-ui [data-slot="card"][data-size="default"] { --card-spacing:var(--dmf-card-padding); }
+/* Input OTP: the native input is the focus target, and its active slot shows focus. Remove the browser outline
+   (a docs-shell rule otherwise draws one around the whole field), and keep an outline for forced colors. */
+.dmf-ui [data-slot=input-otp-input]:focus-visible { outline:none; }
+@media (forced-colors: active) { .dmf-ui [data-slot=input-otp-input]:focus-visible { outline:2px solid CanvasText; outline-offset:3px; } }
