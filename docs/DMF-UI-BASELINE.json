@@ -36,13 +36,13 @@
    "smallerThanShadcn": 16
   },
   "axe": {
-   "audited": 79,
+   "audited": 80,
    "withViolations": 0
   },
   "withoutJs": {
    "static": 33,
    "same": 10,
-   "reduced": 20,
+   "reduced": 21,
    "more": 16,
    "no-preview": 1
   }
@@ -1556,8 +1556,23 @@
     "bytes": 1358,
     "gzip": 583
    },
-   "axe": null,
-   "withoutJs": null
+   "axe": {
+    "light": [],
+    "dark": []
+   },
+   "withoutJs": {
+    "status": "reduced",
+    "js": {
+     "visible": 21,
+     "focusable": 1,
+     "text": 48
+    },
+    "noJs": {
+     "visible": 21,
+     "focusable": 1,
+     "text": 44
+    }
+   }
   },
   "item": {
    "shadcn": true,
