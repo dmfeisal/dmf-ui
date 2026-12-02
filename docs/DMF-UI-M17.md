@@ -33,8 +33,8 @@ This record covers the React adapter (`packages/react`, `@dmf-ui/react`) against
 ## What's left
 
 - **Astro:** nothing in the shadcn parity record is a gap. The families M17 adds on the roadmap are not started.
-- **Dropdown Menu, two menus on one page:** see [M16](DMF-UI-M16.md#dropdown-check-1-december-2026). The reported bug did not reproduce in an isolated page.
-- **Site build:** `npm run build` failed in the worktree on 1 December 2026 with a Rolldown tsconfig error (`Tsconfig not found astro/tsconfigs/strict`), on Node 26 and Node 24. Browser scenarios need the build, so they could not run.
+- **Dropdown Menu, two menus on one page:** not reproduced on 1 December 2026, in an isolated page or on the live preview. See [M16](DMF-UI-M16.md#dropdown-check-1-december-2026). It stays open until someone has repro steps.
+- **Site build:** `npm run build` failed in the worktree on 1 December 2026 with a Rolldown tsconfig error (`Tsconfig not found astro/tsconfigs/strict`), on Node 26 and Node 24. Browser scenarios need the build, so they could not run. The Netlify preview was used instead for the dropdown check.
 
 ## Presets: theme only
 
