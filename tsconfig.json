@@ -1,1 +1,1 @@
-{"extends":"astro/tsconfigs/strict","exclude":["dist","scripts","tests/**/*.mjs","vendor"]}
+{"extends":"astro/tsconfigs/strict","exclude":["dist","scripts","tests/**/*.mjs","vendor","packages"]}
