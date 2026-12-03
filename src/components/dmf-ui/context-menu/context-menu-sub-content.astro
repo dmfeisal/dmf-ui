@@ -1,0 +1,23 @@
+---
+// Context Menu sub-content: the Dropdown Menu sub-content with the context-menu marker. The menu runtime keeps its own slot names.
+import type { HTMLAttributes } from "astro/types";
+import Target from "../dropdown-menu/dropdown-menu-sub-content.astro";
+
+type Props = HTMLAttributes<"div"> & {
+  /** Which edge of the trigger the panel opens from. Logical sides follow reading direction. Default: inline-end. */
+  side?: "inline-end" | "inline-start" | "left" | "right"
+  /** Gap between the trigger and the panel, in pixels. Default: 4. */
+  sideOffset?: number
+  /** Where the panel lines up along the trigger. Default: start. */
+  align?: "start" | "center" | "end"
+  /** Shift along the trigger, in pixels. Default: 0. */
+  alignOffset?: number
+}
+
+const props = Astro.props;
+---
+
+<Target
+  data-context-menu-part="sub-content"
+  {...props}
+><slot /></Target>

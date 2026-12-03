@@ -1,0 +1,85 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { Align, Side } from "@data-slot/dropdown-menu";
+
+import DropdownMenu from "../dropdown-menu/dropdown-menu.astro";
+import { cn } from "../utils";
+
+// A context menu is a dropdown menu whose anchor moves to the pointer. The anchor is the dropdown trigger, kept
+// hidden and sized to a point, so the menu runtime positions the content where the user right-clicked. The root is
+// the Dropdown Menu root, so its runtime is bundled with this family.
+type Props = HTMLAttributes<"div"> & {
+  side?: Side;
+  align?: Align;
+  sideOffset?: number;
+  alignOffset?: number;
+  avoidCollisions?: boolean;
+  collisionPadding?: number;
+  closeOnClickOutside?: boolean;
+  closeOnEscape?: boolean;
+  closeOnSelect?: boolean;
+  highlightItemOnHover?: boolean;
+};
+
+const {
+  class: className,
+  side = "bottom",
+  align = "start",
+  sideOffset = 0,
+  ...props
+} = Astro.props;
+---
+
+<DropdownMenu
+  data-slot="context-menu"
+  data-dmf-context-menu
+  side={side}
+  align={align}
+  sideOffset={sideOffset}
+  class={cn("relative", className)}
+  {...props}
+>
+  <span
+    data-slot="dropdown-menu-trigger"
+    data-dmf-context-anchor
+    aria-hidden="true"
+    tabindex="-1"
+    class="pointer-events-none fixed top-0 left-0 size-0"
+  ></span>
+  <slot />
+</DropdownMenu>
+
+<script>
+  // Right-click (and the context-menu key) opens the menu at the pointer. The anchor moves to that point, then the
+  // menu opens as a dropdown from it.
+  function openAt(root: HTMLElement, x: number, y: number) {
+    const anchor = root.querySelector<HTMLElement>("[data-dmf-context-anchor]");
+    if (!anchor) return;
+    anchor.style.left = x + "px";
+    anchor.style.top = y + "px";
+    root.dispatchEvent(new CustomEvent("dropdown-menu:set", { detail: { open: true } }));
+  }
+  function bind(root: HTMLElement) {
+    if (root.dataset.dmfContextReady === "true") return;
+    root.dataset.dmfContextReady = "true";
+    root.addEventListener("contextmenu", (event: MouseEvent) => {
+      const area = (event.target as HTMLElement).closest("[data-dmf-context-trigger]");
+      if (!area || !root.contains(area)) return;
+      event.preventDefault();
+      openAt(root, event.clientX, event.clientY);
+    });
+    root.addEventListener("keydown", (event: KeyboardEvent) => {
+      const isKey = event.key === "ContextMenu" || (event.shiftKey && event.key === "F10");
+      const area = (event.target as HTMLElement).closest<HTMLElement>("[data-dmf-context-trigger]");
+      if (!isKey || !area) return;
+      event.preventDefault();
+      const rect = area.getBoundingClientRect();
+      openAt(root, rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+  }
+  function initialize() {
+    document.querySelectorAll<HTMLElement>("[data-dmf-context-menu]").forEach(bind);
+  }
+  initialize();
+  document.addEventListener("astro:page-load", initialize);
+</script>

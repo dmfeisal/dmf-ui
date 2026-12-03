@@ -1,0 +1,14 @@
+---
+// Menubar portal: the Dropdown Menu portal with the menubar marker. The menu runtime keeps its own slot names.
+import type { HTMLAttributes } from "astro/types";
+import Target from "../dropdown-menu/dropdown-menu-portal.astro";
+
+type Props = HTMLAttributes<"div">
+
+const props = Astro.props;
+---
+
+<Target
+  data-menubar-part="portal"
+  {...props}
+><slot /></Target>

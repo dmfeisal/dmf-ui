@@ -8,6 +8,8 @@ import {modalComponents} from './modal-documentation';
 import {formCompositionComponents} from './form-composition-documentation';
 import {selectionComponents} from './selection-documentation';
 import {inputOtpComponents} from './input-otp-documentation';
+import {scrollAreaComponents} from './scroll-area-documentation';
+import {menuComponents} from './menu-documentation';
 import {dataDisplayComponents} from './data-display-documentation';
 import {feedbackComponents} from './feedback-documentation';
 import {navigationPatterns} from './navigation-patterns-documentation';
@@ -29,6 +31,8 @@ const componentEntries: ComponentDoc[] = [
  ...formCompositionComponents,
  ...selectionComponents,
  ...inputOtpComponents,
+ ...scrollAreaComponents,
+ ...menuComponents,
  ...dataDisplayComponents,
  ...feedbackComponents,
  ...contentComponents,

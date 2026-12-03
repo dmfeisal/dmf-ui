@@ -1,0 +1,17 @@
+---
+// Menubar trigger: the Dropdown Menu trigger with the menubar look. The menu runtime keeps its own slot names.
+import type { HTMLAttributes } from "astro/types";
+import Target from "../dropdown-menu/dropdown-menu-trigger.astro";
+import { cn } from "../utils";
+
+type Props = HTMLAttributes<"button">
+
+const { class: className, ...props } = Astro.props;
+---
+
+<Target
+  data-menubar-part="trigger"
+  role="menuitem"
+  class={cn("flex items-center rounded-sm px-2 py-1 text-sm font-medium outline-hidden select-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-expanded:bg-muted", className)}
+  {...props}
+><slot /></Target>

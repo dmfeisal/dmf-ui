@@ -17,31 +17,31 @@
   "note": "dmf-ui.css compiled without utilities: theme, tokens, presets and hand-written rules. componentRules is the part attributed to a family; the rest is shared."
  },
  "totals": {
-  "families": 81,
-  "withScripts": 33,
+  "families": 84,
+  "withScripts": 35,
   "js": {
-   "bytes": 355084,
-   "gzip": 128563
+   "bytes": 357599,
+   "gzip": 129711
   },
   "sharedFamilies": {
-   "count": 51,
+   "count": 54,
    "dmfCss": {
-    "bytes": 349445,
-    "gzip": 79719
+    "bytes": 356207,
+    "gzip": 81755
    },
    "shadcnCss": {
-    "bytes": 341419,
-    "gzip": 72593
+    "bytes": 372503,
+    "gzip": 78265
    },
-   "smallerThanShadcn": 16
+   "smallerThanShadcn": 19
   },
   "axe": {
-   "audited": 80,
+   "audited": 83,
    "withViolations": 0
   },
   "withoutJs": {
-   "static": 33,
-   "same": 10,
+   "static": 34,
+   "same": 12,
    "reduced": 21,
    "more": 16,
    "no-preview": 1
@@ -933,6 +933,50 @@
      "visible": 26,
      "focusable": 5,
      "text": 59
+    }
+   }
+  },
+  "context-menu": {
+   "shadcn": true,
+   "css": {
+    "utilities": {
+     "bytes": 279,
+     "gzip": 175
+    },
+    "rules": {
+     "bytes": 0,
+     "gzip": 20
+    },
+    "total": {
+     "bytes": 279,
+     "gzip": 175
+    }
+   },
+   "shadcnCss": {
+    "bytes": 12793,
+    "gzip": 2319
+   },
+   "js": {
+    "scripts": 1,
+    "consumerRuntime": false,
+    "bytes": 801,
+    "gzip": 438
+   },
+   "axe": {
+    "light": [],
+    "dark": []
+   },
+   "withoutJs": {
+    "status": "same",
+    "js": {
+     "visible": 6,
+     "focusable": 1,
+     "text": 28
+    },
+    "noJs": {
+     "visible": 6,
+     "focusable": 1,
+     "text": 28
     }
    }
   },
@@ -1840,6 +1884,50 @@
     }
    }
   },
+  "menubar": {
+   "shadcn": true,
+   "css": {
+    "utilities": {
+     "bytes": 3519,
+     "gzip": 993
+    },
+    "rules": {
+     "bytes": 69,
+     "gzip": 86
+    },
+    "total": {
+     "bytes": 3588,
+     "gzip": 1041
+    }
+   },
+   "shadcnCss": {
+    "bytes": 14937,
+    "gzip": 2377
+   },
+   "js": {
+    "scripts": 1,
+    "consumerRuntime": false,
+    "bytes": 1714,
+    "gzip": 710
+   },
+   "axe": {
+    "light": [],
+    "dark": []
+   },
+   "withoutJs": {
+    "status": "same",
+    "js": {
+     "visible": 10,
+     "focusable": 2,
+     "text": 16
+    },
+    "noJs": {
+     "visible": 10,
+     "focusable": 2,
+     "text": 16
+    }
+   }
+  },
   "merchant-card": {
    "shadcn": false,
    "css": {
@@ -2348,6 +2436,45 @@
     }
    }
   },
+  "scroll-area": {
+   "shadcn": true,
+   "css": {
+    "utilities": {
+     "bytes": 2895,
+     "gzip": 820
+    },
+    "rules": {
+     "bytes": 0,
+     "gzip": 20
+    },
+    "total": {
+     "bytes": 2895,
+     "gzip": 820
+    }
+   },
+   "shadcnCss": {
+    "bytes": 3354,
+    "gzip": 976
+   },
+   "js": null,
+   "axe": {
+    "light": [],
+    "dark": []
+   },
+   "withoutJs": {
+    "status": "static",
+    "js": {
+     "visible": 16,
+     "focusable": 1,
+     "text": 138
+    },
+    "noJs": {
+     "visible": 16,
+     "focusable": 1,
+     "text": 138
+    }
+   }
+  },
   "section": {
    "shadcn": false,
    "css": {
@@ -2785,14 +2912,14 @@
    "withoutJs": {
     "status": "static",
     "js": {
-     "visible": 57,
-     "focusable": 6,
-     "text": 353
+     "visible": 90,
+     "focusable": 12,
+     "text": 424
     },
     "noJs": {
-     "visible": 57,
-     "focusable": 6,
-     "text": 353
+     "visible": 90,
+     "focusable": 12,
+     "text": 424
     }
    }
   },

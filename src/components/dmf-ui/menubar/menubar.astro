@@ -1,0 +1,96 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import { cn } from "../utils";
+
+type Props = HTMLAttributes<"div"> & { label?: string };
+
+const { class: className, label, ...props } = Astro.props;
+---
+
+<div
+  role="menubar"
+  aria-label={label}
+  data-slot="menubar"
+  data-dmf-menubar
+  class={cn("flex h-9 items-center gap-1 rounded-md border bg-background p-1 shadow-xs", className)}
+  {...props}
+>
+  <slot />
+</div>
+
+<script>
+  // Arrow keys move between the menus of one menubar. When a menu is open, the arrow key opens the neighbour, and
+  // pointing at another trigger while a menu is open switches to it, as native menu bars do.
+  const OPEN = "dropdown-menu:set";
+  function setOpen(menu: HTMLElement, open: boolean) {
+    menu.dispatchEvent(new CustomEvent(OPEN, { detail: { open } }));
+  }
+  function triggerOf(menu: HTMLElement) {
+    return menu.querySelector<HTMLElement>('[data-slot="dropdown-menu-trigger"]');
+  }
+  function bind(bar: HTMLElement) {
+    if (bar.dataset.dmfMenubarReady === "true") return;
+    bar.dataset.dmfMenubarReady = "true";
+    const menus = () => Array.from(bar.querySelectorAll<HTMLElement>("[data-dmf-dropdown-menu][data-menubar-part=\"menu\"]"));
+    const openMenu = () => menus().find(m => m.dataset.dmfMenubarOpen === "true") ?? null;
+    for (const menu of menus()) {
+      menu.addEventListener("dropdown-menu:open-change", (event: Event) => {
+        const open = (event as CustomEvent<{ open: boolean }>).detail?.open === true;
+        menu.dataset.dmfMenubarOpen = String(open);
+        if (open) for (const other of menus()) if (other !== menu && other.dataset.dmfMenubarOpen === "true") setOpen(other, false);
+      });
+    }
+    bar.addEventListener("pointerover", (event: PointerEvent) => {
+      const trigger = (event.target as HTMLElement).closest<HTMLElement>('[data-menubar-part="trigger"]');
+      const menu = trigger?.closest<HTMLElement>("[data-dmf-dropdown-menu]");
+      const open = openMenu();
+      if (!menu || !open || open === menu) return;
+      setOpen(open, false);
+      setOpen(menu, true);
+    });
+  }
+  // The open menu's content is portalled out of the menubar, so arrow keys are read at the document: from a trigger,
+  // or from the content of the menu that is open.
+  function onKeydown(event: KeyboardEvent) {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    const target = event.target as HTMLElement;
+    for (const bar of document.querySelectorAll<HTMLElement>("[data-dmf-menubar]")) {
+      const list = Array.from(bar.querySelectorAll<HTMLElement>("[data-dmf-dropdown-menu][data-menubar-part=\"menu\"]"));
+      const current = list.find(m => triggerOf(m) === target) ?? list.find(m => m.dataset.dmfMenubarOpen === "true");
+      if (!current) continue;
+      if (!(triggerOf(current) === target || current.dataset.dmfMenubarOpen === "true")) continue;
+      const index = list.indexOf(current);
+      const next = list[(index + (event.key === "ArrowRight" ? 1 : list.length - 1)) % list.length];
+      const wasOpen = current.dataset.dmfMenubarOpen === "true";
+      event.preventDefault();
+      if (!wasOpen) { triggerOf(next)?.focus(); return; }
+      // A closing menu gives focus back to its own trigger when its exit finishes, which can be after the neighbour has
+      // opened. Wait for that restore (or a short timeout), then open the neighbour and focus its trigger.
+      const closing = triggerOf(current);
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        document.removeEventListener("focusin", onFocus, true);
+        triggerOf(next)?.focus();
+        setOpen(next, true);
+      };
+      const onFocus = (focusEvent: FocusEvent) => {
+        if (focusEvent.target === closing) setTimeout(finish, 0);
+      };
+      document.addEventListener("focusin", onFocus, true);
+      setOpen(current, false);
+      setTimeout(finish, 400);
+      return;
+    }
+  }
+  function initialize() {
+    document.querySelectorAll<HTMLElement>("[data-dmf-menubar]").forEach(bind);
+  }
+  initialize();
+  document.addEventListener("astro:page-load", initialize);
+  // Removing first keeps one listener when a page is swapped in without a reload.
+  document.removeEventListener("keydown", onKeydown);
+  document.addEventListener("keydown", onKeydown);
+</script>

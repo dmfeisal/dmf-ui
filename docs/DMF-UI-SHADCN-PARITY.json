@@ -25,18 +25,15 @@
  "shadcnOnly": [
   "calendar",
   "chart",
-  "context-menu",
-  "menubar",
-  "scroll-area",
   "sonner"
  ],
  "totals": {
-  "families": 51,
-  "match": 931,
-  "intentional": 832,
-  "gap": 1,
+  "families": 54,
+  "match": 992,
+  "intentional": 971,
+  "gap": 0,
   "differs": 0,
-  "extra": 1
+  "extra": 0
  },
  "families": {
   "accordion": {
@@ -6139,6 +6136,886 @@
    },
    "measured": null
   },
+  "context-menu": {
+   "name": "Context Menu",
+   "shadcn": {
+    "source": "vendor/shadcn/base/context-menu.tsx.txt",
+    "sha256": "e4359306eb2242681388aa1b3a541de49dce46c375db1593f8d3362f6bb023ca",
+    "docs": "vendor/shadcn/docs/context-menu.mdx"
+   },
+   "counts": {
+    "match": 30,
+    "intentional": 60,
+    "gap": 0,
+    "differs": 0,
+    "extra": 0
+   },
+   "parts": [
+    {
+     "id": "parts:ContextMenu",
+     "value": "ContextMenu",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ContextMenuCheckboxItem",
+     "value": "ContextMenuCheckboxItem",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ContextMenuContent",
+     "value": "ContextMenuContent",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ContextMenuGroup",
+     "value": "ContextMenuGroup",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ContextMenuItem",
+     "value": "ContextMenuItem",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ContextMenuLabel",
+     "value": "ContextMenuLabel",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ContextMenuPortal",
+     "value": "ContextMenuPortal",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ContextMenuRadioGroup",
+     "value": "ContextMenuRadioGroup",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ContextMenuRadioItem",
+     "value": "ContextMenuRadioItem",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ContextMenuSeparator",
+     "value": "ContextMenuSeparator",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ContextMenuShortcut",
+     "value": "ContextMenuShortcut",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ContextMenuSub",
+     "value": "ContextMenuSub",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ContextMenuSubContent",
+     "value": "ContextMenuSubContent",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ContextMenuSubTrigger",
+     "value": "ContextMenuSubTrigger",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ContextMenuTrigger",
+     "value": "ContextMenuTrigger",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "slots": [
+    {
+     "id": "slots:context-menu",
+     "value": "context-menu",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:context-menu-checkbox-item",
+     "value": "context-menu-checkbox-item",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Context Menu part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a context-menu-part marker instead."
+    },
+    {
+     "id": "slots:context-menu-content",
+     "value": "context-menu-content",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Context Menu part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a context-menu-part marker instead."
+    },
+    {
+     "id": "slots:context-menu-group",
+     "value": "context-menu-group",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Context Menu part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a context-menu-part marker instead."
+    },
+    {
+     "id": "slots:context-menu-item",
+     "value": "context-menu-item",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Context Menu part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a context-menu-part marker instead."
+    },
+    {
+     "id": "slots:context-menu-label",
+     "value": "context-menu-label",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Context Menu part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a context-menu-part marker instead."
+    },
+    {
+     "id": "slots:context-menu-portal",
+     "value": "context-menu-portal",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Context Menu part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a context-menu-part marker instead."
+    },
+    {
+     "id": "slots:context-menu-radio-group",
+     "value": "context-menu-radio-group",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Context Menu part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a context-menu-part marker instead."
+    },
+    {
+     "id": "slots:context-menu-radio-item",
+     "value": "context-menu-radio-item",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Context Menu part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a context-menu-part marker instead."
+    },
+    {
+     "id": "slots:context-menu-separator",
+     "value": "context-menu-separator",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Context Menu part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a context-menu-part marker instead."
+    },
+    {
+     "id": "slots:context-menu-shortcut",
+     "value": "context-menu-shortcut",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Context Menu part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a context-menu-part marker instead."
+    },
+    {
+     "id": "slots:context-menu-sub",
+     "value": "context-menu-sub",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Context Menu part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a context-menu-part marker instead."
+    },
+    {
+     "id": "slots:context-menu-sub-content",
+     "value": "context-menu-sub-content",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Context Menu part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a context-menu-part marker instead."
+    },
+    {
+     "id": "slots:context-menu-sub-trigger",
+     "value": "context-menu-sub-trigger",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Context Menu part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a context-menu-part marker instead."
+    },
+    {
+     "id": "slots:context-menu-trigger",
+     "value": "context-menu-trigger",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:dropdown-menu-trigger",
+     "value": "dropdown-menu-trigger",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "The trigger slot the menu runtime requires. The Context Menu trigger anchor uses it, so the runtime can open and position the menu."
+    }
+   ],
+   "variants": {
+    "align": [
+     {
+      "id": "variants.align:center",
+      "value": "center",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Placement value that Dropdown Menu supports. The Context Menu part passes it through to the Dropdown Menu part."
+     },
+     {
+      "id": "variants.align:end",
+      "value": "end",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Placement value that Dropdown Menu supports. The Context Menu part passes it through to the Dropdown Menu part."
+     },
+     {
+      "id": "variants.align:start",
+      "value": "start",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Placement value that Dropdown Menu supports. The Context Menu part passes it through to the Dropdown Menu part."
+     }
+    ],
+    "side": [
+     {
+      "id": "variants.side:inline-end",
+      "value": "inline-end",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Placement value that Dropdown Menu supports. The Context Menu part passes it through to the Dropdown Menu part."
+     },
+     {
+      "id": "variants.side:inline-start",
+      "value": "inline-start",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Placement value that Dropdown Menu supports. The Context Menu part passes it through to the Dropdown Menu part."
+     },
+     {
+      "id": "variants.side:left",
+      "value": "left",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Placement value that Dropdown Menu supports. The Context Menu part passes it through to the Dropdown Menu part."
+     },
+     {
+      "id": "variants.side:right",
+      "value": "right",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Placement value that Dropdown Menu supports. The Context Menu part passes it through to the Dropdown Menu part."
+     }
+    ],
+    "variant": [
+     {
+      "id": "variants.variant:default",
+      "value": "default",
+      "shadcn": true,
+      "dmf": true,
+      "status": "match"
+     },
+     {
+      "id": "variants.variant:destructive",
+      "value": "destructive",
+      "shadcn": true,
+      "dmf": true,
+      "status": "match"
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "props.ContextMenu.align",
+     "component": "ContextMenu",
+     "prop": "align",
+     "shadcn": null,
+     "dmf": {
+      "default": "start"
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenu.alignOffset",
+     "component": "ContextMenu",
+     "prop": "alignOffset",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenu.avoidCollisions",
+     "component": "ContextMenu",
+     "prop": "avoidCollisions",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenu.closeOnClickOutside",
+     "component": "ContextMenu",
+     "prop": "closeOnClickOutside",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dismissal prop of the Dropdown Menu root that the Context Menu root passes through."
+    },
+    {
+     "id": "props.ContextMenu.closeOnEscape",
+     "component": "ContextMenu",
+     "prop": "closeOnEscape",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dismissal prop of the Dropdown Menu root that the Context Menu root passes through."
+    },
+    {
+     "id": "props.ContextMenu.closeOnSelect",
+     "component": "ContextMenu",
+     "prop": "closeOnSelect",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dismissal prop of the Dropdown Menu root that the Context Menu root passes through."
+    },
+    {
+     "id": "props.ContextMenu.collisionPadding",
+     "component": "ContextMenu",
+     "prop": "collisionPadding",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenu.highlightItemOnHover",
+     "component": "ContextMenu",
+     "prop": "highlightItemOnHover",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dismissal prop of the Dropdown Menu root that the Context Menu root passes through."
+    },
+    {
+     "id": "props.ContextMenu.side",
+     "component": "ContextMenu",
+     "prop": "side",
+     "shadcn": null,
+     "dmf": {
+      "default": "bottom"
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenu.sideOffset",
+     "component": "ContextMenu",
+     "prop": "sideOffset",
+     "shadcn": null,
+     "dmf": {
+      "default": "0"
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuCheckboxItem.checked",
+     "component": "ContextMenuCheckboxItem",
+     "prop": "checked",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.ContextMenuCheckboxItem.defaultChecked",
+     "component": "ContextMenuCheckboxItem",
+     "prop": "defaultChecked",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuCheckboxItem.disabled",
+     "component": "ContextMenuCheckboxItem",
+     "prop": "disabled",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuCheckboxItem.inset",
+     "component": "ContextMenuCheckboxItem",
+     "prop": "inset",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.ContextMenuCheckboxItem.value",
+     "component": "ContextMenuCheckboxItem",
+     "prop": "value",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuCheckboxItem.variant",
+     "component": "ContextMenuCheckboxItem",
+     "prop": "variant",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuContent.align",
+     "component": "ContextMenuContent",
+     "prop": "align",
+     "shadcn": {
+      "default": "start"
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.ContextMenuContent.alignOffset",
+     "component": "ContextMenuContent",
+     "prop": "alignOffset",
+     "shadcn": {
+      "default": "4"
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.ContextMenuContent.avoidCollisions",
+     "component": "ContextMenuContent",
+     "prop": "avoidCollisions",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuContent.collisionPadding",
+     "component": "ContextMenuContent",
+     "prop": "collisionPadding",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuContent.side",
+     "component": "ContextMenuContent",
+     "prop": "side",
+     "shadcn": {
+      "default": "right"
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.ContextMenuContent.sideOffset",
+     "component": "ContextMenuContent",
+     "prop": "sideOffset",
+     "shadcn": {
+      "default": "0"
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.ContextMenuItem.as",
+     "component": "ContextMenuItem",
+     "prop": "as",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuItem.disabled",
+     "component": "ContextMenuItem",
+     "prop": "disabled",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuItem.inset",
+     "component": "ContextMenuItem",
+     "prop": "inset",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.ContextMenuItem.variant",
+     "component": "ContextMenuItem",
+     "prop": "variant",
+     "shadcn": {
+      "default": "default"
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.ContextMenuLabel.inset",
+     "component": "ContextMenuLabel",
+     "prop": "inset",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.ContextMenuRadioItem.defaultChecked",
+     "component": "ContextMenuRadioItem",
+     "prop": "defaultChecked",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuRadioItem.disabled",
+     "component": "ContextMenuRadioItem",
+     "prop": "disabled",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuRadioItem.inset",
+     "component": "ContextMenuRadioItem",
+     "prop": "inset",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.ContextMenuRadioItem.value",
+     "component": "ContextMenuRadioItem",
+     "prop": "value",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuRadioItem.variant",
+     "component": "ContextMenuRadioItem",
+     "prop": "variant",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuSubContent.align",
+     "component": "ContextMenuSubContent",
+     "prop": "align",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuSubContent.alignOffset",
+     "component": "ContextMenuSubContent",
+     "prop": "alignOffset",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuSubContent.side",
+     "component": "ContextMenuSubContent",
+     "prop": "side",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuSubContent.sideOffset",
+     "component": "ContextMenuSubContent",
+     "prop": "sideOffset",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuSubTrigger.disabled",
+     "component": "ContextMenuSubTrigger",
+     "prop": "disabled",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Context Menu part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.ContextMenuSubTrigger.inset",
+     "component": "ContextMenuSubTrigger",
+     "prop": "inset",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    }
+   ],
+   "dataAttributes": [
+    {
+     "id": "dataAttributes:data-context-menu-part",
+     "value": "data-context-menu-part",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "Marker the part sets, so the family can be identified in the DOM."
+    },
+    {
+     "id": "dataAttributes:data-dmf-context-ready",
+     "value": "data-dmf-context-ready",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "Set by the context menu runtime once it has bound the right-click and context-menu key."
+    },
+    {
+     "id": "dataAttributes:data-inset",
+     "value": "data-inset",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    },
+    {
+     "id": "dataAttributes:data-variant",
+     "value": "data-variant",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    }
+   ],
+   "stateHooks": [
+    {
+     "id": "stateHooks:aria-expanded",
+     "value": "aria-expanded",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    },
+    {
+     "id": "stateHooks:data-closed",
+     "value": "data-closed",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    },
+    {
+     "id": "stateHooks:data-disabled",
+     "value": "data-disabled",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    },
+    {
+     "id": "stateHooks:data-highlighted",
+     "value": "data-highlighted",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    },
+    {
+     "id": "stateHooks:data-inset",
+     "value": "data-inset",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    },
+    {
+     "id": "stateHooks:data-open",
+     "value": "data-open",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    },
+    {
+     "id": "stateHooks:data-side",
+     "value": "data-side",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    },
+    {
+     "id": "stateHooks:data-variant",
+     "value": "data-variant",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    }
+   ],
+   "nova": {
+    "classes": [
+     "cn-context-menu-checkbox-item",
+     "cn-context-menu-content",
+     "cn-context-menu-content-logical",
+     "cn-context-menu-item",
+     "cn-context-menu-item-indicator",
+     "cn-context-menu-label",
+     "cn-context-menu-radio-item",
+     "cn-context-menu-separator",
+     "cn-context-menu-shortcut",
+     "cn-context-menu-sub-trigger",
+     "cn-context-menu-subcontent",
+     "cn-context-menu-trigger",
+     "cn-menu-target",
+     "cn-menu-translucent",
+     "cn-rtl-flip"
+    ],
+    "cva": {}
+   },
+   "measured": null
+  },
   "dialog": {
    "name": "Dialog",
    "shadcn": {
@@ -10766,10 +11643,10 @@
    },
    "counts": {
     "match": 11,
-    "intentional": 26,
-    "gap": 1,
+    "intentional": 28,
+    "gap": 0,
     "differs": 0,
-    "extra": 1
+    "extra": 0
    },
    "parts": [
     {
@@ -11109,7 +11986,8 @@
      "value": "aria-invalid",
      "shadcn": true,
      "dmf": false,
-     "status": "gap"
+     "status": "intentional",
+     "reason": "Validation is passed as aria-invalid on the native input, the same convention as DMF Input and Field. The runtime copies it to the root data-invalid, which the slots style from."
     },
     {
      "id": "stateHooks:data-active",
@@ -11123,7 +12001,8 @@
      "value": "data-invalid",
      "shadcn": false,
      "dmf": true,
-     "status": "extra"
+     "status": "intentional",
+     "reason": "Set by the runtime on the root from the input aria-invalid. The slots read it to show the invalid border and ring."
     },
     {
      "id": "stateHooks:data-show",
@@ -12257,6 +13136,966 @@
      "dark": 0
     }
    }
+  },
+  "menubar": {
+   "name": "Menubar",
+   "shadcn": {
+    "source": "vendor/shadcn/base/menubar.tsx.txt",
+    "sha256": "0abe1b7b30525404044f1bf693e2a31f624260aec61a6d19271ac1c21f9cc26d",
+    "docs": "vendor/shadcn/docs/menubar.mdx"
+   },
+   "counts": {
+    "match": 28,
+    "intentional": 70,
+    "gap": 0,
+    "differs": 0,
+    "extra": 0
+   },
+   "parts": [
+    {
+     "id": "parts:Menubar",
+     "value": "Menubar",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:MenubarCheckboxItem",
+     "value": "MenubarCheckboxItem",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:MenubarContent",
+     "value": "MenubarContent",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:MenubarGroup",
+     "value": "MenubarGroup",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:MenubarItem",
+     "value": "MenubarItem",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:MenubarLabel",
+     "value": "MenubarLabel",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:MenubarMenu",
+     "value": "MenubarMenu",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:MenubarPortal",
+     "value": "MenubarPortal",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:MenubarRadioGroup",
+     "value": "MenubarRadioGroup",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:MenubarRadioItem",
+     "value": "MenubarRadioItem",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:MenubarSeparator",
+     "value": "MenubarSeparator",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:MenubarShortcut",
+     "value": "MenubarShortcut",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:MenubarSub",
+     "value": "MenubarSub",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:MenubarSubContent",
+     "value": "MenubarSubContent",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:MenubarSubTrigger",
+     "value": "MenubarSubTrigger",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:MenubarTrigger",
+     "value": "MenubarTrigger",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "slots": [
+    {
+     "id": "slots:dropdown-menu-trigger",
+     "value": "dropdown-menu-trigger",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "The trigger slot the menu runtime requires. The Menubar trigger uses it, so the runtime can open and position the menu."
+    },
+    {
+     "id": "slots:menubar",
+     "value": "menubar",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:menubar-checkbox-item",
+     "value": "menubar-checkbox-item",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Menubar part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a menubar-part marker instead."
+    },
+    {
+     "id": "slots:menubar-content",
+     "value": "menubar-content",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Menubar part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a menubar-part marker instead."
+    },
+    {
+     "id": "slots:menubar-group",
+     "value": "menubar-group",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Menubar part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a menubar-part marker instead."
+    },
+    {
+     "id": "slots:menubar-item",
+     "value": "menubar-item",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Menubar part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a menubar-part marker instead."
+    },
+    {
+     "id": "slots:menubar-label",
+     "value": "menubar-label",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Menubar part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a menubar-part marker instead."
+    },
+    {
+     "id": "slots:menubar-menu",
+     "value": "menubar-menu",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Menubar part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a menubar-part marker instead."
+    },
+    {
+     "id": "slots:menubar-portal",
+     "value": "menubar-portal",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Menubar part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a menubar-part marker instead."
+    },
+    {
+     "id": "slots:menubar-radio-group",
+     "value": "menubar-radio-group",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Menubar part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a menubar-part marker instead."
+    },
+    {
+     "id": "slots:menubar-radio-item",
+     "value": "menubar-radio-item",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Menubar part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a menubar-part marker instead."
+    },
+    {
+     "id": "slots:menubar-separator",
+     "value": "menubar-separator",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Menubar part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a menubar-part marker instead."
+    },
+    {
+     "id": "slots:menubar-shortcut",
+     "value": "menubar-shortcut",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Menubar part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a menubar-part marker instead."
+    },
+    {
+     "id": "slots:menubar-sub",
+     "value": "menubar-sub",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Menubar part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a menubar-part marker instead."
+    },
+    {
+     "id": "slots:menubar-sub-content",
+     "value": "menubar-sub-content",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Menubar part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a menubar-part marker instead."
+    },
+    {
+     "id": "slots:menubar-sub-trigger",
+     "value": "menubar-sub-trigger",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Menubar part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a menubar-part marker instead."
+    },
+    {
+     "id": "slots:menubar-trigger",
+     "value": "menubar-trigger",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Menubar part. Its markup is the Dropdown Menu part, because the menu runtime finds triggers, content and items by their dropdown-menu-* slots. The part carries a menubar-part marker instead."
+    }
+   ],
+   "variants": {
+    "align": [
+     {
+      "id": "variants.align:center",
+      "value": "center",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Placement value that Dropdown Menu supports. The Menubar part passes it through to the Dropdown Menu part."
+     },
+     {
+      "id": "variants.align:end",
+      "value": "end",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Placement value that Dropdown Menu supports. The Menubar part passes it through to the Dropdown Menu part."
+     },
+     {
+      "id": "variants.align:start",
+      "value": "start",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Placement value that Dropdown Menu supports. The Menubar part passes it through to the Dropdown Menu part."
+     }
+    ],
+    "side": [
+     {
+      "id": "variants.side:inline-end",
+      "value": "inline-end",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Placement value that Dropdown Menu supports. The Menubar part passes it through to the Dropdown Menu part."
+     },
+     {
+      "id": "variants.side:inline-start",
+      "value": "inline-start",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Placement value that Dropdown Menu supports. The Menubar part passes it through to the Dropdown Menu part."
+     },
+     {
+      "id": "variants.side:left",
+      "value": "left",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Placement value that Dropdown Menu supports. The Menubar part passes it through to the Dropdown Menu part."
+     },
+     {
+      "id": "variants.side:right",
+      "value": "right",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Placement value that Dropdown Menu supports. The Menubar part passes it through to the Dropdown Menu part."
+     }
+    ],
+    "variant": [
+     {
+      "id": "variants.variant:default",
+      "value": "default",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Item variant that Dropdown Menu supports. The Menubar part passes it through to the Dropdown Menu item."
+     },
+     {
+      "id": "variants.variant:destructive",
+      "value": "destructive",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "Item variant that Dropdown Menu supports. The Menubar part passes it through to the Dropdown Menu item."
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "props.Menubar.label",
+     "component": "Menubar",
+     "prop": "label",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Accessible name for the menubar, because a menubar is a named landmark for assistive technology."
+    },
+    {
+     "id": "props.MenubarCheckboxItem.checked",
+     "component": "MenubarCheckboxItem",
+     "prop": "checked",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.MenubarCheckboxItem.defaultChecked",
+     "component": "MenubarCheckboxItem",
+     "prop": "defaultChecked",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarCheckboxItem.disabled",
+     "component": "MenubarCheckboxItem",
+     "prop": "disabled",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarCheckboxItem.inset",
+     "component": "MenubarCheckboxItem",
+     "prop": "inset",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.MenubarCheckboxItem.value",
+     "component": "MenubarCheckboxItem",
+     "prop": "value",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarCheckboxItem.variant",
+     "component": "MenubarCheckboxItem",
+     "prop": "variant",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarContent.align",
+     "component": "MenubarContent",
+     "prop": "align",
+     "shadcn": {
+      "default": "start"
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.MenubarContent.alignOffset",
+     "component": "MenubarContent",
+     "prop": "alignOffset",
+     "shadcn": {
+      "default": "-4"
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.MenubarContent.avoidCollisions",
+     "component": "MenubarContent",
+     "prop": "avoidCollisions",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarContent.collisionPadding",
+     "component": "MenubarContent",
+     "prop": "collisionPadding",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarContent.side",
+     "component": "MenubarContent",
+     "prop": "side",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarContent.sideOffset",
+     "component": "MenubarContent",
+     "prop": "sideOffset",
+     "shadcn": {
+      "default": "8"
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.MenubarItem.as",
+     "component": "MenubarItem",
+     "prop": "as",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarItem.disabled",
+     "component": "MenubarItem",
+     "prop": "disabled",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarItem.inset",
+     "component": "MenubarItem",
+     "prop": "inset",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.MenubarItem.variant",
+     "component": "MenubarItem",
+     "prop": "variant",
+     "shadcn": {
+      "default": "default"
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.MenubarLabel.inset",
+     "component": "MenubarLabel",
+     "prop": "inset",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.MenubarMenu.align",
+     "component": "MenubarMenu",
+     "prop": "align",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarMenu.alignOffset",
+     "component": "MenubarMenu",
+     "prop": "alignOffset",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarMenu.avoidCollisions",
+     "component": "MenubarMenu",
+     "prop": "avoidCollisions",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarMenu.closeOnClickOutside",
+     "component": "MenubarMenu",
+     "prop": "closeOnClickOutside",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarMenu.closeOnEscape",
+     "component": "MenubarMenu",
+     "prop": "closeOnEscape",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarMenu.closeOnSelect",
+     "component": "MenubarMenu",
+     "prop": "closeOnSelect",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarMenu.collisionPadding",
+     "component": "MenubarMenu",
+     "prop": "collisionPadding",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarMenu.defaultOpen",
+     "component": "MenubarMenu",
+     "prop": "defaultOpen",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarMenu.defaultValue",
+     "component": "MenubarMenu",
+     "prop": "defaultValue",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarMenu.defaultValues",
+     "component": "MenubarMenu",
+     "prop": "defaultValues",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarMenu.highlightItemOnHover",
+     "component": "MenubarMenu",
+     "prop": "highlightItemOnHover",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarMenu.lockScroll",
+     "component": "MenubarMenu",
+     "prop": "lockScroll",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarMenu.side",
+     "component": "MenubarMenu",
+     "prop": "side",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarMenu.sideOffset",
+     "component": "MenubarMenu",
+     "prop": "sideOffset",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarRadioItem.defaultChecked",
+     "component": "MenubarRadioItem",
+     "prop": "defaultChecked",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarRadioItem.disabled",
+     "component": "MenubarRadioItem",
+     "prop": "disabled",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarRadioItem.inset",
+     "component": "MenubarRadioItem",
+     "prop": "inset",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.MenubarRadioItem.value",
+     "component": "MenubarRadioItem",
+     "prop": "value",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarRadioItem.variant",
+     "component": "MenubarRadioItem",
+     "prop": "variant",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarSubContent.align",
+     "component": "MenubarSubContent",
+     "prop": "align",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarSubContent.alignOffset",
+     "component": "MenubarSubContent",
+     "prop": "alignOffset",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarSubContent.side",
+     "component": "MenubarSubContent",
+     "prop": "side",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarSubContent.sideOffset",
+     "component": "MenubarSubContent",
+     "prop": "sideOffset",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarSubTrigger.disabled",
+     "component": "MenubarSubTrigger",
+     "prop": "disabled",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Dropdown Menu prop, passed through by this Menubar part to the Dropdown Menu part it wraps."
+    },
+    {
+     "id": "props.MenubarSubTrigger.inset",
+     "component": "MenubarSubTrigger",
+     "prop": "inset",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": {
+      "default": null
+     },
+     "status": "match"
+    }
+   ],
+   "dataAttributes": [
+    {
+     "id": "dataAttributes:data-dmf-menubar-open",
+     "value": "data-dmf-menubar-open",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "Set by the menubar runtime to track which menu is open, so arrow keys can move between menus."
+    },
+    {
+     "id": "dataAttributes:data-dmf-menubar-ready",
+     "value": "data-dmf-menubar-ready",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "Set by the menubar runtime to track which menu is open, so arrow keys can move between menus."
+    },
+    {
+     "id": "dataAttributes:data-inset",
+     "value": "data-inset",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    },
+    {
+     "id": "dataAttributes:data-menubar-part",
+     "value": "data-menubar-part",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "Marker the part sets, so the family can be identified in the DOM."
+    },
+    {
+     "id": "dataAttributes:data-variant",
+     "value": "data-variant",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    }
+   ],
+   "stateHooks": [
+    {
+     "id": "stateHooks:aria-expanded",
+     "value": "aria-expanded",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "stateHooks:data-closed",
+     "value": "data-closed",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    },
+    {
+     "id": "stateHooks:data-disabled",
+     "value": "data-disabled",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    },
+    {
+     "id": "stateHooks:data-highlighted",
+     "value": "data-highlighted",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    },
+    {
+     "id": "stateHooks:data-inset",
+     "value": "data-inset",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    },
+    {
+     "id": "stateHooks:data-open",
+     "value": "data-open",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    },
+    {
+     "id": "stateHooks:data-side",
+     "value": "data-side",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    },
+    {
+     "id": "stateHooks:data-variant",
+     "value": "data-variant",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "State that the Dropdown Menu runtime or CSS sets on its items and menus. Same state as shadcn, set by a different runtime."
+    }
+   ],
+   "nova": {
+    "classes": [
+     "cn-menu-target",
+     "cn-menu-translucent",
+     "cn-menubar",
+     "cn-menubar-checkbox-item",
+     "cn-menubar-checkbox-item-indicator",
+     "cn-menubar-content",
+     "cn-menubar-content-logical",
+     "cn-menubar-item",
+     "cn-menubar-label",
+     "cn-menubar-radio-item",
+     "cn-menubar-radio-item-indicator",
+     "cn-menubar-separator",
+     "cn-menubar-shortcut",
+     "cn-menubar-sub-content",
+     "cn-menubar-sub-trigger",
+     "cn-menubar-trigger"
+    ],
+    "cva": {}
+   },
+   "measured": null
   },
   "native-select": {
    "name": "Native Select",
@@ -14700,6 +16539,122 @@
      "cn-resizable-handle",
      "cn-resizable-handle-icon",
      "cn-resizable-panel-group"
+    ],
+    "cva": {}
+   },
+   "measured": null
+  },
+  "scroll-area": {
+   "name": "Scroll Area",
+   "shadcn": {
+    "source": "vendor/shadcn/base/scroll-area.tsx.txt",
+    "sha256": "7e49845827447091a6493473779a05ba45cb8302e3703a6f9e4225dd6315cce2",
+    "docs": "vendor/shadcn/docs/scroll-area.mdx"
+   },
+   "counts": {
+    "match": 3,
+    "intentional": 7,
+    "gap": 0,
+    "differs": 0,
+    "extra": 0
+   },
+   "parts": [
+    {
+     "id": "parts:ScrollArea",
+     "value": "ScrollArea",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ScrollBar",
+     "value": "ScrollBar",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Native scrolling: the viewport scrolls with the browser scrollbar, styled with scrollbar-color and scrollbar-width. A custom thumb would need its own scroll-position runtime, so no ScrollBar element is rendered."
+    }
+   ],
+   "slots": [
+    {
+     "id": "slots:scroll-area",
+     "value": "scroll-area",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:scroll-area-scrollbar",
+     "value": "scroll-area-scrollbar",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Native scrolling: the viewport scrolls with the browser scrollbar, styled with scrollbar-color and scrollbar-width. A custom thumb would need its own scroll-position runtime, so no ScrollBar element is rendered."
+    },
+    {
+     "id": "slots:scroll-area-thumb",
+     "value": "scroll-area-thumb",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Native scrolling: the viewport scrolls with the browser scrollbar, styled with scrollbar-color and scrollbar-width. A custom thumb would need its own scroll-position runtime, so no ScrollBar element is rendered."
+    },
+    {
+     "id": "slots:scroll-area-viewport",
+     "value": "scroll-area-viewport",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "variants": {},
+   "props": [
+    {
+     "id": "props.ScrollArea.label",
+     "component": "ScrollArea",
+     "prop": "label",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "DMF adds label as the accessible name of the scrolling viewport, because the viewport is focusable and a named region is required for keyboard users."
+    }
+   ],
+   "dataAttributes": [
+    {
+     "id": "dataAttributes:data-orientation",
+     "value": "data-orientation",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Only the custom ScrollBar sets orientation; the native scrollbar needs no attribute."
+    }
+   ],
+   "stateHooks": [
+    {
+     "id": "stateHooks:data-horizontal",
+     "value": "data-horizontal",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Only the custom ScrollBar reads orientation; the native scrollbar needs no state hook."
+    },
+    {
+     "id": "stateHooks:data-vertical",
+     "value": "data-vertical",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Only the custom ScrollBar reads orientation; the native scrollbar needs no state hook."
+    }
+   ],
+   "nova": {
+    "classes": [
+     "cn-scroll-area",
+     "cn-scroll-area-scrollbar",
+     "cn-scroll-area-thumb",
+     "cn-scroll-area-viewport"
     ],
     "cva": {}
    },

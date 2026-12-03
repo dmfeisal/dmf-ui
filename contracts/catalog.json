@@ -9116,6 +9116,721 @@
       ]
     },
     {
+      "slug": "context-menu",
+      "name": "Context Menu",
+      "category": "Overlays & Disclosure",
+      "description": "A menu that opens at the pointer when a user right-clicks an area, or presses the context-menu key.",
+      "options": [
+        [
+          "side",
+          "top | right | bottom | left",
+          "bottom"
+        ],
+        [
+          "align",
+          "start | center | end",
+          "start"
+        ],
+        [
+          "sideOffset",
+          "number",
+          "0"
+        ]
+      ],
+      "accessibility": [
+        "Right-click, or the context-menu key and Shift+F10 on the focused area, open the menu. The area is focusable, so keyboard users can reach it.",
+        "Items, groups, radio and checkbox items, and submenus behave as in Dropdown Menu.",
+        "The menu is a dropdown anchored to a point. It does not replace the browser menu on text fields or links without this area around them."
+      ],
+      "documentation": "src/data/menu-documentation.ts",
+      "previousCategory": "Disclosure",
+      "domains": [
+        "Business Dashboard"
+      ],
+      "kind": "component",
+      "package": "dmf-ui",
+      "entry": "./src/components/dmf-ui/context-menu/index.ts",
+      "parts": [
+        {
+          "file": "src/components/dmf-ui/context-menu/context-menu-checkbox-item.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "checked",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "defaultChecked",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "variant",
+              "type": "\"default\" | \"destructive\"",
+              "optional": true
+            },
+            {
+              "name": "inset",
+              "type": "boolean",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"button\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"button\"> & {\n  value: string\n  /** Controlled checked state, rendered on the server. Once the menu runtime is running it owns later changes. */\n  checked?: boolean\n  defaultChecked?: boolean\n  disabled?: boolean\n  variant?: \"default\" | \"destructive\"\n  inset?: boolean\n}"
+        },
+        {
+          "file": "src/components/dmf-ui/context-menu/context-menu-content.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [
+            {
+              "name": "side",
+              "type": "Side",
+              "optional": true
+            },
+            {
+              "name": "align",
+              "type": "Align",
+              "optional": true
+            },
+            {
+              "name": "sideOffset",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "alignOffset",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "avoidCollisions",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "collisionPadding",
+              "type": "number",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\"> & {\n  side?: Side\n  align?: Align\n  sideOffset?: number\n  alignOffset?: number\n  avoidCollisions?: boolean\n  collisionPadding?: number\n}"
+        },
+        {
+          "file": "src/components/dmf-ui/context-menu/context-menu-group.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\">"
+        },
+        {
+          "file": "src/components/dmf-ui/context-menu/context-menu-item.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [
+            {
+              "name": "as",
+              "type": "\"button\" | \"a\" | \"div\"",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "variant",
+              "type": "\"default\" | \"destructive\"",
+              "optional": true
+            },
+            {
+              "name": "inset",
+              "type": "boolean",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"button\">",
+            "HTMLAttributes<\"a\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"button\"> &\n  HTMLAttributes<\"a\"> & {\n    // \"div\" holds block content such as an Item, like a Base UI menu item.\n    as?: \"button\" | \"a\" | \"div\"\n    disabled?: boolean\n    variant?: \"default\" | \"destructive\"\n    inset?: boolean\n  }"
+        },
+        {
+          "file": "src/components/dmf-ui/context-menu/context-menu-label.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [
+            {
+              "name": "inset",
+              "type": "boolean",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\"> & {\n  inset?: boolean\n}"
+        },
+        {
+          "file": "src/components/dmf-ui/context-menu/context-menu-portal.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\">"
+        },
+        {
+          "file": "src/components/dmf-ui/context-menu/context-menu-radio-group.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\">"
+        },
+        {
+          "file": "src/components/dmf-ui/context-menu/context-menu-radio-item.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "defaultChecked",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "variant",
+              "type": "\"default\" | \"destructive\"",
+              "optional": true
+            },
+            {
+              "name": "inset",
+              "type": "boolean",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"button\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"button\"> & {\n  value: string\n  defaultChecked?: boolean\n  disabled?: boolean\n  variant?: \"default\" | \"destructive\"\n  inset?: boolean\n}"
+        },
+        {
+          "file": "src/components/dmf-ui/context-menu/context-menu-separator.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\">"
+        },
+        {
+          "file": "src/components/dmf-ui/context-menu/context-menu-shortcut.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [],
+          "native": [
+            "HTMLAttributes<\"span\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"span\">"
+        },
+        {
+          "file": "src/components/dmf-ui/context-menu/context-menu-sub-content.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [
+            {
+              "name": "side",
+              "type": "\"inline-end\" | \"inline-start\" | \"left\" | \"right\"",
+              "optional": true
+            },
+            {
+              "name": "sideOffset",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "align",
+              "type": "\"start\" | \"center\" | \"end\"",
+              "optional": true
+            },
+            {
+              "name": "alignOffset",
+              "type": "number",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\"> & {\n  /** Which edge of the trigger the panel opens from. Logical sides follow reading direction. Default: inline-end. */\n  side?: \"inline-end\" | \"inline-start\" | \"left\" | \"right\"\n  /** Gap between the trigger and the panel, in pixels. Default: 4. */\n  sideOffset?: number\n  /** Where the panel lines up along the trigger. Default: start. */\n  align?: \"start\" | \"center\" | \"end\"\n  /** Shift along the trigger, in pixels. Default: 0. */\n  alignOffset?: number\n}"
+        },
+        {
+          "file": "src/components/dmf-ui/context-menu/context-menu-sub-trigger.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "inset",
+              "type": "boolean",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"button\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"button\"> & {\n  disabled?: boolean\n  inset?: boolean\n}"
+        },
+        {
+          "file": "src/components/dmf-ui/context-menu/context-menu-sub.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\">"
+        },
+        {
+          "file": "src/components/dmf-ui/context-menu/context-menu-trigger.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [
+            "context-menu-trigger"
+          ],
+          "properties": [],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\">;"
+        },
+        {
+          "file": "src/components/dmf-ui/context-menu/context-menu.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [
+            "context-menu",
+            "dropdown-menu-trigger"
+          ],
+          "properties": [
+            {
+              "name": "side",
+              "type": "Side",
+              "optional": true
+            },
+            {
+              "name": "align",
+              "type": "Align",
+              "optional": true
+            },
+            {
+              "name": "sideOffset",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "alignOffset",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "avoidCollisions",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "collisionPadding",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "closeOnClickOutside",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "closeOnEscape",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "closeOnSelect",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "highlightItemOnHover",
+              "type": "boolean",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\"> & {\n  side?: Side;\n  align?: Align;\n  sideOffset?: number;\n  alignOffset?: number;\n  avoidCollisions?: boolean;\n  collisionPadding?: number;\n  closeOnClickOutside?: boolean;\n  closeOnEscape?: boolean;\n  closeOnSelect?: boolean;\n  highlightItemOnHover?: boolean;\n};"
+        }
+      ],
+      "variants": {},
+      "defaults": {
+        "context-menu.astro:side": "\"bottom\"",
+        "context-menu.astro:align": "\"start\"",
+        "context-menu.astro:sideOffset": "0"
+      },
+      "states": {
+        "default": {
+          "status": "authored-default",
+          "note": "Default authored composition."
+        },
+        "hover": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "pressed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "focus": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "focus-visible": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "disabled": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "unselected": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "selected": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "checked": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "unchecked": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "indeterminate": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "on": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "off": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "current": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "open": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "closed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "expanded": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "collapsed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "valid": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "invalid": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "warning": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "required": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "idle": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "loading": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "pending": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "success": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "error": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "empty": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "skeleton": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "highlighted": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "dragging": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "drag-over": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "sorting": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "resizing": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "editing": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "read-only": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "visited": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        }
+      },
+      "tokens": [],
+      "reviewedContract": null,
+      "presets": {
+        "scope": "Shared semantic CSS variables; per-family brand acceptance remains partial.",
+        "available": [
+          "dmf",
+          "cb-ui",
+          "hui",
+          "portfolio",
+          "qdi"
+        ]
+      },
+      "tests": {
+        "status": "references-only",
+        "sources": [
+          "tests/browser/dmf-ui-menus.mjs"
+        ]
+      },
+      "status": "partial",
+      "sources": [
+        {
+          "path": "src/components/dmf-ui/context-menu/context-menu-checkbox-item.astro",
+          "sha256": "15f6de92ac481d9509886c213bbcb9e42441ffd981da6cdee715805d7be77d89"
+        },
+        {
+          "path": "src/components/dmf-ui/context-menu/context-menu-content.astro",
+          "sha256": "ae8fd4b6595692fbdd417e5e32f8740275df67ee6a545d6a38fc56da85a1068f"
+        },
+        {
+          "path": "src/components/dmf-ui/context-menu/context-menu-group.astro",
+          "sha256": "79dcacc3b770fb95c3e4fbe1b3161d77f5a30e3b1ccce002f90834531639547d"
+        },
+        {
+          "path": "src/components/dmf-ui/context-menu/context-menu-item.astro",
+          "sha256": "425e13f0cf00a417f37db7916410278c2139da8f0723e2110d1fede667744647"
+        },
+        {
+          "path": "src/components/dmf-ui/context-menu/context-menu-label.astro",
+          "sha256": "ffdafdee25adccf0b735a62de913203ae6f037458059cfcccd0940bb5d99924d"
+        },
+        {
+          "path": "src/components/dmf-ui/context-menu/context-menu-portal.astro",
+          "sha256": "38e48211cdae2e3db49958bb2c9c895da50c5690a1079cecf3c95968087fdc9b"
+        },
+        {
+          "path": "src/components/dmf-ui/context-menu/context-menu-radio-group.astro",
+          "sha256": "2b97a41849ba7dd7a7bdc748e368e6a294778205fa1733ab0f113d501719537c"
+        },
+        {
+          "path": "src/components/dmf-ui/context-menu/context-menu-radio-item.astro",
+          "sha256": "dc6836b4f0b3885f038295a3850c3e3c00a07cffdc73db293f9f454cd88fa136"
+        },
+        {
+          "path": "src/components/dmf-ui/context-menu/context-menu-separator.astro",
+          "sha256": "be09c0c6e9fbdaf7c72bcbaa8fb0948f4ba6f32ea57b743d67365f9bf97cd6cf"
+        },
+        {
+          "path": "src/components/dmf-ui/context-menu/context-menu-shortcut.astro",
+          "sha256": "bc679d65db7ebc0be550d01da02cf6230f2a364a4a2a190bb736966fb32869c0"
+        },
+        {
+          "path": "src/components/dmf-ui/context-menu/context-menu-sub-content.astro",
+          "sha256": "02f0caa6905a0d50599b1caf8a464eb3859e598044d953a524064a28091f1898"
+        },
+        {
+          "path": "src/components/dmf-ui/context-menu/context-menu-sub-trigger.astro",
+          "sha256": "19f4684446c2ac3e2be096be8fc6bafb8d803f8f259ad5a6d23f4df5743ee764"
+        },
+        {
+          "path": "src/components/dmf-ui/context-menu/context-menu-sub.astro",
+          "sha256": "fa4948bbaa42a9556bfa88b43bded963e15950c2e965b6c64c616993292e496a"
+        },
+        {
+          "path": "src/components/dmf-ui/context-menu/context-menu-trigger.astro",
+          "sha256": "114d7d2f488db20d1ddf4a4d61c0c7d74cbe091c880885107475bd0627fd4b45"
+        },
+        {
+          "path": "src/components/dmf-ui/context-menu/context-menu.astro",
+          "sha256": "c57bc176ba97df2bb42f9c7273c1d0521642904fb895794bfc7cc2f7b66128ea"
+        },
+        {
+          "path": "src/components/dmf-ui/context-menu/index.ts",
+          "sha256": "e18f7ad8fb156304bfca86bedbd2d70ebb39d9aaffaddb441b01fb82f1601fb7"
+        }
+      ],
+      "gaps": [
+        "Source extraction does not resolve imported runtime option types or expand every inherited native attribute.",
+        "State evidence is lexical; manual applicability, behavior and preset acceptance must be reviewed per part.",
+        "Do not infer loading, controlled state or a size option from another family."
+      ],
+      "support": {
+        "astro": {
+          "status": "experimental",
+          "entry": "dmf-ui/context-menu"
+        },
+        "react": {
+          "status": "not-implemented",
+          "entry": null,
+          "exportName": null
+        },
+        "platform": "web",
+        "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
+      },
+      "dependencies": [
+        "../dropdown-menu/dropdown-menu-checkbox-item.astro",
+        "../dropdown-menu/dropdown-menu-content.astro",
+        "../dropdown-menu/dropdown-menu-group.astro",
+        "../dropdown-menu/dropdown-menu-item.astro",
+        "../dropdown-menu/dropdown-menu-label.astro",
+        "../dropdown-menu/dropdown-menu-portal.astro",
+        "../dropdown-menu/dropdown-menu-radio-group.astro",
+        "../dropdown-menu/dropdown-menu-radio-item.astro",
+        "../dropdown-menu/dropdown-menu-separator.astro",
+        "../dropdown-menu/dropdown-menu-shortcut.astro",
+        "../dropdown-menu/dropdown-menu-sub-content.astro",
+        "../dropdown-menu/dropdown-menu-sub-trigger.astro",
+        "../dropdown-menu/dropdown-menu-sub.astro",
+        "../dropdown-menu/dropdown-menu.astro",
+        "../utils",
+        "./context-menu-checkbox-item.astro",
+        "./context-menu-content.astro",
+        "./context-menu-group.astro",
+        "./context-menu-item.astro",
+        "./context-menu-label.astro",
+        "./context-menu-portal.astro",
+        "./context-menu-radio-group.astro",
+        "./context-menu-radio-item.astro",
+        "./context-menu-separator.astro",
+        "./context-menu-shortcut.astro",
+        "./context-menu-sub-content.astro",
+        "./context-menu-sub-trigger.astro",
+        "./context-menu-sub.astro",
+        "./context-menu-trigger.astro",
+        "./context-menu.astro",
+        "@data-slot/dropdown-menu",
+        "astro/types"
+      ]
+    },
+    {
       "slug": "description-list",
       "name": "Description List",
       "category": "Data Display",
@@ -11265,6 +11980,7 @@
         "sources": [
           "tests/browser/dmf-ui-accessibility.mjs",
           "tests/browser/dmf-ui-documentation.mjs",
+          "tests/browser/dmf-ui-menus.mjs",
           "tests/browser/dmf-ui-navigation.mjs",
           "tests/browser/dmf-ui-overlays.mjs",
           "tests/browser/dmf-ui-submenu.mjs"
@@ -16511,6 +17227,7 @@
           "tests/browser/dmf-ui-fulldev-interactions.mjs",
           "tests/browser/dmf-ui-hero-consumer.mjs",
           "tests/browser/dmf-ui-m1-architecture.mjs",
+          "tests/browser/dmf-ui-menus.mjs",
           "tests/browser/dmf-ui-modal-components.mjs",
           "tests/browser/dmf-ui-navigation-patterns.mjs",
           "tests/browser/dmf-ui-nova-docs.mjs",
@@ -17895,6 +18612,755 @@
         "astro/types",
         "embla-carousel",
         "embla-carousel-auto-scroll"
+      ]
+    },
+    {
+      "slug": "menubar",
+      "name": "Menubar",
+      "category": "Navigation",
+      "description": "A horizontal bar of menus, such as File, Edit and View, with arrow-key movement between them.",
+      "options": [
+        [
+          "label",
+          "string",
+          "None (names the menubar)"
+        ]
+      ],
+      "accessibility": [
+        "Each menu is a dropdown menu. Its trigger, content and items use the same runtime as Dropdown Menu, so keyboard and pointer behaviour match it.",
+        "Left and Right arrows move between the menus. When a menu is open, they open the neighbouring menu; pointing at another trigger while a menu is open switches to it.",
+        "The menubar gets a name from label, because it is a menubar to screen readers."
+      ],
+      "documentation": "src/data/menu-documentation.ts",
+      "previousCategory": "Navigation",
+      "domains": [
+        "Business Dashboard"
+      ],
+      "kind": "component",
+      "package": "dmf-ui",
+      "entry": "./src/components/dmf-ui/menubar/index.ts",
+      "parts": [
+        {
+          "file": "src/components/dmf-ui/menubar/menubar-checkbox-item.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "checked",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "defaultChecked",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "variant",
+              "type": "\"default\" | \"destructive\"",
+              "optional": true
+            },
+            {
+              "name": "inset",
+              "type": "boolean",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"button\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"button\"> & {\n  value: string\n  /** Controlled checked state, rendered on the server. Once the menu runtime is running it owns later changes. */\n  checked?: boolean\n  defaultChecked?: boolean\n  disabled?: boolean\n  variant?: \"default\" | \"destructive\"\n  inset?: boolean\n}"
+        },
+        {
+          "file": "src/components/dmf-ui/menubar/menubar-content.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [
+            {
+              "name": "side",
+              "type": "Side",
+              "optional": true
+            },
+            {
+              "name": "align",
+              "type": "Align",
+              "optional": true
+            },
+            {
+              "name": "sideOffset",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "alignOffset",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "avoidCollisions",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "collisionPadding",
+              "type": "number",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\"> & {\n  side?: Side\n  align?: Align\n  sideOffset?: number\n  alignOffset?: number\n  avoidCollisions?: boolean\n  collisionPadding?: number\n}"
+        },
+        {
+          "file": "src/components/dmf-ui/menubar/menubar-group.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\">"
+        },
+        {
+          "file": "src/components/dmf-ui/menubar/menubar-item.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [
+            {
+              "name": "as",
+              "type": "\"button\" | \"a\" | \"div\"",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "variant",
+              "type": "\"default\" | \"destructive\"",
+              "optional": true
+            },
+            {
+              "name": "inset",
+              "type": "boolean",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"button\">",
+            "HTMLAttributes<\"a\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"button\"> &\n  HTMLAttributes<\"a\"> & {\n    // \"div\" holds block content such as an Item, like a Base UI menu item.\n    as?: \"button\" | \"a\" | \"div\"\n    disabled?: boolean\n    variant?: \"default\" | \"destructive\"\n    inset?: boolean\n  }"
+        },
+        {
+          "file": "src/components/dmf-ui/menubar/menubar-label.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [
+            {
+              "name": "inset",
+              "type": "boolean",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\"> & {\n  inset?: boolean\n}"
+        },
+        {
+          "file": "src/components/dmf-ui/menubar/menubar-menu.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "defaultValue",
+              "type": "string | null",
+              "optional": true
+            },
+            {
+              "name": "defaultValues",
+              "type": "string[]",
+              "optional": true
+            },
+            {
+              "name": "closeOnClickOutside",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "closeOnEscape",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "closeOnSelect",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "highlightItemOnHover",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "side",
+              "type": "Side",
+              "optional": true
+            },
+            {
+              "name": "align",
+              "type": "Align",
+              "optional": true
+            },
+            {
+              "name": "sideOffset",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "alignOffset",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "avoidCollisions",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "collisionPadding",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "lockScroll",
+              "type": "boolean",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\"> & {\n  defaultOpen?: boolean\n  defaultValue?: string | null\n  defaultValues?: string[]\n  closeOnClickOutside?: boolean\n  closeOnEscape?: boolean\n  closeOnSelect?: boolean\n  highlightItemOnHover?: boolean\n  side?: Side\n  align?: Align\n  sideOffset?: number\n  alignOffset?: number\n  avoidCollisions?: boolean\n  collisionPadding?: number\n  lockScroll?: boolean\n}"
+        },
+        {
+          "file": "src/components/dmf-ui/menubar/menubar-portal.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\">"
+        },
+        {
+          "file": "src/components/dmf-ui/menubar/menubar-radio-group.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\">"
+        },
+        {
+          "file": "src/components/dmf-ui/menubar/menubar-radio-item.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "defaultChecked",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "variant",
+              "type": "\"default\" | \"destructive\"",
+              "optional": true
+            },
+            {
+              "name": "inset",
+              "type": "boolean",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"button\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"button\"> & {\n  value: string\n  defaultChecked?: boolean\n  disabled?: boolean\n  variant?: \"default\" | \"destructive\"\n  inset?: boolean\n}"
+        },
+        {
+          "file": "src/components/dmf-ui/menubar/menubar-separator.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\">"
+        },
+        {
+          "file": "src/components/dmf-ui/menubar/menubar-shortcut.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [],
+          "native": [
+            "HTMLAttributes<\"span\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"span\">"
+        },
+        {
+          "file": "src/components/dmf-ui/menubar/menubar-sub-content.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [
+            {
+              "name": "side",
+              "type": "\"inline-end\" | \"inline-start\" | \"left\" | \"right\"",
+              "optional": true
+            },
+            {
+              "name": "sideOffset",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "align",
+              "type": "\"start\" | \"center\" | \"end\"",
+              "optional": true
+            },
+            {
+              "name": "alignOffset",
+              "type": "number",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\"> & {\n  /** Which edge of the trigger the panel opens from. Logical sides follow reading direction. Default: inline-end. */\n  side?: \"inline-end\" | \"inline-start\" | \"left\" | \"right\"\n  /** Gap between the trigger and the panel, in pixels. Default: 4. */\n  sideOffset?: number\n  /** Where the panel lines up along the trigger. Default: start. */\n  align?: \"start\" | \"center\" | \"end\"\n  /** Shift along the trigger, in pixels. Default: 0. */\n  alignOffset?: number\n}"
+        },
+        {
+          "file": "src/components/dmf-ui/menubar/menubar-sub-trigger.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "inset",
+              "type": "boolean",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"button\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"button\"> & {\n  disabled?: boolean\n  inset?: boolean\n}"
+        },
+        {
+          "file": "src/components/dmf-ui/menubar/menubar-sub.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\">"
+        },
+        {
+          "file": "src/components/dmf-ui/menubar/menubar-trigger.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [],
+          "properties": [],
+          "native": [
+            "HTMLAttributes<\"button\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"button\">"
+        },
+        {
+          "file": "src/components/dmf-ui/menubar/menubar.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [
+            "menubar",
+            "dropdown-menu-trigger"
+          ],
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\"> & { label?: string };"
+        }
+      ],
+      "variants": {},
+      "defaults": {},
+      "states": {
+        "default": {
+          "status": "authored-default",
+          "note": "Default authored composition."
+        },
+        "hover": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "pressed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "focus": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "focus-visible": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "disabled": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "unselected": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "selected": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "checked": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "unchecked": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "indeterminate": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "on": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "off": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "current": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "open": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "closed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "expanded": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "collapsed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "valid": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "invalid": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "warning": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "required": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "idle": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "loading": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "pending": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "success": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "error": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "empty": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "skeleton": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "highlighted": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "dragging": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "drag-over": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "sorting": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "resizing": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "editing": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "read-only": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "visited": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        }
+      },
+      "tokens": [
+        "background",
+        "muted",
+        "ring"
+      ],
+      "reviewedContract": null,
+      "presets": {
+        "scope": "Shared semantic CSS variables; per-family brand acceptance remains partial.",
+        "available": [
+          "dmf",
+          "cb-ui",
+          "hui",
+          "portfolio",
+          "qdi"
+        ]
+      },
+      "tests": {
+        "status": "references-only",
+        "sources": [
+          "tests/navigation-patterns.test.mjs",
+          "tests/browser/dmf-ui-menus.mjs",
+          "tests/browser/dmf-ui-navigation-components.mjs"
+        ]
+      },
+      "status": "partial",
+      "sources": [
+        {
+          "path": "src/components/dmf-ui/menubar/index.ts",
+          "sha256": "8e7c13ab6a9984a1976f9c608221954c634f80670a8abd48f58c7a195187d4ce"
+        },
+        {
+          "path": "src/components/dmf-ui/menubar/menubar-checkbox-item.astro",
+          "sha256": "a7e9bef666871374f59e62118a75d3a6b5ebf37a5db51278762c6b4146bdbc55"
+        },
+        {
+          "path": "src/components/dmf-ui/menubar/menubar-content.astro",
+          "sha256": "b571147967de467eaf1728e44f607982ff56658188e7605ece8032277cfd6644"
+        },
+        {
+          "path": "src/components/dmf-ui/menubar/menubar-group.astro",
+          "sha256": "e5d39c7c376a976f85a41cccc9157bb4e02497ec0faecae17380abf17489dbfe"
+        },
+        {
+          "path": "src/components/dmf-ui/menubar/menubar-item.astro",
+          "sha256": "f9ba0b6d79a420b4e8e171312f004a99bc4c255cd9a3d223203725407fbf1aef"
+        },
+        {
+          "path": "src/components/dmf-ui/menubar/menubar-label.astro",
+          "sha256": "23d5360911d976d69bb7571ae0a3fcf6cc3a76da21d5069744771afa682abfbc"
+        },
+        {
+          "path": "src/components/dmf-ui/menubar/menubar-menu.astro",
+          "sha256": "0be6caec518da53f7bd00d5ad86030edb9a4a38a3f3dc6dc4bf844f87b974620"
+        },
+        {
+          "path": "src/components/dmf-ui/menubar/menubar-portal.astro",
+          "sha256": "b6bafaa84a52d788dd8956078274c3882b90e76888ffccde99ab6d297cb180da"
+        },
+        {
+          "path": "src/components/dmf-ui/menubar/menubar-radio-group.astro",
+          "sha256": "1fd377920f3494f12e2cd7cef20608076d9946aa979542ecc4bd03195a85e9e4"
+        },
+        {
+          "path": "src/components/dmf-ui/menubar/menubar-radio-item.astro",
+          "sha256": "91a46489e54aa829409e5ebfd8cf392e68b1fa6d3675fecf1575558a40677d57"
+        },
+        {
+          "path": "src/components/dmf-ui/menubar/menubar-separator.astro",
+          "sha256": "4908002c374b4a7093c9ff85e3ed1f2164063c9ec7b2e914fa1b3e3078da207f"
+        },
+        {
+          "path": "src/components/dmf-ui/menubar/menubar-shortcut.astro",
+          "sha256": "11073429cebde9ee0f713fc96ec74aab4f2d3b32bca7171bac1c2ae591139ae1"
+        },
+        {
+          "path": "src/components/dmf-ui/menubar/menubar-sub-content.astro",
+          "sha256": "31644af9bf62437b5c432bf667764c28f79c8fb21d548716d8c6868b73a0066b"
+        },
+        {
+          "path": "src/components/dmf-ui/menubar/menubar-sub-trigger.astro",
+          "sha256": "0a117e53991b1f754ffb553717fd5d5718ca245fd8bdb715cad1f94d4cce04c8"
+        },
+        {
+          "path": "src/components/dmf-ui/menubar/menubar-sub.astro",
+          "sha256": "c6eeabf9815f319c2d708b1a2602f845cfc9f2eb48582ced93359aa6d5db0375"
+        },
+        {
+          "path": "src/components/dmf-ui/menubar/menubar-trigger.astro",
+          "sha256": "29c82270adcb364977a719fec5a3fdcda7c673b2b333bac0d0638f3309413e6c"
+        },
+        {
+          "path": "src/components/dmf-ui/menubar/menubar.astro",
+          "sha256": "2ae3d475a8140d57b609a566729b10d319ef3400c1adc07e602e49f4aecf5be1"
+        }
+      ],
+      "gaps": [
+        "Source extraction does not resolve imported runtime option types or expand every inherited native attribute.",
+        "State evidence is lexical; manual applicability, behavior and preset acceptance must be reviewed per part.",
+        "Do not infer loading, controlled state or a size option from another family."
+      ],
+      "support": {
+        "astro": {
+          "status": "experimental",
+          "entry": "dmf-ui/menubar"
+        },
+        "react": {
+          "status": "not-implemented",
+          "entry": null,
+          "exportName": null
+        },
+        "platform": "web",
+        "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
+      },
+      "dependencies": [
+        "../dropdown-menu/dropdown-menu-checkbox-item.astro",
+        "../dropdown-menu/dropdown-menu-content.astro",
+        "../dropdown-menu/dropdown-menu-group.astro",
+        "../dropdown-menu/dropdown-menu-item.astro",
+        "../dropdown-menu/dropdown-menu-label.astro",
+        "../dropdown-menu/dropdown-menu-portal.astro",
+        "../dropdown-menu/dropdown-menu-radio-group.astro",
+        "../dropdown-menu/dropdown-menu-radio-item.astro",
+        "../dropdown-menu/dropdown-menu-separator.astro",
+        "../dropdown-menu/dropdown-menu-shortcut.astro",
+        "../dropdown-menu/dropdown-menu-sub-content.astro",
+        "../dropdown-menu/dropdown-menu-sub-trigger.astro",
+        "../dropdown-menu/dropdown-menu-sub.astro",
+        "../dropdown-menu/dropdown-menu-trigger.astro",
+        "../dropdown-menu/dropdown-menu.astro",
+        "../utils",
+        "./menubar-checkbox-item.astro",
+        "./menubar-content.astro",
+        "./menubar-group.astro",
+        "./menubar-item.astro",
+        "./menubar-label.astro",
+        "./menubar-menu.astro",
+        "./menubar-portal.astro",
+        "./menubar-radio-group.astro",
+        "./menubar-radio-item.astro",
+        "./menubar-separator.astro",
+        "./menubar-shortcut.astro",
+        "./menubar-sub-content.astro",
+        "./menubar-sub-trigger.astro",
+        "./menubar-sub.astro",
+        "./menubar-trigger.astro",
+        "./menubar.astro",
+        "@data-slot/dropdown-menu",
+        "astro/types"
       ]
     },
     {
@@ -22747,6 +24213,268 @@
       ]
     },
     {
+      "slug": "scroll-area",
+      "name": "Scroll Area",
+      "category": "Layout & Structure",
+      "description": "A bounded region that scrolls its content, with the browser scrollbar and keyboard scrolling.",
+      "options": [
+        [
+          "label",
+          "string",
+          "None"
+        ],
+        [
+          "class",
+          "string",
+          "None (give the region a height)"
+        ]
+      ],
+      "accessibility": [
+        "The region scrolls with the browser scrollbar, styled with scrollbar-color and scrollbar-width. Input OTP and other families use the same native behaviour: no scroll runtime is added.",
+        "The viewport is focusable, so keyboard users can scroll it with the arrow keys, Page Up and Page Down. Give it a label when the content has no heading of its own; the label becomes the region name.",
+        "Give the root a height or maximum height. A ScrollArea without one never overflows.",
+        "The shadcn ScrollBar part is not rendered. A custom thumb would need its own scroll-position runtime, and the native scrollbar already works with touch, trackpad and keyboard."
+      ],
+      "documentation": "src/data/scroll-area-documentation.ts",
+      "previousCategory": "Layout",
+      "domains": [
+        "Business Dashboard"
+      ],
+      "kind": "component",
+      "package": "dmf-ui",
+      "entry": "./src/components/dmf-ui/scroll-area/index.ts",
+      "parts": [
+        {
+          "file": "src/components/dmf-ui/scroll-area/scroll-area.astro",
+          "slots": [
+            "default"
+          ],
+          "dataSlots": [
+            "scroll-area",
+            "scroll-area-viewport"
+          ],
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<\"div\">"
+          ],
+          "declaration": "type Props = HTMLAttributes<\"div\"> & {\n  /** Accessible name for the scrolling region. Give one when the content has no heading of its own. */\n  label?: string\n}"
+        }
+      ],
+      "variants": {},
+      "defaults": {},
+      "states": {
+        "default": {
+          "status": "authored-default",
+          "note": "Default authored composition."
+        },
+        "hover": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "pressed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "focus": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "focus-visible": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "disabled": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "unselected": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "selected": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "checked": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "unchecked": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "indeterminate": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "on": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "off": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "current": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "open": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "closed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "expanded": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "collapsed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "valid": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "invalid": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "warning": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "required": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "idle": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "loading": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "pending": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "success": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "error": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "empty": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "skeleton": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "highlighted": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "dragging": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "drag-over": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "sorting": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "resizing": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "editing": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "read-only": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "visited": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        }
+      },
+      "tokens": [
+        "border",
+        "ring"
+      ],
+      "reviewedContract": null,
+      "presets": {
+        "scope": "Shared semantic CSS variables; per-family brand acceptance remains partial.",
+        "available": [
+          "dmf",
+          "cb-ui",
+          "hui",
+          "portfolio",
+          "qdi"
+        ]
+      },
+      "tests": {
+        "status": "references-only",
+        "sources": [
+          "tests/browser/dmf-ui-menus.mjs"
+        ]
+      },
+      "status": "partial",
+      "sources": [
+        {
+          "path": "src/components/dmf-ui/scroll-area/index.ts",
+          "sha256": "dbf7d64143c44ac0ae908a66563acf190724ac5c380d780b224f0ffc0d0ee789"
+        },
+        {
+          "path": "src/components/dmf-ui/scroll-area/scroll-area.astro",
+          "sha256": "d775ba6d52157265f4f311ea0282ef09b3731d128b0f583e82d3f4fae0c12449"
+        }
+      ],
+      "gaps": [
+        "Source extraction does not resolve imported runtime option types or expand every inherited native attribute.",
+        "State evidence is lexical; manual applicability, behavior and preset acceptance must be reviewed per part.",
+        "Do not infer loading, controlled state or a size option from another family."
+      ],
+      "support": {
+        "astro": {
+          "status": "experimental",
+          "entry": "dmf-ui/scroll-area"
+        },
+        "react": {
+          "status": "not-implemented",
+          "entry": null,
+          "exportName": null
+        },
+        "platform": "web",
+        "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
+      },
+      "dependencies": [
+        "../utils",
+        "./scroll-area.astro",
+        "astro/types"
+      ]
+    },
+    {
       "slug": "section",
       "name": "Section",
       "category": "Layout & Structure",
@@ -23892,6 +25620,7 @@
           "tests/foundations.test.mjs",
           "tests/selection.test.mjs",
           "tests/tokens.test.mjs",
+          "tests/browser/closed-menu-references.mjs",
           "tests/browser/dmf-ui-accessibility.mjs",
           "tests/browser/dmf-ui-authentication-consumer.mjs",
           "tests/browser/dmf-ui-authentication.mjs",
@@ -26672,6 +28401,7 @@
           "tests/browser/dmf-ui-forms.mjs",
           "tests/browser/dmf-ui-foundations.mjs",
           "tests/browser/dmf-ui-m1-architecture.mjs",
+          "tests/browser/dmf-ui-menus.mjs",
           "tests/browser/dmf-ui-react-consumer.mjs",
           "tests/browser/dmf-ui-search.mjs",
           "tests/browser/dmf-ui-selection-contract.mjs",
@@ -26749,7 +28479,8 @@
       "accessibility": [
         "Native table semantics remain intact. Supply a meaningful caption and column headers; set scope=row for row headers. Cells accept authored content and real controls. The scroll wrapper is a named, focusable region so overflow can be reached by keyboard.",
         "Tables stay tables on small screens. Overflow scrolls within the wrapper; authors choose column widths and may use native colspan/rowspan. Use data-align=end for numeric cells.",
-        "Sorting, selection, filtering, pagination and data fetching are host responsibilities. A sorting button needs host-managed order and aria-sort on its header; this component does not claim spreadsheet or ARIA grid behavior. Icon-only cell actions use named buttons or links; record text stays readable."
+        "Sorting, selection, filtering, pagination and data fetching are host responsibilities. A sorting button needs host-managed order and aria-sort on its header; this component does not claim spreadsheet or ARIA grid behavior. Icon-only cell actions use named buttons or links; record text stays readable.",
+        "Data Table is a composition, not a family: put Checkbox, Dropdown Menu and Pagination in the Table, as in the example below. It adds no runtime. Sorting, filtering and paging are yours to wire, on the server or in the page."
       ],
       "documentation": "src/data/data-display-documentation.ts",
       "previousCategory": "Content",
@@ -28127,6 +29858,7 @@
           "tests/browser/dmf-ui-large-text-reflow.mjs",
           "tests/browser/dmf-ui-m1-architecture.mjs",
           "tests/browser/dmf-ui-m5.mjs",
+          "tests/browser/dmf-ui-menus.mjs",
           "tests/browser/dmf-ui-merchant-card-consumer.mjs",
           "tests/browser/dmf-ui-merchant-listing-consumer.mjs",
           "tests/browser/dmf-ui-modal-components.mjs",

@@ -1,0 +1,17 @@
+---
+// Context Menu sub-trigger: the Dropdown Menu sub-trigger with the context-menu marker. The menu runtime keeps its own slot names.
+import type { HTMLAttributes } from "astro/types";
+import Target from "../dropdown-menu/dropdown-menu-sub-trigger.astro";
+
+type Props = HTMLAttributes<"button"> & {
+  disabled?: boolean
+  inset?: boolean
+}
+
+const props = Astro.props;
+---
+
+<Target
+  data-context-menu-part="sub-trigger"
+  {...props}
+><slot /></Target>
