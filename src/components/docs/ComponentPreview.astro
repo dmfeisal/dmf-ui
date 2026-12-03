@@ -1,6 +1,10 @@
 ---
 import {CodeTabs} from '../dmf-ui/code-tabs';
 import {InputOTP,InputOTPGroup,InputOTPSlot,InputOTPSeparator} from '../dmf-ui/input-otp';
+import {ScrollArea} from '../dmf-ui/scroll-area';
+import {Menubar,MenubarMenu,MenubarTrigger,MenubarContent,MenubarItem,MenubarSeparator,MenubarShortcut} from '../dmf-ui/menubar';
+import {Table,TableBody,TableCell,TableHead,TableHeader,TableRow} from '../dmf-ui/table';
+import {ContextMenu,ContextMenuTrigger,ContextMenuContent,ContextMenuItem} from '../dmf-ui/context-menu';
 import {CommandBlock} from '../dmf-ui/command-block';
 import FulldevPreview from './FulldevPreview.astro';
 import ModalPreview from './ModalPreview.astro';
@@ -51,6 +55,9 @@ const presetName='DMF UI';
 ---
 <section class="dmf-ui docs-preview" data-system="dmf" aria-label={`${presetName} ${slug} example`} data-docs-preview={slug}>
 <p class="docs-preview-label">{presetName}</p>
+{slug==='menubar'&&<Menubar id="docs-menubar" label="Example application menu"><MenubarMenu><MenubarTrigger>File</MenubarTrigger><MenubarContent><MenubarItem>New tab<MenubarShortcut>⌘T</MenubarShortcut></MenubarItem><MenubarSeparator/><MenubarItem>Print</MenubarItem></MenubarContent></MenubarMenu><MenubarMenu><MenubarTrigger>Edit</MenubarTrigger><MenubarContent><MenubarItem>Undo</MenubarItem><MenubarItem>Redo</MenubarItem></MenubarContent></MenubarMenu><MenubarMenu><MenubarTrigger>View</MenubarTrigger><MenubarContent><MenubarItem>Zoom in</MenubarItem></MenubarContent></MenubarMenu></Menubar>}
+{slug==='context-menu'&&<ContextMenu id="docs-context-menu"><ContextMenuTrigger class="flex h-32 w-full max-w-sm items-center justify-center rounded-md border border-dashed text-sm">Right-click this area</ContextMenuTrigger><ContextMenuContent><ContextMenuItem>Copy link</ContextMenuItem><ContextMenuItem>Duplicate</ContextMenuItem></ContextMenuContent></ContextMenu>}
+{slug==='scroll-area'&&<ScrollArea id="docs-scroll-area" label="Example order list" class="h-40 w-full max-w-sm rounded-md border"><ol class="grid gap-2 p-4 text-sm">{Array.from({length:12},(_,i)=><li>Order {1041+i}</li>)}</ol></ScrollArea>}
 {slug==='input-otp'&&<div class="docs-preview-stack" data-input-otp-preview><InputOTP id="docs-input-otp" name="code" maxLength={6} aria-label="Example verification code" defaultValue="12"><InputOTPGroup><InputOTPSlot index={0}/><InputOTPSlot index={1}/><InputOTPSlot index={2}/></InputOTPGroup><InputOTPSeparator/><InputOTPGroup><InputOTPSlot index={3}/><InputOTPSlot index={4}/><InputOTPSlot index={5}/></InputOTPGroup></InputOTP><p class="docs-note">Example only. Nothing is submitted.</p></div>}
 {slug==='code-tabs'&&<CodeTabs id="docs-code-tabs" items={[{value:'astro',label:'Astro',language:'astro',code:'<Button>Continue</Button>',title:'Button.astro'},{value:'react',label:'React',language:'tsx',code:'<Button>Continue</Button>',title:'Button.tsx'}]}/>}
 {slug==='command-block'&&<CommandBlock id="docs-command-block" commands={{npm:'npm install @lucide/astro',pnpm:'pnpm add @lucide/astro',yarn:'yarn add @lucide/astro',bun:'bun add @lucide/astro'}}/>}
@@ -93,6 +100,7 @@ const presetName='DMF UI';
 <FormCompositionPreview slug={slug}/>
 <SelectionPreview slug={slug}/>
 <DataDisplayPreview slug={slug}/>
+{slug==='table'&&<div class="docs-preview-stack"><Table caption="Recent orders"><TableHeader><TableRow><TableHead><Checkbox aria-label="Select all example orders"/></TableHead><TableHead>Order</TableHead><TableHead>Status</TableHead><TableHead><span class="sr-only">Actions</span></TableHead></TableRow></TableHeader><TableBody>{[1041,1042].map(order=><TableRow><TableCell><Checkbox aria-label={`Select order ${order}`}/></TableCell><TableCell>{order}</TableCell><TableCell>Paid</TableCell><TableCell><DropdownMenu><DropdownMenuTrigger aria-label={`Actions for order ${order}`}>Actions</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem>View</DropdownMenuItem></DropdownMenuContent></DropdownMenu></TableCell></TableRow>)}</TableBody></Table></div>}
 <FeedbackPreview slug={slug}/>
 <Presentations slug={slug} prefix={id}/>
 </section>

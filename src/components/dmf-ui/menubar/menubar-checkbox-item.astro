@@ -1,0 +1,22 @@
+---
+// Menubar checkbox-item: the Dropdown Menu checkbox-item with the menubar marker. The menu runtime keeps its own slot names.
+import type { HTMLAttributes } from "astro/types";
+import Target from "../dropdown-menu/dropdown-menu-checkbox-item.astro";
+
+type Props = HTMLAttributes<"button"> & {
+  value: string
+  /** Controlled checked state, rendered on the server. Once the menu runtime is running it owns later changes. */
+  checked?: boolean
+  defaultChecked?: boolean
+  disabled?: boolean
+  variant?: "default" | "destructive"
+  inset?: boolean
+}
+
+const props = Astro.props;
+---
+
+<Target
+  data-menubar-part="checkbox-item"
+  {...props}
+><slot /></Target>

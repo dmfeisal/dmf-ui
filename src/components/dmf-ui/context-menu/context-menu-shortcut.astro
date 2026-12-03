@@ -1,0 +1,14 @@
+---
+// Context Menu shortcut: the Dropdown Menu shortcut with the context-menu marker. The menu runtime keeps its own slot names.
+import type { HTMLAttributes } from "astro/types";
+import Target from "../dropdown-menu/dropdown-menu-shortcut.astro";
+
+type Props = HTMLAttributes<"span">
+
+const props = Astro.props;
+---
+
+<Target
+  data-context-menu-part="shortcut"
+  {...props}
+><slot /></Target>

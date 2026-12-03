@@ -1,0 +1,14 @@
+---
+// Context Menu sub: the Dropdown Menu sub with the context-menu marker. The menu runtime keeps its own slot names.
+import type { HTMLAttributes } from "astro/types";
+import Target from "../dropdown-menu/dropdown-menu-sub.astro";
+
+type Props = HTMLAttributes<"div">
+
+const props = Astro.props;
+---
+
+<Target
+  data-context-menu-part="sub"
+  {...props}
+><slot /></Target>

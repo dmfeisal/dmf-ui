@@ -1,0 +1,20 @@
+---
+// Context Menu radio-item: the Dropdown Menu radio-item with the context-menu marker. The menu runtime keeps its own slot names.
+import type { HTMLAttributes } from "astro/types";
+import Target from "../dropdown-menu/dropdown-menu-radio-item.astro";
+
+type Props = HTMLAttributes<"button"> & {
+  value: string
+  defaultChecked?: boolean
+  disabled?: boolean
+  variant?: "default" | "destructive"
+  inset?: boolean
+}
+
+const props = Astro.props;
+---
+
+<Target
+  data-context-menu-part="radio-item"
+  {...props}
+><slot /></Target>

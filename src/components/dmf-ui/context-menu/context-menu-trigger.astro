@@ -1,0 +1,21 @@
+---
+// The area that opens the context menu on right-click or the context-menu key. Its children are the content users
+// see; the menu itself is a sibling of this area inside ContextMenu.
+import type { HTMLAttributes } from "astro/types";
+
+import { cn } from "../utils";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div
+  data-slot="context-menu-trigger"
+  data-dmf-context-trigger
+  tabindex="0"
+  class={cn("select-none", className)}
+  {...props}
+>
+  <slot />
+</div>

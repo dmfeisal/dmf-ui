@@ -305,6 +305,12 @@
         "Business Dashboard"
       ]
     },
+    "scroll-area": {
+      "category": "Layout & Structure",
+      "domains": [
+        "Business Dashboard"
+      ]
+    },
     "merchant-card": {
       "category": "Data Display",
       "domains": [
@@ -402,6 +408,18 @@
       "category": "Overlays & Disclosure",
       "domains": [
         "Point of Sale"
+      ]
+    },
+    "menubar": {
+      "category": "Navigation",
+      "domains": [
+        "Business Dashboard"
+      ]
+    },
+    "context-menu": {
+      "category": "Overlays & Disclosure",
+      "domains": [
+        "Business Dashboard"
       ]
     },
     "hover-card": {

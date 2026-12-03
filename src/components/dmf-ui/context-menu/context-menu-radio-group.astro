@@ -1,0 +1,14 @@
+---
+// Context Menu radio-group: the Dropdown Menu radio-group with the context-menu marker. The menu runtime keeps its own slot names.
+import type { HTMLAttributes } from "astro/types";
+import Target from "../dropdown-menu/dropdown-menu-radio-group.astro";
+
+type Props = HTMLAttributes<"div">
+
+const props = Astro.props;
+---
+
+<Target
+  data-context-menu-part="radio-group"
+  {...props}
+><slot /></Target>

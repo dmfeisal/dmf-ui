@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from "astro/types"
+
+import { cn } from "../utils"
+
+type Props = HTMLAttributes<"div"> & {
+  /** Accessible name for the scrolling region. Give one when the content has no heading of its own. */
+  label?: string
+}
+
+const { class: className, label, ...props } = Astro.props
+---
+
+<div
+  data-slot="scroll-area"
+  class={cn("relative size-full min-h-0 overflow-hidden rounded-[inherit]", className)}
+  {...props}
+>
+  <div
+    data-slot="scroll-area-viewport"
+    tabindex="0"
+    role={label ? "region" : undefined}
+    aria-label={label}
+    class="size-full overflow-auto rounded-[inherit] outline-none [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 transition-[color,box-shadow]"
+  >
+    <slot />
+  </div>
+</div>

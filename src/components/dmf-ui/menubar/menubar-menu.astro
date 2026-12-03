@@ -1,0 +1,31 @@
+---
+// Menubar menu: the Dropdown Menu menu with the menubar marker. The menu runtime keeps its own slot names.
+import type { HTMLAttributes } from "astro/types";
+import type { Align, Side } from "@data-slot/dropdown-menu";
+import Target from "../dropdown-menu/dropdown-menu.astro";
+
+type Props = HTMLAttributes<"div"> & {
+  defaultOpen?: boolean
+  defaultValue?: string | null
+  defaultValues?: string[]
+  closeOnClickOutside?: boolean
+  closeOnEscape?: boolean
+  closeOnSelect?: boolean
+  highlightItemOnHover?: boolean
+  side?: Side
+  align?: Align
+  sideOffset?: number
+  alignOffset?: number
+  avoidCollisions?: boolean
+  collisionPadding?: number
+  lockScroll?: boolean
+}
+
+const props = Astro.props;
+---
+
+<Target
+  data-menubar-part="menu"
+  role="none"
+  {...props}
+><slot /></Target>

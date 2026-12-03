@@ -1,0 +1,21 @@
+---
+// Menubar item: the Dropdown Menu item with the menubar marker. The menu runtime keeps its own slot names.
+import type { HTMLAttributes } from "astro/types";
+import Target from "../dropdown-menu/dropdown-menu-item.astro";
+
+type Props = HTMLAttributes<"button"> &
+  HTMLAttributes<"a"> & {
+    // "div" holds block content such as an Item, like a Base UI menu item.
+    as?: "button" | "a" | "div"
+    disabled?: boolean
+    variant?: "default" | "destructive"
+    inset?: boolean
+  }
+
+const props = Astro.props;
+---
+
+<Target
+  data-menubar-part="item"
+  {...props}
+><slot /></Target>

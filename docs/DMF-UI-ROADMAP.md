@@ -1,6 +1,6 @@
 # DMF UI roadmap
 
-Updated 1 December 2026 (first recorded 12 November 2026). This is the single place for direction and sequencing. Milestone reports (M1–M6, React alpha) remain the evidence for what each stage shipped; this page links to them instead of repeating them. Nothing here promises a date, a stable API or publication.
+Updated 3 December 2026 (first recorded 12 November 2026). This is the single place for direction and sequencing. Milestone reports (M1–M6, React alpha) remain the evidence for what each stage shipped; this page links to them instead of repeating them. Nothing here promises a date, a stable API or publication.
 
 ## Purpose
 
@@ -24,7 +24,7 @@ The brand registry is `contracts/brands.json`; token source is `tokens/design.to
 ## Where it stands
 
 - Astro package `dmf-ui@0.7.1`, framework-neutral `@dmf-ui/core@0.1.0` and `@dmf-ui/react@0.2.0-alpha.0`, all private and experimental. React depends on core, not on the Astro package. dmf-web runs the recorded 0.7.0 archive.
-- 81 Astro families, Authentication and discovery Blocks, 15 React families. Counts come from `contracts/catalog.json`.
+- 84 Astro families, Authentication and discovery Blocks, 15 React families. Counts come from `contracts/catalog.json`.
 - Done: Astro shadcn/ui parity audit ([M15](DMF-UI-M15.md)) and parity fixes in six batches ([M16](DMF-UI-M16.md)). The Astro parity record has no gaps. The static React parity record has no gaps either: React Select is now a custom listbox ([React parity record](DMF-UI-M17.md), a report labelled M17 that is not the roadmap's M17).
 - Done: foundations ([M1](DMF-UI-M1.md)), portable tokens in 0.3.0 ([tokens](DMF-UI-TOKENS.md)), Blocks ([M4](DMF-UI-M4-BLOCKS.md)), documentation and production quality ([M5](DMF-UI-M5.md)), React alpha ([notes](DMF-UI-0.5.0-REACT-ALPHA-RELEASE-NOTES.md)), Authentication Blocks ([M6.1](DMF-UI-M6.md), [M6.2](DMF-UI-M6-2-RESET.md), [M6.3](DMF-UI-M6-3-OTP.md)), Nova profile ([Nova](DMF-UI-NOVA.md)), 0.5.0 release, release records and the [new-brand guide](DMF-UI-NEW-BRAND.md) ([M7](DMF-UI-M7.md)), preset showcase pages in dmf-web ([M8](DMF-UI-M8.md)), shared core for React ([M9](DMF-UI-M9.md)), preset completeness from recorded sources ([M10](DMF-UI-M10.md)), docs site performance ([M11](DMF-UI-M11.md)), the 0.7.0 release (M12), the docs browser suite in CI ([M13](DMF-UI-M13.md)).
 - Every archive given to dmf-web has a record in `releases/`. See `releases/README.md`.
@@ -44,18 +44,12 @@ Milestones are units of work; versions are what a consumer receives. A milestone
 
 ## Next
 
-M15 (parity audit) and M16 (parity fixes) are done for Astro and listed under "Where it stands". Next is M17, the missing families, which has not started. Then the React rounds, M18 to M20.
+M15 (parity audit) and M16 (parity fixes) are done for Astro and listed under "Where it stands". M17 (missing families) is done for the families it lists; Calendar, Date Picker and Chart wait for M28. Next are the React rounds, M18 to M20.
 
 "Parity" means matching shadcn/ui's Nova specification: variants, sizes, attributes, parts and behaviour. It does not mean adopting its runtime. DMF UI keeps native elements, Data Slot and its own enhancement scripts, and adds no Radix or Base UI dependency. Natural sizing, preset rules and the CB/HUI white-label exceptions still apply.
 
 - **M15 and M16 — done.** See "Where it stands". They are not repeated here.
-- **M17 — missing shadcn families.** In progress: Input OTP is built ([status](DMF-UI-M17-INPUT-OTP.md)). Add the general-purpose shadcn families that DMF UI lacks:
-  - Context Menu, Menubar and Scroll Area.
-  - Input OTP, extracted from the OTP verification Block as a family, with the Block then using it.
-  - Data Table, as a documented composition of Table, Pagination, Dropdown Menu and Checkbox, not a new runtime.
-  - Sonner is matched by the existing Toast; any gap goes in the parity record instead of a second toast family.
-  - Calendar, Date Picker and Chart wait for M28, which needs a real dashboard.
-  - Each new family enters the parity record at `match` or `intentional`.
+- **M17 — missing shadcn families.** Done: Input OTP, Scroll Area, Context Menu and Menubar are families; Data Table is a documented composition on the Table page; Sonner is matched by Toast ([status](DMF-UI-M17-FAMILIES.md), [Input OTP](DMF-UI-M17-INPUT-OTP.md)). Calendar, Date Picker and Chart wait for M28.
   - *Ships in:* a `dmf-ui` minor.
 
 - **M18 — React parity, round 1.** Each React family matches its audited Astro entry in the parity record. Interactive families a real app needs first: Dialog, Tabs, Tooltip, Popover, Dropdown Menu and Toast. React has 15 families today; Astro has 80.
