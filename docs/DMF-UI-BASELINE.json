@@ -20,14 +20,14 @@
   "families": 84,
   "withScripts": 35,
   "js": {
-   "bytes": 357599,
-   "gzip": 129711
+   "bytes": 358106,
+   "gzip": 129888
   },
   "sharedFamilies": {
    "count": 54,
    "dmfCss": {
-    "bytes": 356207,
-    "gzip": 81755
+    "bytes": 357620,
+    "gzip": 82133
    },
    "shadcnCss": {
     "bytes": 372503,
@@ -940,16 +940,16 @@
    "shadcn": true,
    "css": {
     "utilities": {
-     "bytes": 279,
-     "gzip": 175
+     "bytes": 1692,
+     "gzip": 553
     },
     "rules": {
      "bytes": 0,
      "gzip": 20
     },
     "total": {
-     "bytes": 279,
-     "gzip": 175
+     "bytes": 1692,
+     "gzip": 553
     }
    },
    "shadcnCss": {
@@ -959,8 +959,8 @@
    "js": {
     "scripts": 1,
     "consumerRuntime": false,
-    "bytes": 801,
-    "gzip": 438
+    "bytes": 1260,
+    "gzip": 589
    },
    "axe": {
     "light": [],
@@ -1907,8 +1907,8 @@
    "js": {
     "scripts": 1,
     "consumerRuntime": false,
-    "bytes": 1714,
-    "gzip": 710
+    "bytes": 1762,
+    "gzip": 736
    },
    "axe": {
     "light": [],
@@ -1917,14 +1917,14 @@
    "withoutJs": {
     "status": "same",
     "js": {
-     "visible": 10,
-     "focusable": 2,
-     "text": 16
+     "visible": 14,
+     "focusable": 3,
+     "text": 21
     },
     "noJs": {
-     "visible": 10,
-     "focusable": 2,
-     "text": 16
+     "visible": 14,
+     "focusable": 3,
+     "text": 21
     }
    }
   },

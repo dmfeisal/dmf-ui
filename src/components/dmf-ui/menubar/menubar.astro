@@ -61,7 +61,10 @@ const { class: className, label, ...props } = Astro.props;
       if (!current) continue;
       if (!(triggerOf(current) === target || current.dataset.dmfMenubarOpen === "true")) continue;
       const index = list.indexOf(current);
-      const next = list[(index + (event.key === "ArrowRight" ? 1 : list.length - 1)) % list.length];
+      // In a right-to-left menubar the items run right to left, so the arrow that moves forward is Left.
+      const rtl = getComputedStyle(bar).direction === "rtl";
+      const forward = (event.key === "ArrowRight") !== rtl;
+      const next = list[(index + (forward ? 1 : list.length - 1)) % list.length];
       const wasOpen = current.dataset.dmfMenubarOpen === "true";
       event.preventDefault();
       if (!wasOpen) { triggerOf(next)?.focus(); return; }

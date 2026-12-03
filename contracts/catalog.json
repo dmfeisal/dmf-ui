@@ -9556,8 +9556,8 @@
           "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
         },
         "focus": {
-          "status": "not-established",
-          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
         },
         "focus-visible": {
           "status": "not-established",
@@ -9770,7 +9770,7 @@
         },
         {
           "path": "src/components/dmf-ui/context-menu/context-menu.astro",
-          "sha256": "c57bc176ba97df2bb42f9c7273c1d0521642904fb895794bfc7cc2f7b66128ea"
+          "sha256": "d98a5ca3a4769047ee803abc15e16e02ffef5fc69d5647fc1033665b026f20f1"
         },
         {
           "path": "src/components/dmf-ui/context-menu/index.ts",
@@ -13779,6 +13779,7 @@
           "tests/browser/dmf-ui-forms.mjs",
           "tests/browser/dmf-ui-foundations.mjs",
           "tests/browser/dmf-ui-fulldev-interactions.mjs",
+          "tests/browser/dmf-ui-menus.mjs",
           "tests/browser/dmf-ui-modal-components.mjs",
           "tests/browser/dmf-ui-navigation.mjs",
           "tests/browser/dmf-ui-overlays.mjs",
@@ -16629,6 +16630,7 @@
           "tests/browser/dmf-ui-documentation.mjs",
           "tests/browser/dmf-ui-fulldev-catalog.mjs",
           "tests/browser/dmf-ui-fulldev-interactions.mjs",
+          "tests/browser/dmf-ui-menus.mjs",
           "tests/browser/dmf-ui-merchant-listing-consumer.mjs",
           "tests/browser/dmf-ui-modal-components.mjs",
           "tests/browser/dmf-ui-navigation.mjs",
@@ -19305,7 +19307,7 @@
         },
         {
           "path": "src/components/dmf-ui/menubar/menubar.astro",
-          "sha256": "2ae3d475a8140d57b609a566729b10d319ef3400c1adc07e602e49f4aecf5be1"
+          "sha256": "c6df59e2d198a7780eab132d5a5e0b1359e0f4d5811df227a68a9cc263e788c1"
         }
       ],
       "gaps": [
@@ -28401,7 +28403,6 @@
           "tests/browser/dmf-ui-forms.mjs",
           "tests/browser/dmf-ui-foundations.mjs",
           "tests/browser/dmf-ui-m1-architecture.mjs",
-          "tests/browser/dmf-ui-menus.mjs",
           "tests/browser/dmf-ui-react-consumer.mjs",
           "tests/browser/dmf-ui-search.mjs",
           "tests/browser/dmf-ui-selection-contract.mjs",

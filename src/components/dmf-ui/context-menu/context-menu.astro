@@ -52,20 +52,49 @@ const {
 <script>
   // Right-click (and the context-menu key) opens the menu at the pointer. The anchor moves to that point, then the
   // menu opens as a dropdown from it.
+  // The anchor is fixed to the viewport, unless an ancestor makes a containing block (a transform, perspective, filter
+  // or containment). Measure where that block puts the origin, so the pointer position is converted to it.
   function openAt(root: HTMLElement, x: number, y: number) {
     const anchor = root.querySelector<HTMLElement>("[data-dmf-context-anchor]");
     if (!anchor) return;
-    anchor.style.left = x + "px";
-    anchor.style.top = y + "px";
+    anchor.style.left = "0px";
+    anchor.style.top = "0px";
+    const origin = anchor.getBoundingClientRect();
+    anchor.style.left = x - origin.left + "px";
+    anchor.style.top = y - origin.top + "px";
     root.dispatchEvent(new CustomEvent("dropdown-menu:set", { detail: { open: true } }));
+  }
+  // Closing a menu gives focus to its trigger, which is the zero-size anchor, once the exit finishes. Send focus to the
+  // visible area instead, the element the user opened the menu from. Only the first restore after a close is redirected.
+  function returnFocusTo(root: HTMLElement, area: HTMLElement) {
+    const anchor = root.querySelector<HTMLElement>("[data-dmf-context-anchor]");
+    if (!anchor) return;
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      document.removeEventListener("focusin", onFocus, true);
+      area.focus();
+    };
+    const onFocus = (event: FocusEvent) => {
+      if (event.target === anchor) setTimeout(finish, 0);
+    };
+    document.addEventListener("focusin", onFocus, true);
+    setTimeout(finish, 1000);
   }
   function bind(root: HTMLElement) {
     if (root.dataset.dmfContextReady === "true") return;
     root.dataset.dmfContextReady = "true";
+    let lastArea: HTMLElement | null = null;
+    root.addEventListener("dropdown-menu:open-change", (event: Event) => {
+      const open = (event as CustomEvent<{ open: boolean }>).detail?.open === true;
+      if (!open && lastArea) returnFocusTo(root, lastArea);
+    });
     root.addEventListener("contextmenu", (event: MouseEvent) => {
       const area = (event.target as HTMLElement).closest("[data-dmf-context-trigger]");
       if (!area || !root.contains(area)) return;
       event.preventDefault();
+      lastArea = area as HTMLElement;
       openAt(root, event.clientX, event.clientY);
     });
     root.addEventListener("keydown", (event: KeyboardEvent) => {
@@ -74,6 +103,7 @@ const {
       if (!isKey || !area) return;
       event.preventDefault();
       const rect = area.getBoundingClientRect();
+      lastArea = area;
       openAt(root, rect.left + rect.width / 2, rect.top + rect.height / 2);
     });
   }
