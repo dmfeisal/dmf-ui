@@ -848,7 +848,7 @@
       }
     ],
     "source": "packages/react/src/index.tsx",
-    "sha256": "d04ab40afbaf405608b605403d2712e8a5c53b9621ec8ae95a0c8dcfe64003c6",
+    "sha256": "eea833cd697002672ef67f3bdca6be12a6727c7ebd08ab625e4f067d6bef5d1e",
     "status": "separate-web-alpha",
     "note": "React native props and controlled/uncontrolled patterns differ from Astro. No Astro parity claim."
   },

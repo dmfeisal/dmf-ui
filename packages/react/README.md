@@ -8,13 +8,61 @@ Private proof `0.2.0-alpha.0`, not published. Alpha.0 replaces the native Select
 
 A separate Vite consumer installs packed archives and verifies production assets, TypeScript, native ESM imports, refs, simulated keyboard input and controlled forms. Run `npm run test:dmf-ui:react-consumer` from the root. The optional `test:dmf-ui:react-browser` command reviews its retained production build in Ego Browser. Chromium keyboard/touch, preset/theme, font, focus, mobile/RTL, 200% text and contrast checks pass; Safari desktop/narrow-frame checks passed for the earlier five-component scope. The expanded Badge/Alert fixture passes Chromium; Firefox and spoken screen-reader checks remain pending. Alpha.3 strengthens Input and Switch boundaries using existing semantic colors and provides explicit native-input focus. Its only DMF UI dependency is `@dmf-ui/core`, which has no Astro, Lucide or Data Slot dependency.
 
-The current fourteen component families are Button, Text, Input, Switch, Card, Badge, Alert, Label, Textarea, Checkbox, Separator, Field, Radio Group and Select. Alert also exports AlertTitle, AlertDescription and AlertAction.
+The current twenty component families are Button, Text, Input, Switch, Card, Badge, Alert, Label, Textarea, Checkbox, Separator, Field, Radio Group, Select, Tabs, Dialog, Popover, Tooltip, Dropdown Menu and Toast. Alert also exports AlertTitle, AlertDescription and AlertAction. Tabs also exports TabsList, TabsTrigger and TabsContent. Dialog also exports DialogTrigger, DialogContent, DialogClose, DialogHeader, DialogFooter, DialogTitle and DialogDescription. Popover also exports PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle and PopoverDescription. Tooltip also exports TooltipTrigger, TooltipContent and TooltipProvider. Dropdown Menu and Toast export the parts described in their sections below.
 
 Button uses the shared Fulldev-based variant definition. Text preserves author-selected heading semantics; Card is a non-interactive content container. Input forwards native React input props and refs. Switch is a labeled native checkbox with `role="switch"`; use `checked` plus `onChange` for controlled state, or `defaultChecked` for native uncontrolled state. Do not switch between those modes. Native required/disabled/name/value/form/reset behavior applies. Switch read-only behavior, unchecked-value submission, compact sizes and Astro controller attributes are not exposed.
 
 The component package does not import React DOM or create roots. Hosts own rendering, hydration, controlled form reset and unmount. The source documentation proof uses Strict Mode, server rendering, hydration and an explicit unmount action. It sends no requests and disables its form until hydrated. Overlays and later families remain outside this proof.
 
 React Native and SwiftUI cannot consume this CSS or browser implementation. `@dmf-ui/react/notices` includes core attribution and the bundled clsx license. React dependency licensing remains in the installed React distribution.
+
+## Tabs
+
+Tabs is a native tablist without Base UI or Radix. Supply `value` with `onValueChange` for controlled selection, or `defaultValue` for uncontrolled selection, and do not switch between the two. `orientation` is `horizontal` (default) or `vertical`. `activationMode` is `auto` (default: moving focus selects the tab) or `manual` (Enter or Space selects it). Each trigger needs a nonempty `value`; each `TabsContent` uses the same value.
+
+Triggers are `button role="tab"` with `aria-selected`, `aria-controls` and roving `tabIndex`. Panels are `role="tabpanel"` with `aria-labelledby`. Inactive panels stay in the DOM with `hidden`, so every `aria-controls` target exists. Arrow keys move focus (Up and Down when vertical; in a right-to-left list Left moves forward), Home and End move to the first and last enabled tabs, and disabled tabs are skipped. With no matching selection, the first enabled tab is the one Tab reaches. Nested Tabs keep their own focus order. Tab ids are built from `useId` and the encoded value.
+
+Limits: the component does not measure or animate an indicator, does not lazy-mount panels, and recomputes the reachable tab only when the list renders, so a tab disabled without a re-render of its list keeps its tab stop until the next render. Visual styling follows the shared tokens and is not compared pixel by pixel. See `docs/DMF-UI-M18.md` for round 1 status.
+
+## Dialog
+
+Dialog is built on the native `dialog` element, without Base UI or Radix. Supply `open` with `onOpenChange` for controlled use, or `defaultOpen` for uncontrolled use. `closeOnEscape` and `closeOnBackdropClick` default to true; set them to false for a dialog that must be answered. DialogContent is the element that is shown; put DialogTitle and DialogDescription inside it, and they label the dialog only while they are mounted.
+
+Opening calls `showModal()` where the browser has it, which makes the page behind the dialog inert and places the dialog in the top layer. Where it does not, the dialog gets the `open` attribute and the page stays interactive. Focus moves to the first element marked `autofocus`, otherwise to the first focusable element. Tab and Shift+Tab wrap inside the dialog in both cases. Closing returns focus to the element that was focused before opening, if it still exists. Escape and a click outside the box call `onOpenChange(false)`; the host decides whether to close.
+
+DialogContent shows a close button unless `showCloseButton={false}`. DialogFooter accepts `showCloseButton` for a labelled Close button. DialogOverlay and DialogPortal do not exist: the native top layer and `::backdrop` take their place. Dialog does not lock page scroll, and it does not animate. Style the backdrop with `backdrop:` utilities.
+
+Limits: the modal behaviour, inert background and focus return are native, and this package's tests run in JSDOM, which has no `showModal()`. Those tests cover the attribute fallback and the wrapper's own behaviour. A real browser check of the modal path is still pending.
+
+## Popover
+
+Popover is non-modal and renders in place, without a portal, positioned against its trigger. Supply `open` with `onOpenChange` for controlled use, or `defaultOpen` for uncontrolled use. PopoverTrigger toggles it. Opening moves focus to the first focusable element in PopoverContent, or to PopoverContent itself. The content is always mounted and `hidden` while closed, so `aria-controls` always resolves.
+
+Escape closes it and returns focus to the trigger. A pointer press outside the root closes it, and so does focus moving to an element outside it. `closeOnEscape` and `closeOnClickOutside` default to true. PopoverTitle and PopoverDescription label the content only while mounted.
+
+`side` (top, bottom, left, right; default bottom), `align` (start, center, end; default center), `sideOffset` and `alignOffset` place the content with inline styles. Collision detection and flipping are not implemented, so keep the trigger away from the edge of the viewport or use a side with room.
+
+Limits: no portal, no collision handling, no scroll locking, and no animation. The tests run in JSDOM; real placement and focus behaviour in a browser are not yet verified.
+
+## Tooltip
+
+Tooltip shows on hover after its `delay` (default 0 ms; set it on TooltipProvider to change the default for a group, or on Tooltip to override it) and on keyboard focus straight away. It closes when the pointer leaves, when focus leaves, and on Escape. TooltipContent is always mounted and hidden while closed, so the trigger's `aria-describedby` resolves while it is open. Controlled with `open` and `onOpenChange`, or uncontrolled with `defaultOpen`. TooltipContent takes `side`, `align`, `sideOffset` and `alignOffset`. TooltipProvider renders no element. Tooltip has no collision handling.
+
+## Dropdown Menu
+
+DropdownMenu renders in place, positioned against its trigger; there is no portal. Trigger, Content, Group, Label, Item, CheckboxItem, RadioGroup and RadioItem, Separator, Shortcut, Sub, SubTrigger and SubContent are exported. Supply `open` with `onOpenChange` or `defaultOpen`.
+
+The menu is always mounted and hidden while closed. Opening moves focus to the first enabled item. Arrow keys, Home and End move between enabled items; in a submenu, ArrowRight from the SubTrigger opens it, and ArrowLeft or Escape closes it and returns focus to the SubTrigger. Escape and Tab close the menu and return focus to the trigger. A pointer press outside, or focus leaving the menu, closes it. Choosing an Item runs its onClick and closes the menu. CheckboxItem and RadioItem toggle their state through click, Enter or Space, and stay open. Disabled items are skipped by the keyboard.
+
+SubContent takes `side` (default right), `align` (default start), `sideOffset` (default 0) and `alignOffset` (default -3), as in shadcn. DropdownMenuPortal renders its children in place. Collision handling and typeahead are not implemented.
+
+## Toast
+
+Toast is built on a small store rather than Base UI. `createToastManager()` returns a manager with `add`, `close` and `subscribe`; `toast` is the default manager. Toaster renders a provider, a labelled `section` region ("Notifications") and every open toast. `ToastProvider` supplies a different manager; `useToastManager()` returns `{toasts, add, close}` for the nearest manager.
+
+`add({title, description, type, duration, action})` returns the toast's id. Types are default, success, info, warning and error; an error toast is announced with `role="alert"`, the others with `role="status"`. A toast closes itself after `duration` (default 5000 ms; zero keeps it until closed). Hovering it, or focusing inside it, pauses the timer, and the time that was left is kept for when it resumes. ToastAction runs the action's `onClick` and closes the toast. ToastClose has an accessible name of "Close". ToastPortal renders in place.
+
+Limits: no swipe gestures, no stacking animation, no pause-on-window-blur. The toast viewport is a fixed-position region at the bottom right; style it for other positions.
 
 ## Badge and Alert
 
