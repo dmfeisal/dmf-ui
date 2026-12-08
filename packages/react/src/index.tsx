@@ -169,3 +169,5 @@ export function RadioGroupItem({value,disabled=false,onChange,className,...props
 }
 export {Select,SelectTrigger,SelectValue,SelectContent,SelectItem,SelectGroup,SelectLabel,SelectSeparator} from './select';
 export type {SelectProps,SelectTriggerProps,SelectContentProps,SelectItemProps,SelectGroupProps,SelectLabelProps,SelectSeparatorProps} from './select';
+export {Tabs,TabsList,TabsTrigger,TabsContent} from './tabs';
+export type {TabsProps,TabsListProps,TabsTriggerProps,TabsContentProps,TabsOrientation,TabsActivationMode} from './tabs';

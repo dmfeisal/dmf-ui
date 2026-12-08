@@ -8,13 +8,21 @@ Private proof `0.2.0-alpha.0`, not published. Alpha.0 replaces the native Select
 
 A separate Vite consumer installs packed archives and verifies production assets, TypeScript, native ESM imports, refs, simulated keyboard input and controlled forms. Run `npm run test:dmf-ui:react-consumer` from the root. The optional `test:dmf-ui:react-browser` command reviews its retained production build in Ego Browser. Chromium keyboard/touch, preset/theme, font, focus, mobile/RTL, 200% text and contrast checks pass; Safari desktop/narrow-frame checks passed for the earlier five-component scope. The expanded Badge/Alert fixture passes Chromium; Firefox and spoken screen-reader checks remain pending. Alpha.3 strengthens Input and Switch boundaries using existing semantic colors and provides explicit native-input focus. Its only DMF UI dependency is `@dmf-ui/core`, which has no Astro, Lucide or Data Slot dependency.
 
-The current fourteen component families are Button, Text, Input, Switch, Card, Badge, Alert, Label, Textarea, Checkbox, Separator, Field, Radio Group and Select. Alert also exports AlertTitle, AlertDescription and AlertAction.
+The current fifteen component families are Button, Text, Input, Switch, Card, Badge, Alert, Label, Textarea, Checkbox, Separator, Field, Radio Group, Select and Tabs. Alert also exports AlertTitle, AlertDescription and AlertAction. Tabs also exports TabsList, TabsTrigger and TabsContent.
 
 Button uses the shared Fulldev-based variant definition. Text preserves author-selected heading semantics; Card is a non-interactive content container. Input forwards native React input props and refs. Switch is a labeled native checkbox with `role="switch"`; use `checked` plus `onChange` for controlled state, or `defaultChecked` for native uncontrolled state. Do not switch between those modes. Native required/disabled/name/value/form/reset behavior applies. Switch read-only behavior, unchecked-value submission, compact sizes and Astro controller attributes are not exposed.
 
 The component package does not import React DOM or create roots. Hosts own rendering, hydration, controlled form reset and unmount. The source documentation proof uses Strict Mode, server rendering, hydration and an explicit unmount action. It sends no requests and disables its form until hydrated. Overlays and later families remain outside this proof.
 
 React Native and SwiftUI cannot consume this CSS or browser implementation. `@dmf-ui/react/notices` includes core attribution and the bundled clsx license. React dependency licensing remains in the installed React distribution.
+
+## Tabs
+
+Tabs is a native tablist without Base UI or Radix. Supply `value` with `onValueChange` for controlled selection, or `defaultValue` for uncontrolled selection, and do not switch between the two. `orientation` is `horizontal` (default) or `vertical`. `activationMode` is `auto` (default: moving focus selects the tab) or `manual` (Enter or Space selects it). Each trigger needs a nonempty `value`; each `TabsContent` uses the same value.
+
+Triggers are `button role="tab"` with `aria-selected`, `aria-controls` and roving `tabIndex`. Panels are `role="tabpanel"` with `aria-labelledby`. Inactive panels stay in the DOM with `hidden`, so every `aria-controls` target exists. Arrow keys move focus (Up and Down when vertical; in a right-to-left list Left moves forward), Home and End move to the first and last enabled tabs, and disabled tabs are skipped. With no matching selection, the first enabled tab is the one Tab reaches. Nested Tabs keep their own focus order. Tab ids are built from `useId` and the encoded value.
+
+Limits: the component does not measure or animate an indicator, does not lazy-mount panels, and recomputes the reachable tab only when the list renders, so a tab disabled without a re-render of its list keeps its tab stop until the next render. Visual styling follows the shared tokens and is not compared pixel by pixel. See `docs/DMF-UI-M18.md` for round 1 status.
 
 ## Badge and Alert
 

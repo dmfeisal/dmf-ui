@@ -24,12 +24,12 @@
   "MerchantCard"
  ],
  "totals": {
-  "families": 13,
-  "match": 93,
+  "families": 14,
+  "match": 103,
   "intentional": 31,
   "gap": 0,
   "differs": 0,
-  "extra": 13
+  "extra": 22
  },
  "families": {
   "button": {
@@ -1507,6 +1507,203 @@
    "shadcn": {
     "source": "vendor/shadcn/base/select.tsx.txt",
     "sha256": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110"
+   }
+  },
+  "tabs": {
+   "exports": [
+    "Tabs",
+    "TabsList",
+    "TabsTrigger",
+    "TabsContent"
+   ],
+   "missingExports": [],
+   "counts": {
+    "match": 10,
+    "intentional": 0,
+    "gap": 0,
+    "differs": 0,
+    "extra": 9
+   },
+   "parts": [
+    {
+     "id": "parts:Tabs",
+     "value": "Tabs",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:TabsContent",
+     "value": "TabsContent",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:TabsList",
+     "value": "TabsList",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:TabsTrigger",
+     "value": "TabsTrigger",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "slots": [
+    {
+     "id": "slots:tabs",
+     "value": "tabs",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:tabs-content",
+     "value": "tabs-content",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:tabs-list",
+     "value": "tabs-list",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:tabs-trigger",
+     "value": "tabs-trigger",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "props": [
+    {
+     "id": "props.Tabs.activationMode",
+     "component": "Tabs",
+     "prop": "activationMode",
+     "shadcn": null,
+     "react": {
+      "default": "auto"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Tabs.defaultValue",
+     "component": "Tabs",
+     "prop": "defaultValue",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Tabs.onValueChange",
+     "component": "Tabs",
+     "prop": "onValueChange",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Tabs.orientation",
+     "component": "Tabs",
+     "prop": "orientation",
+     "shadcn": {
+      "default": "horizontal"
+     },
+     "react": {
+      "default": "horizontal"
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.Tabs.value",
+     "component": "Tabs",
+     "prop": "value",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.TabsList.onKeyDown",
+     "component": "TabsList",
+     "prop": "onKeyDown",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.TabsList.variant",
+     "component": "TabsList",
+     "prop": "variant",
+     "shadcn": {
+      "default": "default"
+     },
+     "react": {
+      "default": "default"
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.TabsTrigger.disabled",
+     "component": "TabsTrigger",
+     "prop": "disabled",
+     "shadcn": null,
+     "react": {
+      "default": "false"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.TabsTrigger.onClick",
+     "component": "TabsTrigger",
+     "prop": "onClick",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.TabsTrigger.value",
+     "component": "TabsTrigger",
+     "prop": "value",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.TabsContent.value",
+     "component": "TabsContent",
+     "prop": "value",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    }
+   ],
+   "variants": [],
+   "shadcn": {
+    "source": "vendor/shadcn/base/tabs.tsx.txt",
+    "sha256": "1eda25325a7aae9184224247d837b94f98f162d4f697740cc2b1bd53bd35cec6"
    }
   }
  }
