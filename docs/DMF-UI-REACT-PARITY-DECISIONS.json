@@ -58,6 +58,15 @@
       "slots:dialog-overlay": "The native dialog element renders in the browser's top layer with its own ::backdrop, so no portal or overlay element is needed.",
       "slots:dialog-portal": "The native dialog element renders in the browser's top layer with its own ::backdrop, so no portal or overlay element is needed.",
       "slots:dialog": "Dialog is a context provider and renders no element; the data-slot is on DialogContent, the element that is shown."
+    },
+    "tooltip": {
+      "slots:tooltip-provider": "TooltipProvider renders no element; it passes the delay to the tooltips inside it through React context."
+    },
+    "dropdown-menu": {
+      "slots:dropdown-menu-portal": "DropdownMenuPortal renders its children in place with no element; menus stay inside the page's DOM and are positioned against their trigger, so no portal wrapper is needed."
+    },
+    "toast": {
+      "slots:toast-portal": "ToastPortal renders its children in place with no element; the toast viewport is an ordinary fixed-position region in the page, so no portal wrapper is needed."
     }
   }
 }

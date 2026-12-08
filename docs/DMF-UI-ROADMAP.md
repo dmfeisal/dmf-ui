@@ -52,7 +52,7 @@ M15 (parity audit) and M16 (parity fixes) are done for Astro and listed under "W
 - **M17 — missing shadcn families.** Done: Input OTP, Scroll Area, Context Menu and Menubar are families; Data Table is a documented composition on the Table page; Sonner is matched by Toast ([status](DMF-UI-M17-FAMILIES.md), [Input OTP](DMF-UI-M17-INPUT-OTP.md)). Calendar, Date Picker and Chart wait for M28.
   - *Ships in:* a `dmf-ui` minor.
 
-- **M18 — React parity, round 1.** Each React family matches its audited Astro entry in the parity record. Interactive families a real app needs first: Dialog, Tabs, Tooltip, Popover, Dropdown Menu and Toast. React has 15 families today; Astro has 80.
+- **M18 — React parity, round 1. Done in source** ([report](DMF-UI-M18.md)). Dialog, Tabs, Tooltip, Popover, Dropdown Menu and Toast match their audited shadcn entries in the React parity record, with 0 gaps. React has 20 families; Astro has 84. Browser checks of the native modal path and packing are still open.
   - *Ships in:* `@dmf-ui/react` 0.2.0-alpha.n. These are not recorded until a consumer exists.
 - **M19 — React parity, round 2.** Form and data families: Combobox, Number Field, Table, Pagination, Breadcrumb, Accordion and Sheet.
   - *Ships in:* `@dmf-ui/react` 0.2.0-alpha.n.

@@ -8,7 +8,7 @@ Private proof `0.2.0-alpha.0`, not published. Alpha.0 replaces the native Select
 
 A separate Vite consumer installs packed archives and verifies production assets, TypeScript, native ESM imports, refs, simulated keyboard input and controlled forms. Run `npm run test:dmf-ui:react-consumer` from the root. The optional `test:dmf-ui:react-browser` command reviews its retained production build in Ego Browser. Chromium keyboard/touch, preset/theme, font, focus, mobile/RTL, 200% text and contrast checks pass; Safari desktop/narrow-frame checks passed for the earlier five-component scope. The expanded Badge/Alert fixture passes Chromium; Firefox and spoken screen-reader checks remain pending. Alpha.3 strengthens Input and Switch boundaries using existing semantic colors and provides explicit native-input focus. Its only DMF UI dependency is `@dmf-ui/core`, which has no Astro, Lucide or Data Slot dependency.
 
-The current seventeen component families are Button, Text, Input, Switch, Card, Badge, Alert, Label, Textarea, Checkbox, Separator, Field, Radio Group, Select, Tabs, Dialog and Popover. Alert also exports AlertTitle, AlertDescription and AlertAction. Tabs also exports TabsList, TabsTrigger and TabsContent. Dialog also exports DialogTrigger, DialogContent, DialogClose, DialogHeader, DialogFooter, DialogTitle and DialogDescription. Popover also exports PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle and PopoverDescription.
+The current twenty component families are Button, Text, Input, Switch, Card, Badge, Alert, Label, Textarea, Checkbox, Separator, Field, Radio Group, Select, Tabs, Dialog, Popover, Tooltip, Dropdown Menu and Toast. Alert also exports AlertTitle, AlertDescription and AlertAction. Tabs also exports TabsList, TabsTrigger and TabsContent. Dialog also exports DialogTrigger, DialogContent, DialogClose, DialogHeader, DialogFooter, DialogTitle and DialogDescription. Popover also exports PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle and PopoverDescription. Tooltip also exports TooltipTrigger, TooltipContent and TooltipProvider. Dropdown Menu and Toast export the parts described in their sections below.
 
 Button uses the shared Fulldev-based variant definition. Text preserves author-selected heading semantics; Card is a non-interactive content container. Input forwards native React input props and refs. Switch is a labeled native checkbox with `role="switch"`; use `checked` plus `onChange` for controlled state, or `defaultChecked` for native uncontrolled state. Do not switch between those modes. Native required/disabled/name/value/form/reset behavior applies. Switch read-only behavior, unchecked-value submission, compact sizes and Astro controller attributes are not exposed.
 
@@ -43,6 +43,26 @@ Escape closes it and returns focus to the trigger. A pointer press outside the r
 `side` (top, bottom, left, right; default bottom), `align` (start, center, end; default center), `sideOffset` and `alignOffset` place the content with inline styles. Collision detection and flipping are not implemented, so keep the trigger away from the edge of the viewport or use a side with room.
 
 Limits: no portal, no collision handling, no scroll locking, and no animation. The tests run in JSDOM; real placement and focus behaviour in a browser are not yet verified.
+
+## Tooltip
+
+Tooltip shows on hover after its `delay` (default 0 ms; set it on TooltipProvider to change the default for a group, or on Tooltip to override it) and on keyboard focus straight away. It closes when the pointer leaves, when focus leaves, and on Escape. TooltipContent is always mounted and hidden while closed, so the trigger's `aria-describedby` resolves while it is open. Controlled with `open` and `onOpenChange`, or uncontrolled with `defaultOpen`. TooltipContent takes `side`, `align`, `sideOffset` and `alignOffset`. TooltipProvider renders no element. Tooltip has no collision handling.
+
+## Dropdown Menu
+
+DropdownMenu renders in place, positioned against its trigger; there is no portal. Trigger, Content, Group, Label, Item, CheckboxItem, RadioGroup and RadioItem, Separator, Shortcut, Sub, SubTrigger and SubContent are exported. Supply `open` with `onOpenChange` or `defaultOpen`.
+
+The menu is always mounted and hidden while closed. Opening moves focus to the first enabled item. Arrow keys, Home and End move between enabled items; in a submenu, ArrowRight from the SubTrigger opens it, and ArrowLeft or Escape closes it and returns focus to the SubTrigger. Escape and Tab close the menu and return focus to the trigger. A pointer press outside, or focus leaving the menu, closes it. Choosing an Item runs its onClick and closes the menu. CheckboxItem and RadioItem toggle their state through click, Enter or Space, and stay open. Disabled items are skipped by the keyboard.
+
+SubContent takes `side` (default right), `align` (default start), `sideOffset` (default 0) and `alignOffset` (default -3), as in shadcn. DropdownMenuPortal renders its children in place. Collision handling and typeahead are not implemented.
+
+## Toast
+
+Toast is built on a small store rather than Base UI. `createToastManager()` returns a manager with `add`, `close` and `subscribe`; `toast` is the default manager. Toaster renders a provider, a labelled `section` region ("Notifications") and every open toast. `ToastProvider` supplies a different manager; `useToastManager()` returns `{toasts, add, close}` for the nearest manager.
+
+`add({title, description, type, duration, action})` returns the toast's id. Types are default, success, info, warning and error; an error toast is announced with `role="alert"`, the others with `role="status"`. A toast closes itself after `duration` (default 5000 ms; zero keeps it until closed). Hovering it, or focusing inside it, pauses the timer, and the time that was left is kept for when it resumes. ToastAction runs the action's `onClick` and closes the toast. ToastClose has an accessible name of "Close". ToastPortal renders in place.
+
+Limits: no swipe gestures, no stacking animation, no pause-on-window-blur. The toast viewport is a fixed-position region at the bottom right; style it for other positions.
 
 ## Badge and Alert
 

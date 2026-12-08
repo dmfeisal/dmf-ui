@@ -30,6 +30,9 @@ export const families={
  'radio-group':{exports:['RadioGroup','RadioGroupItem']},
  select:{exports:['Select','SelectTrigger','SelectValue','SelectContent','SelectGroup','SelectItem','SelectLabel','SelectSeparator']},
  tabs:{exports:['Tabs','TabsList','TabsTrigger','TabsContent']},
+ 'dropdown-menu':{exports:['DropdownMenu','DropdownMenuPortal','DropdownMenuTrigger','DropdownMenuContent','DropdownMenuGroup','DropdownMenuLabel','DropdownMenuItem','DropdownMenuCheckboxItem','DropdownMenuRadioGroup','DropdownMenuRadioItem','DropdownMenuSeparator','DropdownMenuShortcut','DropdownMenuSub','DropdownMenuSubTrigger','DropdownMenuSubContent']},
+ toast:{exports:['Toaster','Toast','ToastAction','ToastClose','ToastContent','ToastDescription','ToastIcon','ToastPortal','ToastProvider','ToastTitle','ToastViewport']},
+ tooltip:{exports:['Tooltip','TooltipTrigger','TooltipContent','TooltipProvider']},
  popover:{exports:['Popover','PopoverTrigger','PopoverContent','PopoverHeader','PopoverTitle','PopoverDescription']},
  dialog:{exports:['Dialog','DialogTrigger','DialogContent','DialogClose','DialogHeader','DialogFooter','DialogTitle','DialogDescription']},
 };
@@ -69,7 +72,7 @@ export async function build(){
  const nova=novaRules(await read('vendor/shadcn/style-nova.css'));
  const manifest=await json('vendor/shadcn/MANIFEST.json');
  const decisions=await json(decisionsPath).catch(()=>({families:{}}));
- const react=readReact(await read('packages/react/src/index.tsx')+'\n'+await read('packages/react/src/select.tsx')+'\n'+await read('packages/react/src/tabs.tsx')+'\n'+await read('packages/react/src/dialog.tsx')+'\n'+await read('packages/react/src/popover.tsx'));
+ const react=readReact(await read('packages/react/src/index.tsx')+'\n'+await read('packages/react/src/select.tsx')+'\n'+await read('packages/react/src/tabs.tsx')+'\n'+await read('packages/react/src/dialog.tsx')+'\n'+await read('packages/react/src/popover.tsx')+'\n'+await read('packages/react/src/tooltip.tsx')+'\n'+await read('packages/react/src/dropdown-menu.tsx')+'\n'+await read('packages/react/src/toast.tsx'));
  const buttonVariants=readShadcn('button-variants.ts',await read('src/components/dmf-ui/button/button-variants.ts'),nova);
  const out={};
  for(const [slug,map] of Object.entries(families)){

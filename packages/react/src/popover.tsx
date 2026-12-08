@@ -1,10 +1,12 @@
 import {createContext,useContext,useEffect,useId,useRef,useState} from 'react';
-import type {ComponentPropsWithRef,CSSProperties,ReactNode} from 'react';
+import type {ComponentPropsWithRef,ReactNode} from 'react';
+import {assertPlacement,placementStyle} from './placement';
+import type {Align,Side} from './placement';
 
 const join = (...parts:(string|undefined|null|false)[]) => parts.filter(Boolean).join(' ');
 
-export type PopoverSide = 'top'|'bottom'|'left'|'right';
-export type PopoverAlign = 'start'|'center'|'end';
+export type PopoverSide = Side;
+export type PopoverAlign = Align;
 
 type PopoverContextValue = {
  base:string;
@@ -115,8 +117,7 @@ export type PopoverContentProps = ComponentPropsWithRef<'div'> & {
 
 export function PopoverContent({side='bottom',align='center',sideOffset=4,alignOffset=0,className,style,children,ref,...props}:PopoverContentProps){
  const popover = usePopover();
- if(!['top','bottom','left','right'].includes(side)) throw Error('PopoverContent received an unsupported side.');
- if(!['start','center','end'].includes(align)) throw Error('PopoverContent received an unsupported align.');
+ assertPlacement(side,align);
  const nodeRef = useRef<HTMLDivElement|null>(null);
  const setRef = (node:HTMLDivElement|null)=>{
   nodeRef.current = node;
@@ -133,23 +134,7 @@ export function PopoverContent({side='bottom',align='center',sideOffset=4,alignO
   (first ?? node).focus();
  },[popover.open]);
 
- // Positioning is against the root, which is the trigger's box. side and sideOffset place the popover on one
- // edge; align and alignOffset place it along that edge. Collision detection is not implemented.
- const vertical = side==='top'||side==='bottom';
- const placement: CSSProperties = {};
- if(side==='bottom'){placement.top='100%';placement.marginTop=sideOffset;}
- if(side==='top'){placement.bottom='100%';placement.marginBottom=sideOffset;}
- if(side==='right'){placement.left='100%';placement.marginLeft=sideOffset;}
- if(side==='left'){placement.right='100%';placement.marginRight=sideOffset;}
- if(vertical){
-  if(align==='start'){placement.left=0;placement.marginLeft=alignOffset;}
-  else if(align==='end'){placement.right=0;placement.marginRight=alignOffset;}
-  else {placement.left='50%';placement.transform=`translateX(calc(-50% + ${alignOffset}px))`;}
- } else {
-  if(align==='start'){placement.top=0;placement.marginTop=alignOffset;}
-  else if(align==='end'){placement.bottom=0;placement.marginBottom=alignOffset;}
-  else {placement.top='50%';placement.transform=`translateY(calc(-50% + ${alignOffset}px))`;}
- }
+ const placement = placementStyle(side,align,sideOffset,alignOffset);
 
  return <div {...props} ref={setRef} id={`${popover.base}-content`} role="dialog" tabIndex={-1} hidden={!popover.open}
   aria-labelledby={popover.hasTitle ? `${popover.base}-title` : undefined}
