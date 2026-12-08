@@ -173,3 +173,5 @@ export {Tabs,TabsList,TabsTrigger,TabsContent} from './tabs';
 export type {TabsProps,TabsListProps,TabsTriggerProps,TabsContentProps,TabsOrientation,TabsActivationMode} from './tabs';
 export {Dialog,DialogTrigger,DialogContent,DialogClose,DialogHeader,DialogFooter,DialogTitle,DialogDescription} from './dialog';
 export type {DialogProps,DialogTriggerProps,DialogCloseProps,DialogContentProps,DialogHeaderProps,DialogFooterProps,DialogTitleProps,DialogDescriptionProps} from './dialog';
+export {Popover,PopoverTrigger,PopoverContent,PopoverHeader,PopoverTitle,PopoverDescription} from './popover';
+export type {PopoverProps,PopoverTriggerProps,PopoverContentProps,PopoverHeaderProps,PopoverTitleProps,PopoverDescriptionProps,PopoverSide,PopoverAlign} from './popover';

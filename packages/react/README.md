@@ -8,7 +8,7 @@ Private proof `0.2.0-alpha.0`, not published. Alpha.0 replaces the native Select
 
 A separate Vite consumer installs packed archives and verifies production assets, TypeScript, native ESM imports, refs, simulated keyboard input and controlled forms. Run `npm run test:dmf-ui:react-consumer` from the root. The optional `test:dmf-ui:react-browser` command reviews its retained production build in Ego Browser. Chromium keyboard/touch, preset/theme, font, focus, mobile/RTL, 200% text and contrast checks pass; Safari desktop/narrow-frame checks passed for the earlier five-component scope. The expanded Badge/Alert fixture passes Chromium; Firefox and spoken screen-reader checks remain pending. Alpha.3 strengthens Input and Switch boundaries using existing semantic colors and provides explicit native-input focus. Its only DMF UI dependency is `@dmf-ui/core`, which has no Astro, Lucide or Data Slot dependency.
 
-The current sixteen component families are Button, Text, Input, Switch, Card, Badge, Alert, Label, Textarea, Checkbox, Separator, Field, Radio Group, Select, Tabs and Dialog. Alert also exports AlertTitle, AlertDescription and AlertAction. Tabs also exports TabsList, TabsTrigger and TabsContent. Dialog also exports DialogTrigger, DialogContent, DialogClose, DialogHeader, DialogFooter, DialogTitle and DialogDescription.
+The current seventeen component families are Button, Text, Input, Switch, Card, Badge, Alert, Label, Textarea, Checkbox, Separator, Field, Radio Group, Select, Tabs, Dialog and Popover. Alert also exports AlertTitle, AlertDescription and AlertAction. Tabs also exports TabsList, TabsTrigger and TabsContent. Dialog also exports DialogTrigger, DialogContent, DialogClose, DialogHeader, DialogFooter, DialogTitle and DialogDescription. Popover also exports PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle and PopoverDescription.
 
 Button uses the shared Fulldev-based variant definition. Text preserves author-selected heading semantics; Card is a non-interactive content container. Input forwards native React input props and refs. Switch is a labeled native checkbox with `role="switch"`; use `checked` plus `onChange` for controlled state, or `defaultChecked` for native uncontrolled state. Do not switch between those modes. Native required/disabled/name/value/form/reset behavior applies. Switch read-only behavior, unchecked-value submission, compact sizes and Astro controller attributes are not exposed.
 
@@ -33,6 +33,16 @@ Opening calls `showModal()` where the browser has it, which makes the page behin
 DialogContent shows a close button unless `showCloseButton={false}`. DialogFooter accepts `showCloseButton` for a labelled Close button. DialogOverlay and DialogPortal do not exist: the native top layer and `::backdrop` take their place. Dialog does not lock page scroll, and it does not animate. Style the backdrop with `backdrop:` utilities.
 
 Limits: the modal behaviour, inert background and focus return are native, and this package's tests run in JSDOM, which has no `showModal()`. Those tests cover the attribute fallback and the wrapper's own behaviour. A real browser check of the modal path is still pending.
+
+## Popover
+
+Popover is non-modal and renders in place, without a portal, positioned against its trigger. Supply `open` with `onOpenChange` for controlled use, or `defaultOpen` for uncontrolled use. PopoverTrigger toggles it. Opening moves focus to the first focusable element in PopoverContent, or to PopoverContent itself. The content is always mounted and `hidden` while closed, so `aria-controls` always resolves.
+
+Escape closes it and returns focus to the trigger. A pointer press outside the root closes it, and so does focus moving to an element outside it. `closeOnEscape` and `closeOnClickOutside` default to true. PopoverTitle and PopoverDescription label the content only while mounted.
+
+`side` (top, bottom, left, right; default bottom), `align` (start, center, end; default center), `sideOffset` and `alignOffset` place the content with inline styles. Collision detection and flipping are not implemented, so keep the trigger away from the edge of the viewport or use a side with room.
+
+Limits: no portal, no collision handling, no scroll locking, and no animation. The tests run in JSDOM; real placement and focus behaviour in a browser are not yet verified.
 
 ## Badge and Alert
 

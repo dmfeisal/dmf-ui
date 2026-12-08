@@ -24,12 +24,12 @@
   "MerchantCard"
  ],
  "totals": {
-  "families": 15,
-  "match": 120,
+  "families": 16,
+  "match": 136,
   "intentional": 36,
   "gap": 0,
   "differs": 0,
-  "extra": 33
+  "extra": 39
  },
  "families": {
   "button": {
@@ -1704,6 +1704,227 @@
    "shadcn": {
     "source": "vendor/shadcn/base/tabs.tsx.txt",
     "sha256": "1eda25325a7aae9184224247d837b94f98f162d4f697740cc2b1bd53bd35cec6"
+   }
+  },
+  "popover": {
+   "exports": [
+    "Popover",
+    "PopoverTrigger",
+    "PopoverContent",
+    "PopoverHeader",
+    "PopoverTitle",
+    "PopoverDescription"
+   ],
+   "missingExports": [],
+   "counts": {
+    "match": 16,
+    "intentional": 0,
+    "gap": 0,
+    "differs": 0,
+    "extra": 6
+   },
+   "parts": [
+    {
+     "id": "parts:Popover",
+     "value": "Popover",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:PopoverContent",
+     "value": "PopoverContent",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:PopoverDescription",
+     "value": "PopoverDescription",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:PopoverHeader",
+     "value": "PopoverHeader",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:PopoverTitle",
+     "value": "PopoverTitle",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:PopoverTrigger",
+     "value": "PopoverTrigger",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "slots": [
+    {
+     "id": "slots:popover",
+     "value": "popover",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:popover-content",
+     "value": "popover-content",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:popover-description",
+     "value": "popover-description",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:popover-header",
+     "value": "popover-header",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:popover-title",
+     "value": "popover-title",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:popover-trigger",
+     "value": "popover-trigger",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "props": [
+    {
+     "id": "props.Popover.closeOnClickOutside",
+     "component": "Popover",
+     "prop": "closeOnClickOutside",
+     "shadcn": null,
+     "react": {
+      "default": "true"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Popover.closeOnEscape",
+     "component": "Popover",
+     "prop": "closeOnEscape",
+     "shadcn": null,
+     "react": {
+      "default": "true"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Popover.defaultOpen",
+     "component": "Popover",
+     "prop": "defaultOpen",
+     "shadcn": null,
+     "react": {
+      "default": "false"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Popover.onOpenChange",
+     "component": "Popover",
+     "prop": "onOpenChange",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Popover.open",
+     "component": "Popover",
+     "prop": "open",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.PopoverTrigger.onClick",
+     "component": "PopoverTrigger",
+     "prop": "onClick",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.PopoverContent.align",
+     "component": "PopoverContent",
+     "prop": "align",
+     "shadcn": {
+      "default": "center"
+     },
+     "react": {
+      "default": "center"
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.PopoverContent.alignOffset",
+     "component": "PopoverContent",
+     "prop": "alignOffset",
+     "shadcn": {
+      "default": "0"
+     },
+     "react": {
+      "default": "0"
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.PopoverContent.side",
+     "component": "PopoverContent",
+     "prop": "side",
+     "shadcn": {
+      "default": "bottom"
+     },
+     "react": {
+      "default": "bottom"
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.PopoverContent.sideOffset",
+     "component": "PopoverContent",
+     "prop": "sideOffset",
+     "shadcn": {
+      "default": "4"
+     },
+     "react": {
+      "default": "4"
+     },
+     "status": "match"
+    }
+   ],
+   "variants": [],
+   "shadcn": {
+    "source": "vendor/shadcn/base/popover.tsx.txt",
+    "sha256": "935bab728b60fd867384ebc6097d6a46c937423e015503e0251999b686f38bb7"
    }
   },
   "dialog": {
