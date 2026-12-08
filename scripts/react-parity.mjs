@@ -29,6 +29,12 @@ export const families={
  field:{exports:['Field','FieldGroup','FieldContent','FieldLabel','FieldTitle','FieldDescription','FieldError','FieldSet','FieldLegend','FieldSeparator']},
  'radio-group':{exports:['RadioGroup','RadioGroupItem']},
  select:{exports:['Select','SelectTrigger','SelectValue','SelectContent','SelectGroup','SelectItem','SelectLabel','SelectSeparator']},
+ tabs:{exports:['Tabs','TabsList','TabsTrigger','TabsContent']},
+ 'dropdown-menu':{exports:['DropdownMenu','DropdownMenuPortal','DropdownMenuTrigger','DropdownMenuContent','DropdownMenuGroup','DropdownMenuLabel','DropdownMenuItem','DropdownMenuCheckboxItem','DropdownMenuRadioGroup','DropdownMenuRadioItem','DropdownMenuSeparator','DropdownMenuShortcut','DropdownMenuSub','DropdownMenuSubTrigger','DropdownMenuSubContent']},
+ toast:{exports:['Toaster','Toast','ToastAction','ToastClose','ToastContent','ToastDescription','ToastIcon','ToastPortal','ToastProvider','ToastTitle','ToastViewport']},
+ tooltip:{exports:['Tooltip','TooltipTrigger','TooltipContent','TooltipProvider']},
+ popover:{exports:['Popover','PopoverTrigger','PopoverContent','PopoverHeader','PopoverTitle','PopoverDescription']},
+ dialog:{exports:['Dialog','DialogTrigger','DialogContent','DialogClose','DialogHeader','DialogFooter','DialogTitle','DialogDescription']},
  accordion:{exports:['Accordion','AccordionItem','AccordionTrigger','AccordionContent']},
  breadcrumb:{exports:['Breadcrumb','BreadcrumbList','BreadcrumbItem','BreadcrumbLink','BreadcrumbPage','BreadcrumbSeparator','BreadcrumbEllipsis']},
  pagination:{exports:['Pagination','PaginationContent','PaginationItem','PaginationLink','PaginationPrevious','PaginationNext','PaginationEllipsis']},
@@ -72,7 +78,7 @@ export async function build(){
  const nova=novaRules(await read('vendor/shadcn/style-nova.css'));
  const manifest=await json('vendor/shadcn/MANIFEST.json');
  const decisions=await json(decisionsPath).catch(()=>({families:{}}));
- const sources=['index.tsx','select.tsx','accordion.tsx','breadcrumb.tsx','combobox.tsx','number-field.tsx','pagination.tsx','sheet.tsx','table.tsx'];
+ const sources=['index.tsx','select.tsx','tabs.tsx','dialog.tsx','popover.tsx','tooltip.tsx','dropdown-menu.tsx','toast.tsx','accordion.tsx','breadcrumb.tsx','combobox.tsx','number-field.tsx','pagination.tsx','sheet.tsx','table.tsx'];
  const react=readReact((await Promise.all(sources.map(file=>read(`packages/react/src/${file}`)))).join('\n'));
  const buttonVariants=readShadcn('button-variants.ts',await read('src/components/dmf-ui/button/button-variants.ts'),nova);
  const out={};

@@ -14,7 +14,7 @@ Status: the seven families M19 lists are in `@dmf-ui/react` as source. Nothing i
 
 ## Parity record
 
-`npm run react:check` covers 19 React families. All 16 gaps left are Combobox items this round does not build: the parts ComboboxTrigger, ComboboxValue, ComboboxCollection, ComboboxChips, ComboboxChip and ComboboxChipsInput; their slots (including combobox-clear and the chip slots); and the `showClear` and `showTrigger` input props. Differences that are deliberate are listed in [DMF-UI-REACT-PARITY-DECISIONS.json](DMF-UI-REACT-PARITY-DECISIONS.json), where each one has a reason. A decision only applies to a difference that exists, and a gap is never recorded as a decision.
+`npm run react:check` covers 25 React families. All 16 gaps left are Combobox items this round does not build: the parts ComboboxTrigger, ComboboxValue, ComboboxCollection, ComboboxChips, ComboboxChip and ComboboxChipsInput; their slots (including combobox-clear and the chip slots); and the `showClear` and `showTrigger` input props. Differences that are deliberate are listed in [DMF-UI-REACT-PARITY-DECISIONS.json](DMF-UI-REACT-PARITY-DECISIONS.json), where each one has a reason. A decision only applies to a difference that exists, and a gap is never recorded as a decision.
 
 Intentional decisions for this round are in `docs/DMF-UI-REACT-PARITY-DECISIONS.json`: optional `href` on Pagination Previous and Next, the Sheet root and portal, Sheet's logical default side, and the Combobox placement props and input slot.
 
