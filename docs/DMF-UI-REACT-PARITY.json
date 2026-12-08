@@ -13,6 +13,8 @@
  ],
  "dmfOnly": [
   "Text",
+  "NumberField",
+  "validateNumberField",
   "OTPVerificationBlock",
   "ResetPasswordBlock",
   "SignUpBlock",
@@ -24,12 +26,12 @@
   "MerchantCard"
  ],
  "totals": {
-  "families": 13,
-  "match": 93,
-  "intentional": 31,
-  "gap": 0,
+  "families": 19,
+  "match": 182,
+  "intentional": 42,
+  "gap": 16,
   "differs": 0,
-  "extra": 13
+  "extra": 51
  },
  "families": {
   "button": {
@@ -1507,6 +1509,1440 @@
    "shadcn": {
     "source": "vendor/shadcn/base/select.tsx.txt",
     "sha256": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110"
+   }
+  },
+  "accordion": {
+   "exports": [
+    "Accordion",
+    "AccordionItem",
+    "AccordionTrigger",
+    "AccordionContent"
+   ],
+   "missingExports": [],
+   "counts": {
+    "match": 9,
+    "intentional": 0,
+    "gap": 0,
+    "differs": 0,
+    "extra": 12
+   },
+   "parts": [
+    {
+     "id": "parts:Accordion",
+     "value": "Accordion",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:AccordionContent",
+     "value": "AccordionContent",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:AccordionItem",
+     "value": "AccordionItem",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:AccordionTrigger",
+     "value": "AccordionTrigger",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "slots": [
+    {
+     "id": "slots:accordion",
+     "value": "accordion",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:accordion-content",
+     "value": "accordion-content",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:accordion-content-inner",
+     "value": "accordion-content-inner",
+     "shadcn": false,
+     "dmf": true,
+     "status": "extra"
+    },
+    {
+     "id": "slots:accordion-item",
+     "value": "accordion-item",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:accordion-trigger",
+     "value": "accordion-trigger",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:accordion-trigger-icon",
+     "value": "accordion-trigger-icon",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "props": [
+    {
+     "id": "props.Accordion.defaultValue",
+     "component": "Accordion",
+     "prop": "defaultValue",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Accordion.disabled",
+     "component": "Accordion",
+     "prop": "disabled",
+     "shadcn": null,
+     "react": {
+      "default": "false"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Accordion.loopFocus",
+     "component": "Accordion",
+     "prop": "loopFocus",
+     "shadcn": null,
+     "react": {
+      "default": "true"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Accordion.multiple",
+     "component": "Accordion",
+     "prop": "multiple",
+     "shadcn": null,
+     "react": {
+      "default": "false"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Accordion.onValueChange",
+     "component": "Accordion",
+     "prop": "onValueChange",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Accordion.orientation",
+     "component": "Accordion",
+     "prop": "orientation",
+     "shadcn": null,
+     "react": {
+      "default": "vertical"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Accordion.value",
+     "component": "Accordion",
+     "prop": "value",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.AccordionItem.disabled",
+     "component": "AccordionItem",
+     "prop": "disabled",
+     "shadcn": null,
+     "react": {
+      "default": "false"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.AccordionItem.value",
+     "component": "AccordionItem",
+     "prop": "value",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.AccordionTrigger.onClick",
+     "component": "AccordionTrigger",
+     "prop": "onClick",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.AccordionTrigger.onKeyDown",
+     "component": "AccordionTrigger",
+     "prop": "onKeyDown",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    }
+   ],
+   "variants": [],
+   "shadcn": {
+    "source": "vendor/shadcn/base/accordion.tsx.txt",
+    "sha256": "2322a35cef124ca359476584e209bb21bc5c4b233b4dfdffc1a2c7a7839cad4f"
+   }
+  },
+  "breadcrumb": {
+   "exports": [
+    "Breadcrumb",
+    "BreadcrumbList",
+    "BreadcrumbItem",
+    "BreadcrumbLink",
+    "BreadcrumbPage",
+    "BreadcrumbSeparator",
+    "BreadcrumbEllipsis"
+   ],
+   "missingExports": [],
+   "counts": {
+    "match": 13,
+    "intentional": 0,
+    "gap": 0,
+    "differs": 0,
+    "extra": 2
+   },
+   "parts": [
+    {
+     "id": "parts:Breadcrumb",
+     "value": "Breadcrumb",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:BreadcrumbEllipsis",
+     "value": "BreadcrumbEllipsis",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:BreadcrumbItem",
+     "value": "BreadcrumbItem",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:BreadcrumbLink",
+     "value": "BreadcrumbLink",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:BreadcrumbList",
+     "value": "BreadcrumbList",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:BreadcrumbPage",
+     "value": "BreadcrumbPage",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:BreadcrumbSeparator",
+     "value": "BreadcrumbSeparator",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "slots": [
+    {
+     "id": "slots:breadcrumb",
+     "value": "breadcrumb",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:breadcrumb-ellipsis",
+     "value": "breadcrumb-ellipsis",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:breadcrumb-item",
+     "value": "breadcrumb-item",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:breadcrumb-link",
+     "value": "breadcrumb-link",
+     "shadcn": false,
+     "dmf": true,
+     "status": "extra"
+    },
+    {
+     "id": "slots:breadcrumb-list",
+     "value": "breadcrumb-list",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:breadcrumb-page",
+     "value": "breadcrumb-page",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:breadcrumb-separator",
+     "value": "breadcrumb-separator",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "props": [
+    {
+     "id": "props.Breadcrumb.'aria-label'",
+     "component": "Breadcrumb",
+     "prop": "'aria-label'",
+     "shadcn": null,
+     "react": {
+      "default": "Breadcrumb"
+     },
+     "status": "extra"
+    }
+   ],
+   "variants": [],
+   "shadcn": {
+    "source": "vendor/shadcn/base/breadcrumb.tsx.txt",
+    "sha256": "006bb74f110ce68ff5a0bc4846616561aada5f1df8dac042a2c8aef80d55ab73"
+   }
+  },
+  "pagination": {
+   "exports": [
+    "Pagination",
+    "PaginationContent",
+    "PaginationItem",
+    "PaginationLink",
+    "PaginationPrevious",
+    "PaginationNext",
+    "PaginationEllipsis"
+   ],
+   "missingExports": [],
+   "counts": {
+    "match": 16,
+    "intentional": 2,
+    "gap": 0,
+    "differs": 0,
+    "extra": 1
+   },
+   "parts": [
+    {
+     "id": "parts:Pagination",
+     "value": "Pagination",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:PaginationContent",
+     "value": "PaginationContent",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:PaginationEllipsis",
+     "value": "PaginationEllipsis",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:PaginationItem",
+     "value": "PaginationItem",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:PaginationLink",
+     "value": "PaginationLink",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:PaginationNext",
+     "value": "PaginationNext",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:PaginationPrevious",
+     "value": "PaginationPrevious",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "slots": [
+    {
+     "id": "slots:pagination",
+     "value": "pagination",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:pagination-content",
+     "value": "pagination-content",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:pagination-ellipsis",
+     "value": "pagination-ellipsis",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:pagination-item",
+     "value": "pagination-item",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:pagination-link",
+     "value": "pagination-link",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "props": [
+    {
+     "id": "props.Pagination.'aria-label'",
+     "component": "Pagination",
+     "prop": "'aria-label'",
+     "shadcn": null,
+     "react": {
+      "default": "Pagination"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.PaginationLink.isActive",
+     "component": "PaginationLink",
+     "prop": "isActive",
+     "shadcn": {
+      "default": null
+     },
+     "react": {
+      "default": "false"
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.PaginationLink.size",
+     "component": "PaginationLink",
+     "prop": "size",
+     "shadcn": {
+      "default": "icon"
+     },
+     "react": {
+      "default": "icon"
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.PaginationPrevious.href",
+     "component": "PaginationPrevious",
+     "prop": "href",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Optional. Without an href the control is the first page and renders as a disabled item rather than a link; shadcn's Previous always takes a link."
+    },
+    {
+     "id": "props.PaginationPrevious.text",
+     "component": "PaginationPrevious",
+     "prop": "text",
+     "shadcn": {
+      "default": "Previous"
+     },
+     "react": {
+      "default": "Previous"
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.PaginationNext.href",
+     "component": "PaginationNext",
+     "prop": "href",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Optional. Without an href the control is the last page and renders as a disabled item rather than a link; shadcn's Next always takes a link."
+    },
+    {
+     "id": "props.PaginationNext.text",
+     "component": "PaginationNext",
+     "prop": "text",
+     "shadcn": {
+      "default": "Next"
+     },
+     "react": {
+      "default": "Next"
+     },
+     "status": "match"
+    }
+   ],
+   "variants": [],
+   "shadcn": {
+    "source": "vendor/shadcn/base/pagination.tsx.txt",
+    "sha256": "71bc2c0a87e62898ddb261af9b9f66959dbd806dd231704c4b54c7452fc725c7"
+   }
+  },
+  "table": {
+   "exports": [
+    "Table",
+    "TableHeader",
+    "TableBody",
+    "TableFooter",
+    "TableRow",
+    "TableHead",
+    "TableCell",
+    "TableCaption"
+   ],
+   "missingExports": [],
+   "counts": {
+    "match": 17,
+    "intentional": 0,
+    "gap": 0,
+    "differs": 0,
+    "extra": 4
+   },
+   "parts": [
+    {
+     "id": "parts:Table",
+     "value": "Table",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:TableBody",
+     "value": "TableBody",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:TableCaption",
+     "value": "TableCaption",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:TableCell",
+     "value": "TableCell",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:TableFooter",
+     "value": "TableFooter",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:TableHead",
+     "value": "TableHead",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:TableHeader",
+     "value": "TableHeader",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:TableRow",
+     "value": "TableRow",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "slots": [
+    {
+     "id": "slots:table",
+     "value": "table",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:table-body",
+     "value": "table-body",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:table-caption",
+     "value": "table-caption",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:table-cell",
+     "value": "table-cell",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:table-container",
+     "value": "table-container",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:table-footer",
+     "value": "table-footer",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:table-head",
+     "value": "table-head",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:table-header",
+     "value": "table-header",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:table-row",
+     "value": "table-row",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "props": [
+    {
+     "id": "props.Table.caption",
+     "component": "Table",
+     "prop": "caption",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Table.density",
+     "component": "Table",
+     "prop": "density",
+     "shadcn": null,
+     "react": {
+      "default": "default"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Table.striped",
+     "component": "Table",
+     "prop": "striped",
+     "shadcn": null,
+     "react": {
+      "default": "false"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.TableHead.scope",
+     "component": "TableHead",
+     "prop": "scope",
+     "shadcn": null,
+     "react": {
+      "default": "col"
+     },
+     "status": "extra"
+    }
+   ],
+   "variants": [],
+   "shadcn": {
+    "source": "vendor/shadcn/base/table.tsx.txt",
+    "sha256": "77d15e11fcf1fb2f5e1b814aa64868e7644bb59c5e1498ecb93bcbdca1c7a070"
+   }
+  },
+  "sheet": {
+   "exports": [
+    "Sheet",
+    "SheetTrigger",
+    "SheetClose",
+    "SheetContent",
+    "SheetHeader",
+    "SheetFooter",
+    "SheetTitle",
+    "SheetDescription"
+   ],
+   "missingExports": [],
+   "counts": {
+    "match": 17,
+    "intentional": 3,
+    "gap": 0,
+    "differs": 0,
+    "extra": 6
+   },
+   "parts": [
+    {
+     "id": "parts:Sheet",
+     "value": "Sheet",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:SheetClose",
+     "value": "SheetClose",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:SheetContent",
+     "value": "SheetContent",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:SheetDescription",
+     "value": "SheetDescription",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:SheetFooter",
+     "value": "SheetFooter",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:SheetHeader",
+     "value": "SheetHeader",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:SheetTitle",
+     "value": "SheetTitle",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:SheetTrigger",
+     "value": "SheetTrigger",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "slots": [
+    {
+     "id": "slots:sheet",
+     "value": "sheet",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Sheet renders no wrapper element; its open state lives in context and the panel is the element that carries data-slot=sheet-content."
+    },
+    {
+     "id": "slots:sheet-close",
+     "value": "sheet-close",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:sheet-content",
+     "value": "sheet-content",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:sheet-description",
+     "value": "sheet-description",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:sheet-footer",
+     "value": "sheet-footer",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:sheet-header",
+     "value": "sheet-header",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:sheet-overlay",
+     "value": "sheet-overlay",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:sheet-portal",
+     "value": "sheet-portal",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "The panel renders in place rather than in a portal, so the adapter has no portal element."
+    },
+    {
+     "id": "slots:sheet-title",
+     "value": "sheet-title",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:sheet-trigger",
+     "value": "sheet-trigger",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "props": [
+    {
+     "id": "props.Sheet.defaultOpen",
+     "component": "Sheet",
+     "prop": "defaultOpen",
+     "shadcn": null,
+     "react": {
+      "default": "false"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Sheet.onOpenChange",
+     "component": "Sheet",
+     "prop": "onOpenChange",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Sheet.open",
+     "component": "Sheet",
+     "prop": "open",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.SheetTrigger.onClick",
+     "component": "SheetTrigger",
+     "prop": "onClick",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.SheetClose.onClick",
+     "component": "SheetClose",
+     "prop": "onClick",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.SheetContent.onKeyDown",
+     "component": "SheetContent",
+     "prop": "onKeyDown",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.SheetContent.showCloseButton",
+     "component": "SheetContent",
+     "prop": "showCloseButton",
+     "shadcn": {
+      "default": "true"
+     },
+     "react": {
+      "default": "true"
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.SheetContent.side",
+     "component": "SheetContent",
+     "prop": "side",
+     "shadcn": {
+      "default": "right"
+     },
+     "react": {
+      "default": "inline-end"
+     },
+     "status": "intentional",
+     "reason": "Defaults to inline-end, DMF UI's logical side, so the panel follows reading direction. left and right are accepted as the same sides, as the Astro Sheet does."
+    }
+   ],
+   "variants": [],
+   "shadcn": {
+    "source": "vendor/shadcn/base/sheet.tsx.txt",
+    "sha256": "5816119da5f3468b0b91d2c65bcf6befe1d769b7867e236b9f18db83908581cb"
+   }
+  },
+  "combobox": {
+   "exports": [
+    "Combobox",
+    "ComboboxInput",
+    "ComboboxContent",
+    "ComboboxList",
+    "ComboboxItem",
+    "ComboboxGroup",
+    "ComboboxLabel",
+    "ComboboxSeparator",
+    "ComboboxEmpty"
+   ],
+   "missingExports": [],
+   "counts": {
+    "match": 17,
+    "intentional": 6,
+    "gap": 16,
+    "differs": 0,
+    "extra": 13
+   },
+   "parts": [
+    {
+     "id": "parts:Combobox",
+     "value": "Combobox",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ComboboxChip",
+     "value": "ComboboxChip",
+     "shadcn": true,
+     "dmf": false,
+     "status": "gap"
+    },
+    {
+     "id": "parts:ComboboxChips",
+     "value": "ComboboxChips",
+     "shadcn": true,
+     "dmf": false,
+     "status": "gap"
+    },
+    {
+     "id": "parts:ComboboxChipsInput",
+     "value": "ComboboxChipsInput",
+     "shadcn": true,
+     "dmf": false,
+     "status": "gap"
+    },
+    {
+     "id": "parts:ComboboxCollection",
+     "value": "ComboboxCollection",
+     "shadcn": true,
+     "dmf": false,
+     "status": "gap"
+    },
+    {
+     "id": "parts:ComboboxContent",
+     "value": "ComboboxContent",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ComboboxEmpty",
+     "value": "ComboboxEmpty",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ComboboxGroup",
+     "value": "ComboboxGroup",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ComboboxInput",
+     "value": "ComboboxInput",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ComboboxItem",
+     "value": "ComboboxItem",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ComboboxLabel",
+     "value": "ComboboxLabel",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ComboboxList",
+     "value": "ComboboxList",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ComboboxSeparator",
+     "value": "ComboboxSeparator",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ComboboxTrigger",
+     "value": "ComboboxTrigger",
+     "shadcn": true,
+     "dmf": false,
+     "status": "gap"
+    },
+    {
+     "id": "parts:ComboboxValue",
+     "value": "ComboboxValue",
+     "shadcn": true,
+     "dmf": false,
+     "status": "gap"
+    }
+   ],
+   "slots": [
+    {
+     "id": "slots:combobox",
+     "value": "combobox",
+     "shadcn": false,
+     "dmf": true,
+     "status": "extra"
+    },
+    {
+     "id": "slots:combobox-chip",
+     "value": "combobox-chip",
+     "shadcn": true,
+     "dmf": false,
+     "status": "gap"
+    },
+    {
+     "id": "slots:combobox-chip-input",
+     "value": "combobox-chip-input",
+     "shadcn": true,
+     "dmf": false,
+     "status": "gap"
+    },
+    {
+     "id": "slots:combobox-chip-remove",
+     "value": "combobox-chip-remove",
+     "shadcn": true,
+     "dmf": false,
+     "status": "gap"
+    },
+    {
+     "id": "slots:combobox-chips",
+     "value": "combobox-chips",
+     "shadcn": true,
+     "dmf": false,
+     "status": "gap"
+    },
+    {
+     "id": "slots:combobox-clear",
+     "value": "combobox-clear",
+     "shadcn": true,
+     "dmf": false,
+     "status": "gap"
+    },
+    {
+     "id": "slots:combobox-collection",
+     "value": "combobox-collection",
+     "shadcn": true,
+     "dmf": false,
+     "status": "gap"
+    },
+    {
+     "id": "slots:combobox-content",
+     "value": "combobox-content",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:combobox-empty",
+     "value": "combobox-empty",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:combobox-group",
+     "value": "combobox-group",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:combobox-input",
+     "value": "combobox-input",
+     "shadcn": false,
+     "dmf": true,
+     "status": "extra"
+    },
+    {
+     "id": "slots:combobox-item",
+     "value": "combobox-item",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:combobox-label",
+     "value": "combobox-label",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:combobox-list",
+     "value": "combobox-list",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:combobox-separator",
+     "value": "combobox-separator",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:combobox-trigger",
+     "value": "combobox-trigger",
+     "shadcn": true,
+     "dmf": false,
+     "status": "gap"
+    },
+    {
+     "id": "slots:combobox-value",
+     "value": "combobox-value",
+     "shadcn": true,
+     "dmf": false,
+     "status": "gap"
+    },
+    {
+     "id": "slots:input-group-button",
+     "value": "input-group-button",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "shadcn's combobox input sits inside an InputGroup. The React input is a plain input with its own slot, combobox-input."
+    }
+   ],
+   "props": [
+    {
+     "id": "props.ComboboxInput.disabled",
+     "component": "ComboboxInput",
+     "prop": "disabled",
+     "shadcn": {
+      "default": "false"
+     },
+     "react": {
+      "default": "false"
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.ComboboxInput.id",
+     "component": "ComboboxInput",
+     "prop": "id",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxInput.onBlur",
+     "component": "ComboboxInput",
+     "prop": "onBlur",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxInput.onChange",
+     "component": "ComboboxInput",
+     "prop": "onChange",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxInput.onClick",
+     "component": "ComboboxInput",
+     "prop": "onClick",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxInput.onKeyDown",
+     "component": "ComboboxInput",
+     "prop": "onKeyDown",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxInput.showClear",
+     "component": "ComboboxInput",
+     "prop": "showClear",
+     "shadcn": {
+      "default": "false"
+     },
+     "react": null,
+     "status": "gap"
+    },
+    {
+     "id": "props.ComboboxInput.showTrigger",
+     "component": "ComboboxInput",
+     "prop": "showTrigger",
+     "shadcn": {
+      "default": "true"
+     },
+     "react": null,
+     "status": "gap"
+    },
+    {
+     "id": "props.ComboboxContent.align",
+     "component": "ComboboxContent",
+     "prop": "align",
+     "shadcn": {
+      "default": "start"
+     },
+     "react": null,
+     "status": "intentional",
+     "reason": "The list is placed below the input with CSS, as the React Select is; the anchor placement props are not implemented."
+    },
+    {
+     "id": "props.ComboboxContent.alignOffset",
+     "component": "ComboboxContent",
+     "prop": "alignOffset",
+     "shadcn": {
+      "default": "0"
+     },
+     "react": null,
+     "status": "intentional",
+     "reason": "The list is placed below the input with CSS, as the React Select is; the anchor placement props are not implemented."
+    },
+    {
+     "id": "props.ComboboxContent.anchor",
+     "component": "ComboboxContent",
+     "prop": "anchor",
+     "shadcn": {
+      "default": null
+     },
+     "react": null,
+     "status": "intentional",
+     "reason": "The list is placed below the input with CSS, as the React Select is; the anchor placement props are not implemented."
+    },
+    {
+     "id": "props.ComboboxContent.side",
+     "component": "ComboboxContent",
+     "prop": "side",
+     "shadcn": {
+      "default": "bottom"
+     },
+     "react": null,
+     "status": "intentional",
+     "reason": "The list is placed below the input with CSS, as the React Select is; the anchor placement props are not implemented."
+    },
+    {
+     "id": "props.ComboboxContent.sideOffset",
+     "component": "ComboboxContent",
+     "prop": "sideOffset",
+     "shadcn": {
+      "default": "6"
+     },
+     "react": null,
+     "status": "intentional",
+     "reason": "The list is placed below the input with CSS, as the React Select is; the anchor placement props are not implemented."
+    },
+    {
+     "id": "props.ComboboxItem.disabled",
+     "component": "ComboboxItem",
+     "prop": "disabled",
+     "shadcn": null,
+     "react": {
+      "default": "false"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxItem.onClick",
+     "component": "ComboboxItem",
+     "prop": "onClick",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxItem.onMouseDown",
+     "component": "ComboboxItem",
+     "prop": "onMouseDown",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxItem.onMouseEnter",
+     "component": "ComboboxItem",
+     "prop": "onMouseEnter",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxItem.textValue",
+     "component": "ComboboxItem",
+     "prop": "textValue",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxItem.value",
+     "component": "ComboboxItem",
+     "prop": "value",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    }
+   ],
+   "variants": [],
+   "shadcn": {
+    "source": "vendor/shadcn/base/combobox.tsx.txt",
+    "sha256": "214523dfe45facff2d8ddf4e07fe048a963278431bea997387fd5d21466e19fc"
    }
   }
  }

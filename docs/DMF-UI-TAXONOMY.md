@@ -14,7 +14,7 @@ Generic Card stays Data Display. LoadingButton moves to Actions & Controls becau
 
 Public React names remain PascalCase; folder/subpath/slugs remain kebab-case. Human-readable titles retain existing spelling. No brand/device duplicates or universal variants are introduced. Domain tags do not certify native, mobile/tablet/desktop, POS, payment or authentication workflows. Astro records remain partial acceptance, React families experimental, and actual source/native/runtime types remain authoritative. Current rendering support is web only.
 
-The inventory has 80 Astro component families, four Astro Blocks, 15 React component families and four React Blocks; 40 React named exports remain. Export/source filenames use only approved confidential abbreviations. Natural sizing, Nova/Neutral defaults and owner-selected CB/HUI label exceptions remain unchanged.
+The inventory has 80 Astro component families, four Astro Blocks, 22 React component families and eight React Blocks, plus MerchantCard; 94 React named exports remain. Export/source filenames use only approved confidential abbreviations. Natural sizing, Nova/Neutral defaults and owner-selected CB/HUI label exceptions remain unchanged.
 
 ## Foundations icons and design
 
