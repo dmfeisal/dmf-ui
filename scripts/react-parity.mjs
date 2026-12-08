@@ -30,6 +30,7 @@ export const families={
  'radio-group':{exports:['RadioGroup','RadioGroupItem']},
  select:{exports:['Select','SelectTrigger','SelectValue','SelectContent','SelectGroup','SelectItem','SelectLabel','SelectSeparator']},
  tabs:{exports:['Tabs','TabsList','TabsTrigger','TabsContent']},
+ dialog:{exports:['Dialog','DialogTrigger','DialogContent','DialogClose','DialogHeader','DialogFooter','DialogTitle','DialogDescription']},
 };
 export const dmfOnly=['Text','OTPVerificationBlock','ResetPasswordBlock','SignUpBlock','PasswordRecoveryBlock','SearchFiltersBlock','SignInBlock','HeroBlock','MerchantListingBlock','MerchantCard'];
 
@@ -67,7 +68,7 @@ export async function build(){
  const nova=novaRules(await read('vendor/shadcn/style-nova.css'));
  const manifest=await json('vendor/shadcn/MANIFEST.json');
  const decisions=await json(decisionsPath).catch(()=>({families:{}}));
- const react=readReact(await read('packages/react/src/index.tsx')+'\n'+await read('packages/react/src/select.tsx')+'\n'+await read('packages/react/src/tabs.tsx'));
+ const react=readReact(await read('packages/react/src/index.tsx')+'\n'+await read('packages/react/src/select.tsx')+'\n'+await read('packages/react/src/tabs.tsx')+'\n'+await read('packages/react/src/dialog.tsx'));
  const buttonVariants=readShadcn('button-variants.ts',await read('src/components/dmf-ui/button/button-variants.ts'),nova);
  const out={};
  for(const [slug,map] of Object.entries(families)){

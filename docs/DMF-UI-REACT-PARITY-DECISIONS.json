@@ -51,6 +51,13 @@
       "props.SelectContent.alignOffset": "The listbox is positioned below the trigger with CSS (top-full); the Radix-style placement prop is not implemented.",
       "props.SelectContent.side": "The listbox is positioned below the trigger with CSS (top-full); the Radix-style placement prop is not implemented.",
       "props.SelectContent.sideOffset": "The listbox is positioned below the trigger with CSS (top-full); the Radix-style placement prop is not implemented."
+    },
+    "dialog": {
+      "parts:DialogOverlay": "The native dialog element renders in the browser's top layer with its own ::backdrop, so no portal or overlay element is needed.",
+      "parts:DialogPortal": "The native dialog element renders in the browser's top layer with its own ::backdrop, so no portal or overlay element is needed.",
+      "slots:dialog-overlay": "The native dialog element renders in the browser's top layer with its own ::backdrop, so no portal or overlay element is needed.",
+      "slots:dialog-portal": "The native dialog element renders in the browser's top layer with its own ::backdrop, so no portal or overlay element is needed.",
+      "slots:dialog": "Dialog is a context provider and renders no element; the data-slot is on DialogContent, the element that is shown."
     }
   }
 }

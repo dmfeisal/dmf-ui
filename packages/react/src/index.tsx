@@ -171,3 +171,5 @@ export {Select,SelectTrigger,SelectValue,SelectContent,SelectItem,SelectGroup,Se
 export type {SelectProps,SelectTriggerProps,SelectContentProps,SelectItemProps,SelectGroupProps,SelectLabelProps,SelectSeparatorProps} from './select';
 export {Tabs,TabsList,TabsTrigger,TabsContent} from './tabs';
 export type {TabsProps,TabsListProps,TabsTriggerProps,TabsContentProps,TabsOrientation,TabsActivationMode} from './tabs';
+export {Dialog,DialogTrigger,DialogContent,DialogClose,DialogHeader,DialogFooter,DialogTitle,DialogDescription} from './dialog';
+export type {DialogProps,DialogTriggerProps,DialogCloseProps,DialogContentProps,DialogHeaderProps,DialogFooterProps,DialogTitleProps,DialogDescriptionProps} from './dialog';

@@ -24,12 +24,12 @@
   "MerchantCard"
  ],
  "totals": {
-  "families": 14,
-  "match": 103,
-  "intentional": 31,
+  "families": 15,
+  "match": 120,
+  "intentional": 36,
   "gap": 0,
   "differs": 0,
-  "extra": 22
+  "extra": 33
  },
  "families": {
   "button": {
@@ -1704,6 +1704,316 @@
    "shadcn": {
     "source": "vendor/shadcn/base/tabs.tsx.txt",
     "sha256": "1eda25325a7aae9184224247d837b94f98f162d4f697740cc2b1bd53bd35cec6"
+   }
+  },
+  "dialog": {
+   "exports": [
+    "Dialog",
+    "DialogTrigger",
+    "DialogContent",
+    "DialogClose",
+    "DialogHeader",
+    "DialogFooter",
+    "DialogTitle",
+    "DialogDescription"
+   ],
+   "missingExports": [],
+   "counts": {
+    "match": 17,
+    "intentional": 5,
+    "gap": 0,
+    "differs": 0,
+    "extra": 11
+   },
+   "parts": [
+    {
+     "id": "parts:Dialog",
+     "value": "Dialog",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:DialogClose",
+     "value": "DialogClose",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:DialogContent",
+     "value": "DialogContent",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:DialogDescription",
+     "value": "DialogDescription",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:DialogFooter",
+     "value": "DialogFooter",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:DialogHeader",
+     "value": "DialogHeader",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:DialogOverlay",
+     "value": "DialogOverlay",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "The native dialog element renders in the browser's top layer with its own ::backdrop, so no portal or overlay element is needed."
+    },
+    {
+     "id": "parts:DialogPortal",
+     "value": "DialogPortal",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "The native dialog element renders in the browser's top layer with its own ::backdrop, so no portal or overlay element is needed."
+    },
+    {
+     "id": "parts:DialogTitle",
+     "value": "DialogTitle",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:DialogTrigger",
+     "value": "DialogTrigger",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "slots": [
+    {
+     "id": "slots:dialog",
+     "value": "dialog",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Dialog is a context provider and renders no element; the data-slot is on DialogContent, the element that is shown."
+    },
+    {
+     "id": "slots:dialog-close",
+     "value": "dialog-close",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:dialog-content",
+     "value": "dialog-content",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:dialog-description",
+     "value": "dialog-description",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:dialog-footer",
+     "value": "dialog-footer",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:dialog-header",
+     "value": "dialog-header",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:dialog-overlay",
+     "value": "dialog-overlay",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "The native dialog element renders in the browser's top layer with its own ::backdrop, so no portal or overlay element is needed."
+    },
+    {
+     "id": "slots:dialog-portal",
+     "value": "dialog-portal",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "The native dialog element renders in the browser's top layer with its own ::backdrop, so no portal or overlay element is needed."
+    },
+    {
+     "id": "slots:dialog-title",
+     "value": "dialog-title",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:dialog-trigger",
+     "value": "dialog-trigger",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "props": [
+    {
+     "id": "props.Dialog.closeOnBackdropClick",
+     "component": "Dialog",
+     "prop": "closeOnBackdropClick",
+     "shadcn": null,
+     "react": {
+      "default": "true"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Dialog.closeOnEscape",
+     "component": "Dialog",
+     "prop": "closeOnEscape",
+     "shadcn": null,
+     "react": {
+      "default": "true"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Dialog.defaultOpen",
+     "component": "Dialog",
+     "prop": "defaultOpen",
+     "shadcn": null,
+     "react": {
+      "default": "false"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Dialog.onOpenChange",
+     "component": "Dialog",
+     "prop": "onOpenChange",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.Dialog.open",
+     "component": "Dialog",
+     "prop": "open",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.DialogTrigger.onClick",
+     "component": "DialogTrigger",
+     "prop": "onClick",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.DialogContent.onCancel",
+     "component": "DialogContent",
+     "prop": "onCancel",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.DialogContent.onClick",
+     "component": "DialogContent",
+     "prop": "onClick",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.DialogContent.onClose",
+     "component": "DialogContent",
+     "prop": "onClose",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.DialogContent.onKeyDown",
+     "component": "DialogContent",
+     "prop": "onKeyDown",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.DialogContent.showCloseButton",
+     "component": "DialogContent",
+     "prop": "showCloseButton",
+     "shadcn": {
+      "default": "true"
+     },
+     "react": {
+      "default": "true"
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.DialogClose.onClick",
+     "component": "DialogClose",
+     "prop": "onClick",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.DialogFooter.showCloseButton",
+     "component": "DialogFooter",
+     "prop": "showCloseButton",
+     "shadcn": {
+      "default": "false"
+     },
+     "react": {
+      "default": "false"
+     },
+     "status": "match"
+    }
+   ],
+   "variants": [],
+   "shadcn": {
+    "source": "vendor/shadcn/base/dialog.tsx.txt",
+    "sha256": "aba6df6cbf51a1edcc22e415a3a46a666fc8cb66729e47b3ed2ecd97f166adff"
    }
   }
  }
