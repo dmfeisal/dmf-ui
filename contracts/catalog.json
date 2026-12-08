@@ -3506,6 +3506,7 @@
           "tests/navigation-patterns.test.mjs",
           "tests/product-details.test.mjs",
           "tests/shadcn-parity.test.mjs",
+          "tests/browser/dmf-ui-m5.mjs",
           "tests/browser/dmf-ui-navigation-patterns.mjs",
           "tests/browser/dmf-ui-parts.mjs",
           "tests/browser/dmf-ui-product-details.mjs"
