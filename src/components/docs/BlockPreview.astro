@@ -35,14 +35,14 @@ const options=[{value:'forms',label:'Forms'},{value:'navigation',label:'Navigati
    <div slot="filters" class="docs-preview-stack"><label for="block-search-secondary-scope">Host-supplied scope</label><Input id="block-search-secondary-scope" name="scope" value="docs" readonly/></div>
   </SearchFiltersBlock>
  </>}
- <div class="docs-preview-row" data-block-demo-tools hidden><button type="button" data-block-finish>Finish pending preview</button><button type="button" data-block-error>Show generic error</button></div><p role="status" data-block-demo-status>Nothing inspected.</p><p role="alert" data-block-demo-error hidden>Example request could not complete. Review the fields and try again.</p>
+ <div class="docs-preview-row" data-block-demo-tools hidden><button type="button" data-block-finish>Finish pending preview</button><button type="button" data-block-error>Show generic error</button></div><p role="status" data-block-demo-status hidden>Nothing inspected.</p><p role="alert" data-block-demo-error hidden>Example request could not complete. Review the fields and try again.</p>
 </section>
 <script>
  import {setLoadingButtonState} from '../dmf-ui/loading-button';
  const owners=new Map<HTMLElement,AbortController>();
  function initialize(){for(const root of document.querySelectorAll<HTMLElement>('[data-docs-preview]:has([data-block-demo])')){
   if(owners.has(root))continue;const abort=new AbortController(),signal=abort.signal;owners.set(root,abort);
-  const status=root.querySelector<HTMLElement>('[data-block-demo-status]')!,error=root.querySelector<HTMLElement>('[data-block-demo-error]')!,tools=root.querySelector<HTMLElement>('[data-block-demo-tools]')!;tools.hidden=false;
+  const status=root.querySelector<HTMLElement>('[data-block-demo-status]')!,error=root.querySelector<HTMLElement>('[data-block-demo-error]')!,tools=root.querySelector<HTMLElement>('[data-block-demo-tools]')!;tools.hidden=false;status.hidden=false;
   const pending=(form:HTMLFormElement,value:boolean)=>{form.querySelector<HTMLFieldSetElement>('fieldset')!.disabled=value;form.setAttribute('aria-busy',String(value));const button=form.querySelector<HTMLButtonElement>('[data-block-submit]')!;if(button.dataset.slot==='loading-button')setLoadingButtonState(button,value);else button.disabled=value;};
   for(const form of root.querySelectorAll<HTMLFormElement>('[data-block-demo]')){
    const submit=form.querySelector<HTMLButtonElement>('[data-block-submit]')!;submit.disabled=false;submit.dataset.idleDisabled='false';
