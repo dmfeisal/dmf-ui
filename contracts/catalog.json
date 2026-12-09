@@ -497,6 +497,46 @@
         "platform": "web",
         "verification": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate."
       }
+    },
+    {
+      "slug": "chart-card",
+      "title": "ChartCardBlock",
+      "category": "Business Dashboard",
+      "description": "A card with a heading, an optional description, a bar or line chart with its data table, and an optional footer for a source note.",
+      "components": [
+        "Card",
+        "Chart"
+      ],
+      "limitations": "Presentation only. The host supplies the data, the period, the labels and any drill-down links. The chart has a data table for screen readers, so the figures are available without the drawing. The default slot takes host content in the footer, such as a source note or link.",
+      "entry": "dmf-ui/blocks",
+      "framework": "Astro",
+      "source": "src/components/dmf-ui/blocks/chart-card.astro",
+      "sha256": "04baf432530dd7a6996ba28d318fe63990b307d426b62dee0bef122d536ce006",
+      "declaration": "interface Props extends Omit<HTMLAttributes<'div'>, 'id' | 'title'> {\n id: string;\n /** Visible and accessible heading for the card, for example \"Orders by week\". */\n title: string;\n /** Optional line under the heading that says what the chart shows and over which period. */\n description?: string;\n /** Accessible name of the chart. Usually the title with the measure, for example \"Orders by week, completed and returned\". */\n chartLabel: string;\n headingLevel?: 'h2' | 'h3';\n /** Category names along the horizontal axis. */\n labels: string[];\n /** One or more series. Each `values` array lines up with `labels`. */\n series: Series[];\n /** Bars for categories, or a line per series. */\n type?: 'bar' | 'line';\n /** Height of the drawing in CSS pixels at the design width. */\n height?: number;\n /** BCP 47 locale for axis and table numbers. */\n locale?: string;\n}",
+      "defaults": {
+        "headingLevel": "'h2'",
+        "type": "'bar'",
+        "height": "240",
+        "locale": "'en-US'"
+      },
+      "slots": [
+        "default"
+      ],
+      "status": "partial",
+      "acceptance": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate.",
+      "support": {
+        "astro": {
+          "status": "experimental",
+          "entry": "dmf-ui/blocks"
+        },
+        "react": {
+          "status": "not-implemented",
+          "entry": null,
+          "exportName": null
+        },
+        "platform": "web",
+        "verification": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate."
+      }
     }
   ],
   "schemaVersion": 1,
@@ -6014,6 +6054,7 @@
           "tests/m5-documentation.test.mjs",
           "tests/taxonomy.test.mjs",
           "tests/browser/dmf-ui-blocks.mjs",
+          "tests/browser/dmf-ui-chart-card.mjs",
           "tests/browser/dmf-ui-content-docs.mjs",
           "tests/browser/dmf-ui-content.mjs",
           "tests/browser/dmf-ui-discovery-consumer.mjs",
@@ -6726,7 +6767,10 @@
       },
       "tests": {
         "status": "references-only",
-        "sources": []
+        "sources": [
+          "tests/blocks.test.mjs",
+          "tests/browser/dmf-ui-chart-card.mjs"
+        ]
       },
       "status": "partial",
       "sources": [
@@ -16039,6 +16083,7 @@
           "tests/m5-documentation.test.mjs",
           "tests/product-details.test.mjs",
           "tests/structure.test.mjs",
+          "tests/browser/dmf-ui-chart-card.mjs",
           "tests/browser/dmf-ui-documentation.mjs",
           "tests/browser/dmf-ui-fulldev-catalog.mjs",
           "tests/browser/dmf-ui-hero-docs.mjs",
@@ -18185,6 +18230,7 @@
           "tests/browser/dmf-ui-authentication-consumer.mjs",
           "tests/browser/dmf-ui-authentication.mjs",
           "tests/browser/dmf-ui-block-viewer.mjs",
+          "tests/browser/dmf-ui-chart-card.mjs",
           "tests/browser/dmf-ui-disclosures.mjs",
           "tests/browser/dmf-ui-documentation.mjs",
           "tests/browser/dmf-ui-feedback.mjs",
@@ -29770,6 +29816,7 @@
           "tests/browser/dmf-ui-authentication.mjs",
           "tests/browser/dmf-ui-baseline.mjs",
           "tests/browser/dmf-ui-block-viewer.mjs",
+          "tests/browser/dmf-ui-chart-card.mjs",
           "tests/browser/dmf-ui-data-display.mjs",
           "tests/browser/dmf-ui-feedback.mjs",
           "tests/browser/dmf-ui-m1-architecture.mjs",
@@ -30808,6 +30855,7 @@
           "tests/browser/dmf-ui-block-viewer.mjs",
           "tests/browser/dmf-ui-blocks.mjs",
           "tests/browser/dmf-ui-calendar.mjs",
+          "tests/browser/dmf-ui-chart-card.mjs",
           "tests/browser/dmf-ui-content-docs.mjs",
           "tests/browser/dmf-ui-content.mjs",
           "tests/browser/dmf-ui-create.mjs",

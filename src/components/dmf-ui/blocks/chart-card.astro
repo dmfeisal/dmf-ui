@@ -1,0 +1,70 @@
+---
+import type {HTMLAttributes} from 'astro/types';
+import {Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle} from '../card';
+import {Chart, type Series} from '../chart';
+import {cn} from '../utils';
+
+interface Props extends Omit<HTMLAttributes<'div'>, 'id' | 'title'> {
+ id: string;
+ /** Visible and accessible heading for the card, for example "Orders by week". */
+ title: string;
+ /** Optional line under the heading that says what the chart shows and over which period. */
+ description?: string;
+ /** Accessible name of the chart. Usually the title with the measure, for example "Orders by week, completed and returned". */
+ chartLabel: string;
+ headingLevel?: 'h2' | 'h3';
+ /** Category names along the horizontal axis. */
+ labels: string[];
+ /** One or more series. Each `values` array lines up with `labels`. */
+ series: Series[];
+ /** Bars for categories, or a line per series. */
+ type?: 'bar' | 'line';
+ /** Height of the drawing in CSS pixels at the design width. */
+ height?: number;
+ /** BCP 47 locale for axis and table numbers. */
+ locale?: string;
+}
+
+const {
+ id,
+ title,
+ description,
+ chartLabel,
+ headingLevel = 'h2',
+ labels,
+ series,
+ type = 'bar',
+ height = 240,
+ locale = 'en-US',
+ class: className,
+ ...props
+} = Astro.props;
+if (!id?.trim() || !title?.trim() || !chartLabel?.trim()) {
+ throw Error('ChartCardBlock needs a unique id, a nonempty title and a nonempty chartLabel.');
+}
+if (!['h2', 'h3'].includes(headingLevel)) throw Error('ChartCardBlock received an unsupported heading level.');
+if (!Array.isArray(labels) || labels.length === 0) throw Error('ChartCardBlock needs at least one label.');
+if (!Array.isArray(series) || series.length === 0) throw Error('ChartCardBlock needs at least one series.');
+---
+
+<Card
+ {...props}
+ id={id}
+ aria-labelledby={`${id}-title`}
+ aria-describedby={description ? `${id}-description` : undefined}
+ data-slot="chart-card-block"
+ class={cn('dmf-chart-card-block', className)}
+>
+ <CardHeader>
+  <CardTitle as={headingLevel} id={`${id}-title`}>{title}</CardTitle>
+  {description && <CardDescription id={`${id}-description`}>{description}</CardDescription>}
+ </CardHeader>
+ <CardContent>
+  <Chart label={chartLabel} labels={labels} series={series} type={type} height={height} locale={locale} />
+ </CardContent>
+ {Astro.slots.has('default') && (
+  <CardFooter>
+   <slot />
+  </CardFooter>
+ )}
+</Card>
