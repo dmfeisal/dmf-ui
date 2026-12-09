@@ -839,6 +839,29 @@
       "ComboboxLabel",
       "ComboboxSeparator",
       "ComboboxEmpty",
+      "Dialog",
+      "DialogTrigger",
+      "DialogClose",
+      "DialogContent",
+      "DialogHeader",
+      "DialogFooter",
+      "DialogTitle",
+      "DialogDescription",
+      "DropdownMenu",
+      "DropdownMenuPortal",
+      "DropdownMenuTrigger",
+      "DropdownMenuContent",
+      "DropdownMenuGroup",
+      "DropdownMenuLabel",
+      "DropdownMenuItem",
+      "DropdownMenuCheckboxItem",
+      "DropdownMenuRadioGroup",
+      "DropdownMenuRadioItem",
+      "DropdownMenuSeparator",
+      "DropdownMenuShortcut",
+      "DropdownMenuSub",
+      "DropdownMenuSubTrigger",
+      "DropdownMenuSubContent",
       "validateNumberField",
       "NumberField",
       "Pagination",
@@ -848,6 +871,12 @@
       "PaginationPrevious",
       "PaginationNext",
       "PaginationEllipsis",
+      "Popover",
+      "PopoverTrigger",
+      "PopoverContent",
+      "PopoverHeader",
+      "PopoverTitle",
+      "PopoverDescription",
       "Sheet",
       "SheetTrigger",
       "SheetClose",
@@ -856,6 +885,10 @@
       "SheetFooter",
       "SheetTitle",
       "SheetDescription",
+      "Tabs",
+      "TabsList",
+      "TabsTrigger",
+      "TabsContent",
       "Table",
       "TableHeader",
       "TableBody",
@@ -864,6 +897,23 @@
       "TableHead",
       "TableCell",
       "TableCaption",
+      "createToastManager",
+      "ToastProvider",
+      "useToastManager",
+      "ToastPortal",
+      "ToastViewport",
+      "Toast",
+      "ToastContent",
+      "ToastTitle",
+      "ToastDescription",
+      "ToastAction",
+      "ToastClose",
+      "ToastIcon",
+      "Toaster",
+      "TooltipProvider",
+      "Tooltip",
+      "TooltipTrigger",
+      "TooltipContent",
       "SignInBlock",
       "SignUpBlock",
       "PasswordRecoveryBlock",
@@ -1116,6 +1166,94 @@
         "declaration": "export type ComboboxEmptyProps = ComponentPropsWithoutRef<'div'>;"
       },
       {
+        "name": "DialogProps",
+        "declaration": "export type DialogProps = {\n open?:boolean;\n defaultOpen?:boolean;\n onOpenChange?:(open:boolean)=>void;\n closeOnEscape?:boolean;\n closeOnBackdropClick?:boolean;\n children?:ReactNode;\n};"
+      },
+      {
+        "name": "DialogTriggerProps",
+        "declaration": "export type DialogTriggerProps = Omit<ComponentPropsWithRef<'button'>,'type'> ;"
+      },
+      {
+        "name": "DialogCloseProps",
+        "declaration": "export type DialogCloseProps = Omit<ComponentPropsWithRef<'button'>,'type'>;"
+      },
+      {
+        "name": "DialogContentProps",
+        "declaration": "export type DialogContentProps = ComponentPropsWithRef<'dialog'> & {showCloseButton?:boolean};"
+      },
+      {
+        "name": "DialogHeaderProps",
+        "declaration": "export type DialogHeaderProps = ComponentPropsWithRef<'div'>;"
+      },
+      {
+        "name": "DialogFooterProps",
+        "declaration": "export type DialogFooterProps = ComponentPropsWithRef<'div'> & {showCloseButton?:boolean};"
+      },
+      {
+        "name": "DialogTitleProps",
+        "declaration": "export type DialogTitleProps = ComponentPropsWithRef<'h2'>;"
+      },
+      {
+        "name": "DialogDescriptionProps",
+        "declaration": "export type DialogDescriptionProps = ComponentPropsWithRef<'p'>;"
+      },
+      {
+        "name": "DropdownMenuProps",
+        "declaration": "export type DropdownMenuProps = {\n open?:boolean;\n defaultOpen?:boolean;\n onOpenChange?:(open:boolean)=>void;\n children?:ReactNode;\n};"
+      },
+      {
+        "name": "DropdownMenuTriggerProps",
+        "declaration": "export type DropdownMenuTriggerProps = Omit<ComponentPropsWithRef<'button'>,'type'>;"
+      },
+      {
+        "name": "DropdownMenuContentProps",
+        "declaration": "export type DropdownMenuContentProps = ComponentPropsWithRef<'div'> & {\n side?:Side;\n align?:Align;\n sideOffset?:number;\n alignOffset?:number;\n};"
+      },
+      {
+        "name": "DropdownMenuGroupProps",
+        "declaration": "export type DropdownMenuGroupProps = ComponentPropsWithRef<'div'>;"
+      },
+      {
+        "name": "DropdownMenuLabelProps",
+        "declaration": "export type DropdownMenuLabelProps = ComponentPropsWithRef<'div'> & {inset?:boolean};"
+      },
+      {
+        "name": "DropdownMenuItemProps",
+        "declaration": "export type DropdownMenuItemProps = ComponentPropsWithRef<'div'> & {\n variant?:'default'|'destructive';\n inset?:boolean;\n disabled?:boolean;\n};"
+      },
+      {
+        "name": "DropdownMenuCheckboxItemProps",
+        "declaration": "export type DropdownMenuCheckboxItemProps = ComponentPropsWithRef<'div'> & {\n checked?:boolean;\n onCheckedChange?:(checked:boolean)=>void;\n disabled?:boolean;\n inset?:boolean;\n};"
+      },
+      {
+        "name": "DropdownMenuRadioGroupProps",
+        "declaration": "export type DropdownMenuRadioGroupProps = ComponentPropsWithRef<'div'> & {\n value?:string;\n defaultValue?:string;\n onValueChange?:(value:string)=>void;\n};"
+      },
+      {
+        "name": "DropdownMenuRadioItemProps",
+        "declaration": "export type DropdownMenuRadioItemProps = ComponentPropsWithRef<'div'> & {value:string;disabled?:boolean;inset?:boolean};"
+      },
+      {
+        "name": "DropdownMenuSeparatorProps",
+        "declaration": "export type DropdownMenuSeparatorProps = ComponentPropsWithRef<'div'>;"
+      },
+      {
+        "name": "DropdownMenuShortcutProps",
+        "declaration": "export type DropdownMenuShortcutProps = ComponentPropsWithRef<'span'>;"
+      },
+      {
+        "name": "DropdownMenuSubProps",
+        "declaration": "export type DropdownMenuSubProps = {open?:boolean;defaultOpen?:boolean;onOpenChange?:(open:boolean)=>void;children?:ReactNode};"
+      },
+      {
+        "name": "DropdownMenuSubTriggerProps",
+        "declaration": "export type DropdownMenuSubTriggerProps = ComponentPropsWithRef<'div'> & {inset?:boolean;disabled?:boolean};"
+      },
+      {
+        "name": "DropdownMenuSubContentProps",
+        "declaration": "export type DropdownMenuSubContentProps = ComponentPropsWithRef<'div'> & {\n side?:Side;\n align?:Align;\n sideOffset?:number;\n alignOffset?:number;\n};"
+      },
+      {
         "name": "NumberFieldPresentation",
         "declaration": "export type NumberFieldPresentation = 'label'|'icon-label'|'icon';"
       },
@@ -1152,6 +1290,38 @@
         "declaration": "export type PaginationEllipsisProps = ComponentPropsWithRef<'span'>;"
       },
       {
+        "name": "PopoverSide",
+        "declaration": "export type PopoverSide = Side;"
+      },
+      {
+        "name": "PopoverAlign",
+        "declaration": "export type PopoverAlign = Align;"
+      },
+      {
+        "name": "PopoverProps",
+        "declaration": "export type PopoverProps = {\n open?:boolean;\n defaultOpen?:boolean;\n onOpenChange?:(open:boolean)=>void;\n closeOnEscape?:boolean;\n closeOnClickOutside?:boolean;\n className?:string;\n children?:ReactNode;\n};"
+      },
+      {
+        "name": "PopoverTriggerProps",
+        "declaration": "export type PopoverTriggerProps = Omit<ComponentPropsWithRef<'button'>,'type'>;"
+      },
+      {
+        "name": "PopoverContentProps",
+        "declaration": "export type PopoverContentProps = ComponentPropsWithRef<'div'> & {\n side?:PopoverSide;\n align?:PopoverAlign;\n sideOffset?:number;\n alignOffset?:number;\n};"
+      },
+      {
+        "name": "PopoverHeaderProps",
+        "declaration": "export type PopoverHeaderProps = ComponentPropsWithRef<'div'>;"
+      },
+      {
+        "name": "PopoverTitleProps",
+        "declaration": "export type PopoverTitleProps = ComponentPropsWithRef<'h2'>;"
+      },
+      {
+        "name": "PopoverDescriptionProps",
+        "declaration": "export type PopoverDescriptionProps = ComponentPropsWithRef<'p'>;"
+      },
+      {
         "name": "SheetProps",
         "declaration": "export type SheetProps = {open?:boolean;defaultOpen?:boolean;onOpenChange?:(open:boolean)=>void;children?:ReactNode};"
       },
@@ -1184,6 +1354,30 @@
         "declaration": "export type SheetDescriptionProps = ComponentPropsWithoutRef<'p'>;"
       },
       {
+        "name": "TabsOrientation",
+        "declaration": "export type TabsOrientation = 'horizontal'|'vertical';"
+      },
+      {
+        "name": "TabsActivationMode",
+        "declaration": "export type TabsActivationMode = 'auto'|'manual';"
+      },
+      {
+        "name": "TabsProps",
+        "declaration": "export type TabsProps = Omit<ComponentPropsWithRef<'div'>,'defaultValue'> & {\n value?:string;\n defaultValue?:string;\n onValueChange?:(value:string)=>void;\n orientation?:TabsOrientation;\n activationMode?:TabsActivationMode;\n};"
+      },
+      {
+        "name": "TabsListProps",
+        "declaration": "export type TabsListProps = Omit<ComponentPropsWithRef<'div'>,'role'> & {variant?:'default'|'line'};"
+      },
+      {
+        "name": "TabsTriggerProps",
+        "declaration": "export type TabsTriggerProps = Omit<ComponentPropsWithRef<'button'>,'type'|'role'|'value'> & {value:string};"
+      },
+      {
+        "name": "TabsContentProps",
+        "declaration": "export type TabsContentProps = Omit<ComponentPropsWithRef<'div'>,'role'> & {value:string};"
+      },
+      {
         "name": "TableProps",
         "declaration": "export type TableProps = Omit<ComponentPropsWithRef<'table'>,'children'> & {caption?:string;density?:'default'|'compact';striped?:boolean;children?:ReactNode};"
       },
@@ -1214,6 +1408,94 @@
       {
         "name": "TableCaptionProps",
         "declaration": "export type TableCaptionProps = ComponentPropsWithRef<'caption'>;"
+      },
+      {
+        "name": "ToastType",
+        "declaration": "export type ToastType = 'default'|'success'|'info'|'warning'|'error';"
+      },
+      {
+        "name": "ToastActionData",
+        "declaration": "export type ToastActionData = {label:string;onClick?:()=>void};"
+      },
+      {
+        "name": "ToastData",
+        "declaration": "export type ToastData = {\n id:string;\n type?:ToastType;\n title?:ReactNode;\n description?:ReactNode;\n /** Milliseconds before the toast closes itself. Zero keeps it until it is closed. Defaults to 5000. */\n duration?:number;\n action?:ToastActionData;\n};"
+      },
+      {
+        "name": "ToastInput",
+        "declaration": "export type ToastInput = Omit<ToastData,'id'>;"
+      },
+      {
+        "name": "ToastManager",
+        "declaration": "export type ToastManager = {\n add:(input:ToastInput)=>string;\n close:(id:string)=>void;\n subscribe:(listener:()=>void)=>()=>void;\n getSnapshot:()=>ToastData[];\n};"
+      },
+      {
+        "name": "ToastProviderProps",
+        "declaration": "export type ToastProviderProps = {toastManager?:ToastManager;children?:ReactNode};"
+      },
+      {
+        "name": "ToastPortalProps",
+        "declaration": "export type ToastPortalProps = {children?:ReactNode};"
+      },
+      {
+        "name": "ToastViewportProps",
+        "declaration": "export type ToastViewportProps = ComponentPropsWithRef<'section'>;"
+      },
+      {
+        "name": "ToastProps",
+        "declaration": "export type ToastProps = ComponentPropsWithRef<'div'> & {toast:ToastData};"
+      },
+      {
+        "name": "ToastContentProps",
+        "declaration": "export type ToastContentProps = ComponentPropsWithRef<'div'>;"
+      },
+      {
+        "name": "ToastTitleProps",
+        "declaration": "export type ToastTitleProps = ComponentPropsWithRef<'div'>;"
+      },
+      {
+        "name": "ToastDescriptionProps",
+        "declaration": "export type ToastDescriptionProps = ComponentPropsWithRef<'div'>;"
+      },
+      {
+        "name": "ToastActionProps",
+        "declaration": "export type ToastActionProps = Omit<ComponentPropsWithRef<'button'>,'type'>;"
+      },
+      {
+        "name": "ToastCloseProps",
+        "declaration": "export type ToastCloseProps = Omit<ComponentPropsWithRef<'button'>,'type'>;"
+      },
+      {
+        "name": "ToastIconProps",
+        "declaration": "export type ToastIconProps = {type?:ToastType} & ComponentPropsWithRef<'span'>;"
+      },
+      {
+        "name": "ToasterProps",
+        "declaration": "export type ToasterProps = {toastManager?:ToastManager;children?:ReactNode};"
+      },
+      {
+        "name": "TooltipSide",
+        "declaration": "export type TooltipSide = Side;"
+      },
+      {
+        "name": "TooltipAlign",
+        "declaration": "export type TooltipAlign = Align;"
+      },
+      {
+        "name": "TooltipProviderProps",
+        "declaration": "export type TooltipProviderProps = {delay?:number;children?:ReactNode};"
+      },
+      {
+        "name": "TooltipProps",
+        "declaration": "export type TooltipProps = {\n open?:boolean;\n defaultOpen?:boolean;\n onOpenChange?:(open:boolean)=>void;\n delay?:number;\n className?:string;\n children?:ReactNode;\n};"
+      },
+      {
+        "name": "TooltipTriggerProps",
+        "declaration": "export type TooltipTriggerProps = Omit<ComponentPropsWithRef<'button'>,'type'>;"
+      },
+      {
+        "name": "TooltipContentProps",
+        "declaration": "export type TooltipContentProps = ComponentPropsWithRef<'div'> & {\n side?:TooltipSide;\n align?:TooltipAlign;\n sideOffset?:number;\n alignOffset?:number;\n};"
       }
     ],
     "source": "packages/react/src/index.tsx",
@@ -11662,9 +11944,9 @@
           "entry": "dmf-ui/dialog"
         },
         "react": {
-          "status": "not-implemented",
-          "entry": null,
-          "exportName": null
+          "status": "experimental",
+          "entry": "@dmf-ui/react",
+          "exportName": "Dialog"
         },
         "platform": "web",
         "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
@@ -13112,9 +13394,9 @@
           "entry": "dmf-ui/dropdown-menu"
         },
         "react": {
-          "status": "not-implemented",
-          "entry": null,
-          "exportName": null
+          "status": "experimental",
+          "entry": "@dmf-ui/react",
+          "exportName": "DropdownMenu"
         },
         "platform": "web",
         "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
@@ -22853,9 +23135,9 @@
           "entry": "dmf-ui/popover"
         },
         "react": {
-          "status": "not-implemented",
-          "entry": null,
-          "exportName": null
+          "status": "experimental",
+          "entry": "@dmf-ui/react",
+          "exportName": "Popover"
         },
         "platform": "web",
         "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
@@ -30308,9 +30590,9 @@
           "entry": "dmf-ui/tabs"
         },
         "react": {
-          "status": "not-implemented",
-          "entry": null,
-          "exportName": null
+          "status": "experimental",
+          "entry": "@dmf-ui/react",
+          "exportName": "Tabs"
         },
         "platform": "web",
         "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
@@ -31993,9 +32275,9 @@
           "entry": "dmf-ui/toast"
         },
         "react": {
-          "status": "not-implemented",
-          "entry": null,
-          "exportName": null
+          "status": "experimental",
+          "entry": "@dmf-ui/react",
+          "exportName": "Toast"
         },
         "platform": "web",
         "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
@@ -33646,9 +33928,9 @@
           "entry": "dmf-ui/tooltip"
         },
         "react": {
-          "status": "not-implemented",
-          "entry": null,
-          "exportName": null
+          "status": "experimental",
+          "entry": "@dmf-ui/react",
+          "exportName": "Tooltip"
         },
         "platform": "web",
         "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
