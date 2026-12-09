@@ -9,6 +9,7 @@ import {formCompositionComponents} from './form-composition-documentation';
 import {selectionComponents} from './selection-documentation';
 import {inputOtpComponents} from './input-otp-documentation';
 import {scrollAreaComponents} from './scroll-area-documentation';
+import {dashboardComponents,dashboardGuide} from './dashboard-documentation';
 import {menuComponents} from './menu-documentation';
 import {dataDisplayComponents} from './data-display-documentation';
 import {feedbackComponents} from './feedback-documentation';
@@ -32,6 +33,7 @@ const componentEntries: ComponentDoc[] = [
  ...selectionComponents,
  ...inputOtpComponents,
  ...scrollAreaComponents,
+ ...dashboardComponents,
  ...menuComponents,
  ...dataDisplayComponents,
  ...feedbackComponents,
@@ -67,6 +69,7 @@ export const categories=taxonomy.categories;
 export const collections=taxonomy.collections;
 export type Guide = {slug:string;title:string;description:string;sections:{id:string;title:string;body:string[];code?:string}[]};
 export const guides: Guide[] = [
+ dashboardGuide,
  architectureGuide,searchRecoveryGuide,authenticationGuide,taxonomyGuide,implementationGuide,
  novaGuide,
  ...foundationGuides,

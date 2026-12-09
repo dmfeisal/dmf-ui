@@ -1,6 +1,6 @@
 # M17 — missing shadcn families (status)
 
-Status: complete for the families M17 lists. Calendar, Date Picker and Chart wait for M28, as the roadmap says.
+Status: complete for the families M17 lists. Calendar, Date Picker and Chart were added in M28 ([M28 report](DMF-UI-M28.md)).
 
 M17 is the roadmap milestone. The React parity record is a different report that carries the label M17; see [DMF-UI-M17.md](DMF-UI-M17.md).
 

@@ -11,6 +11,6 @@ test('canonical taxonomy covers public families exactly once and keeps domain ta
 });
 test('built catalog, foundation icons and MerchantCard redirect retain discoverability without duplicate pages',async()=>{
  const html=await readFile('dist/components/index.html','utf8'),canonical=await readFile('dist/components/merchant-card/index.html','utf8'),legacy=await readFile('dist/blocks/merchant-card/index.html','utf8'),foundations=await readFile('dist/docs/foundations/index.html','utf8');
- assert.equal((html.match(/<article[^>]*data-component-entry/g)||[]).length,84);assert(html.includes('component-category'));assert(html.includes('component-collection'));assert(canonical.includes('data-slot="merchant-card"'));assert(legacy.includes('/components/merchant-card/'));assert(!legacy.includes('data-slot="merchant-card"'));
+ assert.equal((html.match(/<article[^>]*data-component-entry/g)||[]).length,86);assert(html.includes('component-category'));assert(html.includes('component-collection'));assert(canonical.includes('data-slot="merchant-card"'));assert(legacy.includes('/components/merchant-card/'));assert(!legacy.includes('data-slot="merchant-card"'));
  for(const slug of ['colors','typography','spacing','layout','radius','elevation','motion','iconography','accessibility']){assert(foundations.includes(`data-nav-icon="foundation-${slug}"`));const page=await readFile(`dist/docs/foundation-${slug}/index.html`,'utf8');assert(page.includes(`data-nav-icon="foundation-${slug}"`));}
 });

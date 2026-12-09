@@ -4632,6 +4632,7 @@
           "tests/browser/dmf-ui-baseline.mjs",
           "tests/browser/dmf-ui-block-viewer.mjs",
           "tests/browser/dmf-ui-blocks.mjs",
+          "tests/browser/dmf-ui-calendar.mjs",
           "tests/browser/dmf-ui-create.mjs",
           "tests/browser/dmf-ui-data-display.mjs",
           "tests/browser/dmf-ui-discovery-consumer.mjs",
@@ -5033,6 +5034,351 @@
         "./button-group.astro",
         "astro/types",
         "class-variance-authority"
+      ]
+    },
+    {
+      "slug": "calendar",
+      "name": "Calendar",
+      "category": "Forms & Inputs",
+      "description": "A month grid for choosing a day, with keyboard navigation and optional limits.",
+      "options": [
+        [
+          "label",
+          "string",
+          "None (required)"
+        ],
+        [
+          "month",
+          "string (YYYY-MM or YYYY-MM-DD)",
+          "Month of selected"
+        ],
+        [
+          "selected",
+          "string (YYYY-MM-DD)",
+          "None"
+        ],
+        [
+          "min",
+          "string (YYYY-MM-DD)",
+          "None"
+        ],
+        [
+          "max",
+          "string (YYYY-MM-DD)",
+          "None"
+        ],
+        [
+          "today",
+          "string (YYYY-MM-DD)",
+          "None"
+        ],
+        [
+          "name",
+          "string",
+          "None"
+        ],
+        [
+          "locale",
+          "string",
+          "en-US"
+        ]
+      ],
+      "accessibility": [
+        "Renders as a table with role grid. Only one day takes Tab focus; the arrow keys move between days, Home and End move to the start and end of the week, and PageUp and PageDown move by month (with Shift, by year).",
+        "Clicking a day or pressing Enter on it selects it. The root dispatches a calendarchange event with detail.value, and the hidden input named by name holds the value for a form.",
+        "Days before min and after max are shown but unavailable (aria-disabled), so the grid keeps its shape.",
+        "Dates are ISO strings and all arithmetic runs in UTC, so the grid does not shift with the viewer's time zone.",
+        "Weeks start on Sunday. Days outside the month are left blank rather than shown as neighbouring-month days.",
+        "Pass today when you want it marked. The component does not read the clock, so the server render matches the client render.",
+        "Date Picker is a composition, not a separate family, as in the shadcn/ui documentation: a Popover trigger that holds this Calendar. The popover content is portalled to the end of the page, so listen for calendarchange on the document, not on the picker root. Write the chosen day into the trigger text, as the preview on this page does."
+      ],
+      "documentation": "src/data/dashboard-documentation.ts",
+      "previousCategory": "Forms",
+      "domains": [
+        "Business Dashboard"
+      ],
+      "kind": "component",
+      "package": "dmf-ui",
+      "entry": "./src/components/dmf-ui/calendar/index.ts",
+      "parts": [
+        {
+          "file": "src/components/dmf-ui/calendar/calendar.astro",
+          "slots": [],
+          "dataSlots": [
+            "calendar"
+          ],
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "month",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "selected",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "min",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "max",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "today",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<'div'>"
+          ],
+          "declaration": "type Props = Omit<HTMLAttributes<'div'>, 'id'> & {\n  /** Accessible name of the grid, for example \"Delivery date\". */\n  label: string;\n  /** Month to show, as YYYY-MM or YYYY-MM-DD. Defaults to the month of `selected`. */\n  month?: string;\n  /** The selected day, as YYYY-MM-DD. */\n  selected?: string;\n  /** Earliest day that can be chosen, as YYYY-MM-DD. Earlier days are shown but unavailable. */\n  min?: string;\n  /** Latest day that can be chosen, as YYYY-MM-DD. Later days are shown but unavailable. */\n  max?: string;\n  /** Today, as YYYY-MM-DD. Passed in so the markup does not depend on the build date. */\n  today?: string;\n  /** Name for a hidden input that carries the selected day into a form. */\n  name?: string;\n  /** BCP 47 locale for month names and day labels. */\n  locale?: string;\n};"
+        }
+      ],
+      "variants": {},
+      "defaults": {
+        "calendar.astro:locale": "'en-US'"
+      },
+      "states": {
+        "default": {
+          "status": "authored-default",
+          "note": "Default authored composition."
+        },
+        "hover": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "pressed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "focus": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "focus-visible": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "disabled": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "unselected": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "selected": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "checked": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "unchecked": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "indeterminate": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "on": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "off": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "current": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "open": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "closed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "expanded": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "collapsed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "valid": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "invalid": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "warning": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "required": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "idle": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "loading": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "pending": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "success": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "error": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "empty": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "skeleton": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "highlighted": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "dragging": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "drag-over": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "sorting": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "resizing": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "editing": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "read-only": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "visited": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        }
+      },
+      "tokens": [
+        "accent",
+        "accent-foreground",
+        "foreground",
+        "input",
+        "muted-foreground",
+        "primary",
+        "primary-foreground",
+        "ring"
+      ],
+      "reviewedContract": null,
+      "presets": {
+        "scope": "Shared semantic CSS variables; per-family brand acceptance remains partial.",
+        "available": [
+          "dmf",
+          "cb-ui",
+          "hui",
+          "portfolio",
+          "qdi"
+        ]
+      },
+      "tests": {
+        "status": "references-only",
+        "sources": [
+          "tests/browser/dmf-ui-calendar.mjs"
+        ]
+      },
+      "status": "partial",
+      "sources": [
+        {
+          "path": "src/components/dmf-ui/calendar/calendar.astro",
+          "sha256": "ca5e768ea91007db6c726c4b48a5659e6166ba2e7b7053a59a2c39fdc1fe6714"
+        },
+        {
+          "path": "src/components/dmf-ui/calendar/grid.ts",
+          "sha256": "61d3bac730b2c5a5aa9cc73a9ba1719541b7341dbbba8965b10c29c32e7a2999"
+        },
+        {
+          "path": "src/components/dmf-ui/calendar/index.ts",
+          "sha256": "43415ed1b6d28396ed060aef82f2a021e700361dc3f973f4afe30ca3b2491053"
+        },
+        {
+          "path": "src/components/dmf-ui/calendar/runtime.ts",
+          "sha256": "9ded98090005c79e29d1bae4353e75463de6ed074b61e86563af6c91e1ecf6e5"
+        }
+      ],
+      "gaps": [
+        "Source extraction does not resolve imported runtime option types or expand every inherited native attribute.",
+        "State evidence is lexical; manual applicability, behavior and preset acceptance must be reviewed per part.",
+        "Do not infer loading, controlled state or a size option from another family."
+      ],
+      "support": {
+        "astro": {
+          "status": "experimental",
+          "entry": "dmf-ui/calendar"
+        },
+        "react": {
+          "status": "not-implemented",
+          "entry": null,
+          "exportName": null
+        },
+        "platform": "web",
+        "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
+      },
+      "dependencies": [
+        "../utils",
+        "./calendar.astro",
+        "./grid",
+        "@lucide/astro",
+        "astro/types"
       ]
     },
     {
@@ -5805,6 +6151,323 @@
         "@lucide/astro/icons/chevron-right",
         "astro/types",
         "embla-carousel"
+      ]
+    },
+    {
+      "slug": "chart",
+      "name": "Chart",
+      "category": "Data Display",
+      "description": "Bar and line charts drawn as SVG from data you pass in, with a table of the same numbers.",
+      "options": [
+        [
+          "label",
+          "string (required)",
+          "None"
+        ],
+        [
+          "labels",
+          "string[] (required)",
+          "None"
+        ],
+        [
+          "series",
+          "{ name, values }[] (required)",
+          "None"
+        ],
+        [
+          "type",
+          "'bar' | 'line'",
+          "bar"
+        ],
+        [
+          "height",
+          "number",
+          "240"
+        ],
+        [
+          "locale",
+          "string",
+          "en-US"
+        ]
+      ],
+      "accessibility": [
+        "The chart draws on the server as SVG. It needs no chart library and no JavaScript, so it prints and reads the same as it looks.",
+        "Colours come from the chart tokens (--chart-1 to --chart-5). A sixth series reuses the first colour, so keep to five series or fewer.",
+        "The SVG is role img with the label as its name. A View data disclosure gives the same numbers as a table for screen readers and for checking exact values.",
+        "There are no hover tooltips. Values are read from the data table, which keeps the chart usable with a keyboard and a screen reader.",
+        "The axis always includes zero, so bars start from a baseline. Ticks are rounded to 1, 2 or 5 steps.",
+        "Series must each have one value per label; a mismatch throws at build time instead of drawing a misleading chart.",
+        "The chart scales with its container. Keep the category labels short, because long labels overlap on narrow screens."
+      ],
+      "documentation": "src/data/dashboard-documentation.ts",
+      "previousCategory": "Data Display",
+      "domains": [
+        "Business Dashboard"
+      ],
+      "kind": "component",
+      "package": "dmf-ui",
+      "entry": "./src/components/dmf-ui/chart/index.ts",
+      "parts": [
+        {
+          "file": "src/components/dmf-ui/chart/chart.astro",
+          "slots": [],
+          "dataSlots": [
+            "chart",
+            "chart-legend"
+          ],
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "labels",
+              "type": "string[]",
+              "optional": false
+            },
+            {
+              "name": "series",
+              "type": "Series[]",
+              "optional": false
+            },
+            {
+              "name": "type",
+              "type": "'bar' | 'line'",
+              "optional": true
+            },
+            {
+              "name": "height",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "optional": true
+            }
+          ],
+          "native": [
+            "HTMLAttributes<'figure'>"
+          ],
+          "declaration": "type Props = Omit<HTMLAttributes<'figure'>, 'id'> & {\n  /** Accessible name of the chart, for example \"Orders by week\". */\n  label: string;\n  /** Category names along the horizontal axis. */\n  labels: string[];\n  /** One or more series. Each `values` array lines up with `labels`. */\n  series: Series[];\n  /** Bars for categories, or a line per series. */\n  type?: 'bar' | 'line';\n  /** Height of the drawing in CSS pixels at the design width. The chart scales to its container. */\n  height?: number;\n  /** BCP 47 locale for axis and table numbers. */\n  locale?: string;\n};"
+        }
+      ],
+      "variants": {},
+      "defaults": {
+        "chart.astro:type": "'bar'",
+        "chart.astro:height": "240",
+        "chart.astro:locale": "'en-US'"
+      },
+      "states": {
+        "default": {
+          "status": "authored-default",
+          "note": "Default authored composition."
+        },
+        "hover": {
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
+        },
+        "pressed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "focus": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "focus-visible": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "disabled": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "unselected": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "selected": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "checked": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "unchecked": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "indeterminate": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "on": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "off": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "current": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "open": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "closed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "expanded": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "collapsed": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "valid": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "invalid": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "warning": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "required": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "idle": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "loading": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "pending": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "success": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "error": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "empty": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "skeleton": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "highlighted": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "dragging": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "drag-over": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "sorting": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "resizing": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "editing": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "read-only": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        },
+        "visited": {
+          "status": "not-established",
+          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+        }
+      },
+      "tokens": [
+        "border",
+        "chart-",
+        "foreground",
+        "muted-foreground"
+      ],
+      "reviewedContract": null,
+      "presets": {
+        "scope": "Shared semantic CSS variables; per-family brand acceptance remains partial.",
+        "available": [
+          "dmf",
+          "cb-ui",
+          "hui",
+          "portfolio",
+          "qdi"
+        ]
+      },
+      "tests": {
+        "status": "references-only",
+        "sources": []
+      },
+      "status": "partial",
+      "sources": [
+        {
+          "path": "src/components/dmf-ui/chart/chart.astro",
+          "sha256": "1ac1b376bd864c4b82a5c51f56073fcf16c54c165eb7f7ced63f710bc92d4f3c"
+        },
+        {
+          "path": "src/components/dmf-ui/chart/index.ts",
+          "sha256": "2134e8431c0fc403a94f7e37ebcdf90b2efaa372ecc145e0a4c25a3f8ef5202f"
+        },
+        {
+          "path": "src/components/dmf-ui/chart/scale.ts",
+          "sha256": "87708e273cf275b6e88b823f28289be1bdc539e600f2eb6aa394f661b05802df"
+        }
+      ],
+      "gaps": [
+        "Source extraction does not resolve imported runtime option types or expand every inherited native attribute.",
+        "State evidence is lexical; manual applicability, behavior and preset acceptance must be reviewed per part.",
+        "Do not infer loading, controlled state or a size option from another family."
+      ],
+      "support": {
+        "astro": {
+          "status": "experimental",
+          "entry": "dmf-ui/chart"
+        },
+        "react": {
+          "status": "not-implemented",
+          "entry": null,
+          "exportName": null
+        },
+        "platform": "web",
+        "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
+      },
+      "dependencies": [
+        "../utils",
+        "./chart.astro",
+        "./scale",
+        "astro/types"
       ]
     },
     {
@@ -15358,6 +16021,7 @@
           "tests/browser/dmf-ui-authentication.mjs",
           "tests/browser/dmf-ui-baseline.mjs",
           "tests/browser/dmf-ui-blocks.mjs",
+          "tests/browser/dmf-ui-calendar.mjs",
           "tests/browser/dmf-ui-data-display.mjs",
           "tests/browser/dmf-ui-form-composition.mjs",
           "tests/browser/dmf-ui-forms.mjs",
@@ -25629,6 +26293,7 @@
           "tests/browser/dmf-ui-baseline.mjs",
           "tests/browser/dmf-ui-block-viewer.mjs",
           "tests/browser/dmf-ui-blocks.mjs",
+          "tests/browser/dmf-ui-calendar.mjs",
           "tests/browser/dmf-ui-create.mjs",
           "tests/browser/dmf-ui-disclosures.mjs",
           "tests/browser/dmf-ui-discovery-consumer.mjs",
@@ -29840,6 +30505,7 @@
           "tests/browser/dmf-ui-baseline.mjs",
           "tests/browser/dmf-ui-block-viewer.mjs",
           "tests/browser/dmf-ui-blocks.mjs",
+          "tests/browser/dmf-ui-calendar.mjs",
           "tests/browser/dmf-ui-content-docs.mjs",
           "tests/browser/dmf-ui-content.mjs",
           "tests/browser/dmf-ui-create.mjs",

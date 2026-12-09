@@ -547,6 +547,18 @@
       "domains": [
         "Marketing & Editorial"
       ]
+    },
+    "calendar": {
+      "category": "Forms & Inputs",
+      "domains": [
+        "Business Dashboard"
+      ]
+    },
+    "chart": {
+      "category": "Data Display",
+      "domains": [
+        "Business Dashboard"
+      ]
     }
   }
 }

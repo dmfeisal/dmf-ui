@@ -23,14 +23,12 @@
   "Rendered dimensions are measured by the shadcn-parity browser scenario and stored under `measured`."
  ],
  "shadcnOnly": [
-  "calendar",
-  "chart",
   "sonner"
  ],
  "totals": {
-  "families": 54,
-  "match": 992,
-  "intentional": 971,
+  "families": 56,
+  "match": 998,
+  "intentional": 1020,
   "gap": 0,
   "differs": 0,
   "extra": 0
@@ -3259,6 +3257,395 @@
     }
    }
   },
+  "calendar": {
+   "name": "Calendar",
+   "shadcn": {
+    "source": "vendor/shadcn/base/calendar.tsx.txt",
+    "sha256": "0a492edf3888b88a5505786c48165159285cfde7e6c52eb5e4c2fdc44b09ba21",
+    "docs": "vendor/shadcn/docs/calendar.mdx"
+   },
+   "counts": {
+    "match": 5,
+    "intentional": 34,
+    "gap": 0,
+    "differs": 0,
+    "extra": 0
+   },
+   "parts": [
+    {
+     "id": "parts:Calendar",
+     "value": "Calendar",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:CalendarDayButton",
+     "value": "CalendarDayButton",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "The day is a button rendered inside the grid (grid.ts), not a separate part. Its state is set by data and ARIA attributes, which the family styles."
+    }
+   ],
+   "slots": [
+    {
+     "id": "slots:calendar",
+     "value": "calendar",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    }
+   ],
+   "variants": {},
+   "props": [
+    {
+     "id": "props.Calendar.buttonVariant",
+     "component": "Calendar",
+     "prop": "buttonVariant",
+     "shadcn": {
+      "default": "ghost"
+     },
+     "dmf": null,
+     "status": "intentional",
+     "reason": "Base UI DayPicker option with no equivalent in DMF UI. The Calendar fixes its markup and class hooks, so the option is not exposed."
+    },
+    {
+     "id": "props.Calendar.captionLayout",
+     "component": "Calendar",
+     "prop": "captionLayout",
+     "shadcn": {
+      "default": "label"
+     },
+     "dmf": null,
+     "status": "intentional",
+     "reason": "Base UI DayPicker option with no equivalent in DMF UI. The Calendar fixes its markup and class hooks, so the option is not exposed."
+    },
+    {
+     "id": "props.Calendar.classNames",
+     "component": "Calendar",
+     "prop": "classNames",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": null,
+     "status": "intentional",
+     "reason": "Base UI DayPicker option with no equivalent in DMF UI. The Calendar fixes its markup and class hooks, so the option is not exposed."
+    },
+    {
+     "id": "props.Calendar.components",
+     "component": "Calendar",
+     "prop": "components",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": null,
+     "status": "intentional",
+     "reason": "Base UI DayPicker option with no equivalent in DMF UI. The Calendar fixes its markup and class hooks, so the option is not exposed."
+    },
+    {
+     "id": "props.Calendar.formatters",
+     "component": "Calendar",
+     "prop": "formatters",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": null,
+     "status": "intentional",
+     "reason": "Base UI DayPicker option with no equivalent in DMF UI. The Calendar fixes its markup and class hooks, so the option is not exposed."
+    },
+    {
+     "id": "props.Calendar.label",
+     "component": "Calendar",
+     "prop": "label",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Calendar prop of DMF UI. shadcn wraps the Base UI DayPicker, so its props differ; DMF UI takes the month, selection and limits directly."
+    },
+    {
+     "id": "props.Calendar.locale",
+     "component": "Calendar",
+     "prop": "locale",
+     "shadcn": {
+      "default": null
+     },
+     "dmf": {
+      "default": "en-US"
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.Calendar.max",
+     "component": "Calendar",
+     "prop": "max",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Calendar prop of DMF UI. shadcn wraps the Base UI DayPicker, so its props differ; DMF UI takes the month, selection and limits directly."
+    },
+    {
+     "id": "props.Calendar.min",
+     "component": "Calendar",
+     "prop": "min",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Calendar prop of DMF UI. shadcn wraps the Base UI DayPicker, so its props differ; DMF UI takes the month, selection and limits directly."
+    },
+    {
+     "id": "props.Calendar.month",
+     "component": "Calendar",
+     "prop": "month",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Calendar prop of DMF UI. shadcn wraps the Base UI DayPicker, so its props differ; DMF UI takes the month, selection and limits directly."
+    },
+    {
+     "id": "props.Calendar.name",
+     "component": "Calendar",
+     "prop": "name",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Calendar prop of DMF UI. shadcn wraps the Base UI DayPicker, so its props differ; DMF UI takes the month, selection and limits directly."
+    },
+    {
+     "id": "props.Calendar.selected",
+     "component": "Calendar",
+     "prop": "selected",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Calendar prop of DMF UI. shadcn wraps the Base UI DayPicker, so its props differ; DMF UI takes the month, selection and limits directly."
+    },
+    {
+     "id": "props.Calendar.showOutsideDays",
+     "component": "Calendar",
+     "prop": "showOutsideDays",
+     "shadcn": {
+      "default": "true"
+     },
+     "dmf": null,
+     "status": "intentional",
+     "reason": "Days outside the month are left blank. Showing neighbouring-month days would add extra focusable buttons that do not change the value, so the grid shows only the month being chosen."
+    },
+    {
+     "id": "props.Calendar.today",
+     "component": "Calendar",
+     "prop": "today",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Calendar prop of DMF UI. shadcn wraps the Base UI DayPicker, so its props differ; DMF UI takes the month, selection and limits directly."
+    }
+   ],
+   "dataAttributes": [
+    {
+     "id": "dataAttributes:data-calendar-day",
+     "value": "data-calendar-day",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "DMF UI names the day button with its ISO date, which the runtime uses for keyboard focus."
+    },
+    {
+     "id": "dataAttributes:data-day",
+     "value": "data-day",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "The day is carried by data-calendar-day as an ISO date, so shadcn's day marker is not needed."
+    },
+    {
+     "id": "dataAttributes:data-focus",
+     "value": "data-focus",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "DMF UI Calendar runtime state. The grid is rendered by grid.ts and read back by runtime.ts through this attribute, so it is not a shadcn hook."
+    },
+    {
+     "id": "dataAttributes:data-locale",
+     "value": "data-locale",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "DMF UI Calendar runtime state. The grid is rendered by grid.ts and read back by runtime.ts through this attribute, so it is not a shadcn hook."
+    },
+    {
+     "id": "dataAttributes:data-max",
+     "value": "data-max",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "DMF UI Calendar runtime state. The grid is rendered by grid.ts and read back by runtime.ts through this attribute, so it is not a shadcn hook."
+    },
+    {
+     "id": "dataAttributes:data-min",
+     "value": "data-min",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "DMF UI Calendar runtime state. The grid is rendered by grid.ts and read back by runtime.ts through this attribute, so it is not a shadcn hook."
+    },
+    {
+     "id": "dataAttributes:data-range-end",
+     "value": "data-range-end",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Range selection is deferred, not intentional: this Calendar picks one day. Range state hooks arrive with range mode in a later round, so they are recorded as open here."
+    },
+    {
+     "id": "dataAttributes:data-range-middle",
+     "value": "data-range-middle",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Range selection is deferred, not intentional: this Calendar picks one day. Range state hooks arrive with range mode in a later round, so they are recorded as open here."
+    },
+    {
+     "id": "dataAttributes:data-range-start",
+     "value": "data-range-start",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Range selection is deferred, not intentional: this Calendar picks one day. Range state hooks arrive with range mode in a later round, so they are recorded as open here."
+    },
+    {
+     "id": "dataAttributes:data-selected",
+     "value": "data-selected",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "Selected day on the grid root, set from the selected prop; shadcn reads its state from the day button, which uses data-selected too."
+    },
+    {
+     "id": "dataAttributes:data-selected-single",
+     "value": "data-selected-single",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Range selection is deferred, not intentional: this Calendar picks one day. Range state hooks arrive with range mode in a later round, so they are recorded as open here."
+    },
+    {
+     "id": "dataAttributes:data-today",
+     "value": "data-today",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "DMF UI Calendar runtime state. The grid is rendered by grid.ts and read back by runtime.ts through this attribute, so it is not a shadcn hook."
+    },
+    {
+     "id": "dataAttributes:data-view",
+     "value": "data-view",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "DMF UI Calendar runtime state. The grid is rendered by grid.ts and read back by runtime.ts through this attribute, so it is not a shadcn hook."
+    }
+   ],
+   "stateHooks": [
+    {
+     "id": "stateHooks:aria-current",
+     "value": "aria-current",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "Marks today for assistive technology, as the ARIA spec defines. The family styles it to show today's border."
+    },
+    {
+     "id": "stateHooks:aria-disabled",
+     "value": "aria-disabled",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "stateHooks:aria-selected",
+     "value": "aria-selected",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Selected state is on the grid cell as aria-selected (required by role gridcell). The day button is styled through data-selected instead."
+    },
+    {
+     "id": "stateHooks:data-focused",
+     "value": "data-focused",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Keyboard focus follows the roving tabindex (one day is tabbable), so no focused state attribute is needed."
+    },
+    {
+     "id": "stateHooks:data-range-end",
+     "value": "data-range-end",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Range selection is deferred, not intentional: this Calendar picks one day. Range state hooks arrive with range mode in a later round, so they are recorded as open here."
+    },
+    {
+     "id": "stateHooks:data-range-middle",
+     "value": "data-range-middle",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Range selection is deferred, not intentional: this Calendar picks one day. Range state hooks arrive with range mode in a later round, so they are recorded as open here."
+    },
+    {
+     "id": "stateHooks:data-range-start",
+     "value": "data-range-start",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Range selection is deferred, not intentional: this Calendar picks one day. Range state hooks arrive with range mode in a later round, so they are recorded as open here."
+    },
+    {
+     "id": "stateHooks:data-selected",
+     "value": "data-selected",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "stateHooks:data-selected-single",
+     "value": "data-selected-single",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Range selection is deferred, not intentional: this Calendar picks one day. Range state hooks arrive with range mode in a later round, so they are recorded as open here."
+    }
+   ],
+   "nova": {
+    "classes": [
+     "cn-calendar",
+     "cn-calendar-caption",
+     "cn-calendar-caption-label",
+     "cn-calendar-day-button",
+     "cn-calendar-dropdown-root",
+     "cn-rtl-flip"
+    ],
+    "cva": {}
+   },
+   "measured": null
+  },
   "card": {
    "name": "Card",
    "shadcn": {
@@ -3950,6 +4337,170 @@
      "cn-carousel-next",
      "cn-carousel-previous",
      "cn-rtl-flip"
+    ],
+    "cva": {}
+   },
+   "measured": null
+  },
+  "chart": {
+   "name": "Chart",
+   "shadcn": {
+    "source": "vendor/shadcn/base/chart.tsx.txt",
+    "sha256": "cdaa7c2e82aaf7b233c4764cf506cd9912aa1a49d5a02d4fd2f9a8c134687877",
+    "docs": "vendor/shadcn/docs/chart.mdx"
+   },
+   "counts": {
+    "match": 1,
+    "intentional": 15,
+    "gap": 0,
+    "differs": 0,
+    "extra": 0
+   },
+   "parts": [
+    {
+     "id": "parts:Chart",
+     "value": "Chart",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "DMF UI's Chart is the whole component: an SVG built from the labels and series props. shadcn's Chart is a Recharts container around Recharts components."
+    },
+    {
+     "id": "parts:ChartContainer",
+     "value": "ChartContainer",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Recharts wrapper. DMF UI draws the chart as SVG on the server with no chart library, so there is no container, tooltip, legend or style part to render. The data table in View data gives the same values."
+    },
+    {
+     "id": "parts:ChartLegend",
+     "value": "ChartLegend",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Recharts wrapper. DMF UI draws the chart as SVG on the server with no chart library, so there is no container, tooltip, legend or style part to render. The data table in View data gives the same values."
+    },
+    {
+     "id": "parts:ChartLegendContent",
+     "value": "ChartLegendContent",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Recharts wrapper. DMF UI draws the chart as SVG on the server with no chart library, so there is no container, tooltip, legend or style part to render. The data table in View data gives the same values."
+    },
+    {
+     "id": "parts:ChartStyle",
+     "value": "ChartStyle",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Recharts wrapper. DMF UI draws the chart as SVG on the server with no chart library, so there is no container, tooltip, legend or style part to render. The data table in View data gives the same values."
+    },
+    {
+     "id": "parts:ChartTooltip",
+     "value": "ChartTooltip",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "No hover tooltip. Values are read from the View data table, which works with a keyboard and a screen reader without a pointer."
+    },
+    {
+     "id": "parts:ChartTooltipContent",
+     "value": "ChartTooltipContent",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "No hover tooltip. Values are read from the View data table, which works with a keyboard and a screen reader without a pointer."
+    }
+   ],
+   "slots": [
+    {
+     "id": "slots:chart",
+     "value": "chart",
+     "shadcn": true,
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:chart-legend",
+     "value": "chart-legend",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "The legend is a plain list beside the chart, styled with its own slot so it can be found in the markup."
+    }
+   ],
+   "variants": {
+    "indicator": [
+     {
+      "id": "variants.indicator:dashed",
+      "value": "dashed",
+      "shadcn": true,
+      "dmf": false,
+      "status": "intentional",
+      "reason": "The tooltip indicator belongs to shadcn's chart tooltip, which DMF UI does not have (no hover tooltip). Values are in the View data table."
+     },
+     {
+      "id": "variants.indicator:dot",
+      "value": "dot",
+      "shadcn": true,
+      "dmf": false,
+      "status": "intentional",
+      "reason": "The tooltip indicator belongs to shadcn's chart tooltip, which DMF UI does not have (no hover tooltip). Values are in the View data table."
+     },
+     {
+      "id": "variants.indicator:line",
+      "value": "line",
+      "shadcn": true,
+      "dmf": false,
+      "status": "intentional",
+      "reason": "The tooltip indicator belongs to shadcn's chart tooltip, which DMF UI does not have (no hover tooltip). Values are in the View data table."
+     }
+    ],
+    "type": [
+     {
+      "id": "variants.type:bar",
+      "value": "bar",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "DMF UI's chart kinds are bar and line, set with type. shadcn leaves the kind to the Recharts component it wraps."
+     },
+     {
+      "id": "variants.type:line",
+      "value": "line",
+      "shadcn": false,
+      "dmf": true,
+      "status": "intentional",
+      "reason": "DMF UI's chart kinds are bar and line, set with type. shadcn leaves the kind to the Recharts component it wraps."
+     }
+    ]
+   },
+   "props": [],
+   "dataAttributes": [
+    {
+     "id": "dataAttributes:data-chart",
+     "value": "data-chart",
+     "shadcn": true,
+     "dmf": false,
+     "status": "intentional",
+     "reason": "Recharts scope attribute. DMF UI's chart has no Recharts scope, so it carries data-slot=chart instead."
+    },
+    {
+     "id": "dataAttributes:data-type",
+     "value": "data-type",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "DMF UI sets the chart kind (bar or line) on the root so the family's markup can be checked."
+    }
+   ],
+   "stateHooks": [],
+   "nova": {
+    "classes": [
+     "cn-chart",
+     "cn-chart-tooltip"
     ],
     "cva": {}
    },

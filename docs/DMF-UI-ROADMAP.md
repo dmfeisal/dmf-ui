@@ -24,7 +24,7 @@ The brand registry is `contracts/brands.json`; token source is `tokens/design.to
 ## Where it stands
 
 - Astro package `dmf-ui@0.7.1`, framework-neutral `@dmf-ui/core@0.1.0` and `@dmf-ui/react@0.2.0-alpha.0`, all private and experimental. React depends on core, not on the Astro package. dmf-web runs the recorded 0.7.0 archive.
-- 84 Astro families, Authentication and discovery Blocks, 15 React families. Counts come from `contracts/catalog.json`.
+- 86 Astro families, Authentication and discovery Blocks, 15 React families. Counts come from `contracts/catalog.json`.
 - Done: Astro shadcn/ui parity audit ([M15](DMF-UI-M15.md)) and parity fixes in six batches ([M16](DMF-UI-M16.md)). The Astro parity record has no gaps. The static React parity record has no gaps either: React Select is now a custom listbox ([React parity record](DMF-UI-M17.md), a report labelled M17 that is not the roadmap's M17).
 - Done: foundations ([M1](DMF-UI-M1.md)), portable tokens in 0.3.0 ([tokens](DMF-UI-TOKENS.md)), Blocks ([M4](DMF-UI-M4-BLOCKS.md)), documentation and production quality ([M5](DMF-UI-M5.md)), React alpha ([notes](DMF-UI-0.5.0-REACT-ALPHA-RELEASE-NOTES.md)), Authentication Blocks ([M6.1](DMF-UI-M6.md), [M6.2](DMF-UI-M6-2-RESET.md), [M6.3](DMF-UI-M6-3-OTP.md)), Nova profile ([Nova](DMF-UI-NOVA.md)), 0.5.0 release, release records and the [new-brand guide](DMF-UI-NEW-BRAND.md) ([M7](DMF-UI-M7.md)), preset showcase pages in dmf-web ([M8](DMF-UI-M8.md)), shared core for React ([M9](DMF-UI-M9.md)), preset completeness from recorded sources ([M10](DMF-UI-M10.md)), docs site performance ([M11](DMF-UI-M11.md)), the 0.7.0 release (M12), the docs browser suite in CI ([M13](DMF-UI-M13.md)).
 - Every archive given to dmf-web has a record in `releases/`. See `releases/README.md`.
@@ -44,7 +44,7 @@ Milestones are units of work; versions are what a consumer receives. A milestone
 
 ## Next
 
-M15 (parity audit) and M16 (parity fixes) are done for Astro and listed under "Where it stands". M17 (missing families) is done for the families it lists; Calendar, Date Picker and Chart wait for M28. Next are the React rounds, M18 to M20.
+M15 (parity audit) and M16 (parity fixes) are done for Astro and listed under "Where it stands". M17 (missing families) is done. M28 added Calendar and Chart as families and Date Picker as a composition. Next are the React rounds, M18 to M20.
 
 "Parity" means matching shadcn/ui's Nova specification: variants, sizes, attributes, parts and behaviour. It does not mean adopting its runtime. DMF UI keeps native elements, Data Slot and its own enhancement scripts, and adds no Radix or Base UI dependency. Natural sizing, preset rules and the CB/HUI white-label exceptions still apply.
 
@@ -86,9 +86,8 @@ Each item waits for the condition it names. Version numbers are assigned when th
 - **M27 — Food Discovery templates.** Full pages built from the merchant Blocks.
   - **Needs:** that product's interaction and data requirements.
   - *Ships in:* a `dmf-ui` minor.
-- **M28 — dashboard patterns.** Layout, filters, tables and charts for admin views. It adds the shadcn Calendar, Date Picker and Chart families, entered in the parity record from M15.
-  - **Needs:** a real dashboard.
-  - *Ships in:* a `dmf-ui` minor.
+- **M28 — dashboard patterns. Done** ([report](DMF-UI-M28.md)). Calendar and Chart are families, Date Picker is a composition, and the dashboard guide shows layout, filters, tables and charts. It was started before its "needs a real dashboard" condition was met, so the patterns may change once a real dashboard exists.
+  - *Ships in:* a `dmf-ui` minor, not yet packed.
 - **M29 — tablet POS patterns.** Touch-first ordering and checkout layouts.
   - **Needs:** a POS product.
   - *Ships in:* a `dmf-ui` minor.
