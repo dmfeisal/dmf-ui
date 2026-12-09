@@ -1,0 +1,48 @@
+---
+import type {HTMLAttributes} from 'astro/types';
+import {Section} from '../section';
+import {Text} from '../text';
+import {cn} from '../utils';
+
+interface Props extends Omit<HTMLAttributes<'section'>, 'id' | 'title'> {
+ id: string;
+ /** Visible and accessible heading for the page, for example "Orders". */
+ title: string;
+ /** Optional line under the heading that says what the page shows. */
+ description?: string;
+ /** Optional period label, already formatted by the host, for example "1 to 7 December 2026". */
+ period?: string;
+ headingLevel?: 'h1' | 'h2';
+}
+
+const {id, title, description, period, headingLevel = 'h2', class: className, ...props} = Astro.props;
+if (!id?.trim() || !title?.trim()) throw Error('PageHeaderBlock needs a unique id and a nonempty title.');
+if (!['h1', 'h2'].includes(headingLevel)) throw Error('PageHeaderBlock received an unsupported heading level.');
+---
+
+<Section
+ {...props}
+ id={id}
+ aria-labelledby={`${id}-title`}
+ aria-describedby={description ? `${id}-description` : undefined}
+ data-slot="page-header-block"
+ class={cn('dmf-page-header-block gap-4 py-0', className)}
+>
+ <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+  <div class="flex min-w-0 flex-col gap-1">
+   <Text as={headingLevel} id={`${id}-title`} size="title" weight="semibold">{title}</Text>
+   {description && <Text id={`${id}-description`} size="sm" tone="muted">{description}</Text>}
+   {period && <Text data-slot="page-header-period" size="sm" weight="medium">{period}</Text>}
+  </div>
+  {Astro.slots.has('actions') && (
+   <div data-slot="page-header-actions" class="flex flex-wrap items-center gap-2">
+    <slot name="actions" />
+   </div>
+  )}
+ </div>
+ {Astro.slots.has('default') && (
+  <div data-slot="page-header-content" class="flex flex-col gap-4">
+   <slot />
+  </div>
+ )}
+</Section>

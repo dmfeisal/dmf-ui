@@ -22,4 +22,11 @@ export const blocks=[
 ]}>
   <a href="/reports/orders">Open the order report</a>
 </ChartCardBlock>`},
+ {slug:'page-header',title:'PageHeaderBlock',category:'Business Dashboard',description:'A page title with an optional description and period label, an actions slot for buttons, and a content slot below the header.',components:['Section','Text'],limitations:'Presentation only. The host supplies the title, the period, the actions and any filters placed in the content slot. Actions are placed in the order given, and wrap onto a new line on narrow screens.',usage:`import { PageHeaderBlock } from 'dmf-ui/blocks';
+import { Button } from 'dmf-ui/button';
+
+<PageHeaderBlock id="orders-header" title="Orders" description="Every order placed in your shop." period="1 to 7 December 2026">
+  <Button slot="actions" variant="outline">Export</Button>
+  <Button slot="actions">New order</Button>
+</PageHeaderBlock>`},
 ];
