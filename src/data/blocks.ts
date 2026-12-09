@@ -14,4 +14,12 @@ export const blocks=[
   { label: 'Returns', value: '26', change: { value: '-3', direction: 'down', label: 'from last week' } },
   { label: 'Open tickets', value: '7' },
 ]} />`},
+ {slug:'chart-card',title:'ChartCardBlock',category:'Business Dashboard',description:'A card with a heading, an optional description, a bar or line chart with its data table, and an optional footer for a source note.',components:['Card','Chart'],limitations:'Presentation only. The host supplies the data, the period, the labels and any drill-down links. The chart has a data table for screen readers, so the figures are available without the drawing. The default slot takes host content in the footer, such as a source note or link.',usage:`import { ChartCardBlock } from 'dmf-ui/blocks';
+
+<ChartCardBlock id="orders-by-week" title="Orders by week" description="Completed and returned orders, December." chartLabel="Orders by week, completed and returned" labels={['Week 1', 'Week 2', 'Week 3']} series={[
+  { name: 'Completed', values: [120, 98, 143] },
+  { name: 'Returned', values: [4, 6, 3] },
+]}>
+  <a href="/reports/orders">Open the order report</a>
+</ChartCardBlock>`},
 ];

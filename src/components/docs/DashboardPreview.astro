@@ -1,9 +1,8 @@
 ---
-import {Card, CardHeader, CardTitle, CardDescription, CardContent} from '../dmf-ui/card';
-import {Chart} from '../dmf-ui/chart';
+import {Card, CardHeader, CardTitle, CardContent} from '../dmf-ui/card';
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from '../dmf-ui/table';
 import {Badge} from '../dmf-ui/badge';
-import {StatRowBlock} from '../dmf-ui/blocks';
+import {ChartCardBlock, StatRowBlock} from '../dmf-ui/blocks';
 
 const labels = ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5'];
 const series = [
@@ -25,10 +24,7 @@ const orders = [
     {label:'Open tickets',value:'7'}
   ]} />
   <div class="grid gap-4 lg:grid-cols-[2fr_1fr]">
-    <Card>
-      <CardHeader><CardTitle>Orders by week</CardTitle><CardDescription>Completed and returned orders, December.</CardDescription></CardHeader>
-      <CardContent><Chart label="Orders by week, completed and returned" labels={labels} series={series} /></CardContent>
-    </Card>
+    <ChartCardBlock id="dashboard-orders-chart" title="Orders by week" description="Completed and returned orders, December." chartLabel="Orders by week, completed and returned" labels={labels} series={series} />
     <Card>
       <CardHeader><CardTitle>Recent orders</CardTitle></CardHeader>
       <CardContent>
