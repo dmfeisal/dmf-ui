@@ -46,7 +46,8 @@ export async function run({page,baseURL,navigate,settle,mobile,resetBrowser}){
  await page.focus(input);await page.keyboard.press('ArrowDown');await page.keyboard.press('ArrowDown');await page.keyboard.press('ArrowDown');await page.keyboard.press('ArrowDown');
  assert(await page.evaluate(()=>document.getElementById(document.querySelector('#docs-combobox-component').getAttribute('aria-activedescendant')).dataset.value==='slider'),'Disabled option was not skipped');
  await page.keyboard.press('Escape');await page.click('[data-combobox-demo] button[type=submit]');assert(await page.evaluate(()=>document.querySelector('[data-combobox-demo-status]').textContent.includes('Component: slider; reference: card')),'Demo submit did not read native values');
- await page.click('[data-combobox-demo] button[type=reset]');await page.waitForFunction(()=>document.querySelector('#docs-combobox-component').value===''&&document.querySelector('#docs-combobox-reference').value==='Card');
+ await page.click('[data-combobox-demo] button[type=reset]');await page.waitForFunction(()=>document.querySelector('#docs-combobox-component').value===''&&document.querySelector('#docs-combobox-reference').value==='Card'); // The form reset re-syncs each combobox in a timer. Wait for that timer, or the list can close between the key presses below.
+ await page.evaluate(()=>new Promise(resolve=>setTimeout(resolve,0)));
  await page.focus('#docs-combobox-reference');await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');assert(await page.evaluate(()=>new FormData(document.querySelector('[data-combobox-demo]')).get('reference')===''),'Optional clear selection failed');
  assert(await page.evaluate(()=>!new FormData(document.querySelector('[data-combobox-demo]')).has('unavailable')),'Disabled combobox leaked FormData');
  // Parts mode: the runtime wires ids and group labels, filters groups and separators, and drives clear and trigger.
