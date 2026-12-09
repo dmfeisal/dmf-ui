@@ -1,0 +1,106 @@
+---
+import type {HTMLAttributes} from 'astro/types';
+import {Badge} from '../badge';
+import {Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle} from '../card';
+import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from '../table';
+import {cn} from '../utils';
+
+type Column = {
+ /** Key of the field in each row. */
+ key: string;
+ /** Column heading, for example "Order". */
+ label: string;
+ /** `numeric` aligns right and uses tabular figures. `badge` shows the value as a status badge. */
+ format?: 'text' | 'numeric' | 'badge';
+};
+
+type Row = Record<string, string>;
+
+interface Props extends Omit<HTMLAttributes<'div'>, 'id' | 'title'> {
+ id: string;
+ /** Visible and accessible heading for the card, for example "Recent orders". */
+ title: string;
+ /** Optional line under the heading that says what the table lists and over which period. */
+ description?: string;
+ /** Accessible name of the table. Read by screen readers and shown as the table's caption. */
+ caption: string;
+ headingLevel?: 'h2' | 'h3';
+ columns: Column[];
+ rows: Row[];
+ /** Shown in place of rows when there are none. */
+ emptyText?: string;
+}
+
+const {
+ id,
+ title,
+ description,
+ caption,
+ headingLevel = 'h2',
+ columns,
+ rows,
+ emptyText = 'No results.',
+ class: className,
+ ...props
+} = Astro.props;
+if (!id?.trim() || !title?.trim() || !caption?.trim()) {
+ throw Error('DataTableCardBlock needs a unique id, a nonempty title and a nonempty caption.');
+}
+if (!['h2', 'h3'].includes(headingLevel)) throw Error('DataTableCardBlock received an unsupported heading level.');
+if (!Array.isArray(columns) || columns.length === 0) throw Error('DataTableCardBlock needs at least one column.');
+if (!Array.isArray(rows)) throw Error('DataTableCardBlock rows must be an array.');
+for (const column of columns) {
+ if (!column.key?.trim() || !column.label?.trim()) throw Error('Every DataTableCardBlock column needs a key and a label.');
+ if (column.format && !['text', 'numeric', 'badge'].includes(column.format)) {
+  throw Error(`DataTableCardBlock column "${column.label}" has an unsupported format.`);
+ }
+}
+
+const cellClass = (format: Column['format']) => (format === 'numeric' ? 'text-right tabular-nums' : undefined);
+---
+
+<Card
+ {...props}
+ id={id}
+ aria-labelledby={`${id}-title`}
+ aria-describedby={description ? `${id}-description` : undefined}
+ data-slot="data-table-card-block"
+ class={cn('dmf-data-table-card-block', className)}
+>
+ <CardHeader>
+  <CardTitle as={headingLevel} id={`${id}-title`}>{title}</CardTitle>
+  {description && <CardDescription id={`${id}-description`}>{description}</CardDescription>}
+ </CardHeader>
+ <CardContent>
+  <Table caption={caption}>
+   <TableHeader>
+    <TableRow>
+     {columns.map(column => (
+      <TableHead class={cellClass(column.format)}>{column.label}</TableHead>
+     ))}
+    </TableRow>
+   </TableHeader>
+   <TableBody>
+    {rows.length === 0 && (
+     <TableRow>
+      <TableCell colspan={columns.length} class="text-muted-foreground">{emptyText}</TableCell>
+     </TableRow>
+    )}
+    {rows.map(row => (
+     <TableRow>
+      {columns.map(column => (
+       <TableCell class={cellClass(column.format)}>
+        {column.format === 'badge' ? <Badge variant="secondary">{row[column.key] ?? ''}</Badge> : (row[column.key] ?? '')}
+       </TableCell>
+      ))}
+     </TableRow>
+    ))}
+   </TableBody>
+  </Table>
+ </CardContent>
+ {Astro.slots.has('default') && (
+  <CardFooter>
+   <slot />
+  </CardFooter>
+ )}
+</Card>

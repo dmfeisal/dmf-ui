@@ -1,5 +1,5 @@
 ---
-import {SignInBlock,SearchFiltersBlock,StatRowBlock,ChartCardBlock} from 'dmf-ui/blocks';
+import {SignInBlock,SearchFiltersBlock,StatRowBlock,ChartCardBlock,DataTableCardBlock} from 'dmf-ui/blocks';
 import {Input} from 'dmf-ui/input';
 interface Props {slug:string;}
 const {slug}=Astro.props;
@@ -13,7 +13,9 @@ const options=[{value:'forms',label:'Forms'},{value:'navigation',label:'Navigati
   {label:'Average order',value:'£38.10',description:'Excludes returns',change:{value:'0%',direction:'flat',label:'from last week'}},
   {label:'Returns',value:'26',description:'Week of 7 December',change:{value:'-3',direction:'down',label:'from last week'}},
   {label:'Open tickets',value:'7'}
-]} />:slug==='chart-card'?<ChartCardBlock id="block-chart-card" title="Orders by week" description="Completed and returned orders, December." chartLabel="Orders by week, completed and returned" labels={['Week 1','Week 2','Week 3','Week 4','Week 5']} series={[{name:'Completed',values:[120,98,143,132,160]},{name:'Returned',values:[4,6,3,8,5]}]}>
+]} />:slug==='data-table-card'?<DataTableCardBlock id="block-data-table-card" title="Recent orders" description="The latest orders, newest first." caption="Recent orders" columns={[{key:'order',label:'Order'},{key:'status',label:'Status',format:'badge'},{key:'total',label:'Total',format:'numeric'}]} rows={[{order:'#1041',status:'Delivered',total:'£42.50'},{order:'#1042',status:'Preparing',total:'£18.00'},{order:'#1043',status:'Returned',total:'£63.20'}]}>
+  <a href="/docs/dashboard-patterns/">Dashboard patterns guide</a>
+ </DataTableCardBlock>:slug==='chart-card'?<ChartCardBlock id="block-chart-card" title="Orders by week" description="Completed and returned orders, December." chartLabel="Orders by week, completed and returned" labels={['Week 1','Week 2','Week 3','Week 4','Week 5']} series={[{name:'Completed',values:[120,98,143,132,160]},{name:'Returned',values:[4,6,3,8,5]}]}>
   <a href="/docs/dashboard-patterns/">Dashboard patterns guide</a>
  </ChartCardBlock>:slug==='sign-in'?<>
   <SignInBlock id="block-sign-in" action="/blocks/sign-in/" submitDisabled data-block-demo>

@@ -537,6 +537,45 @@
         "platform": "web",
         "verification": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate."
       }
+    },
+    {
+      "slug": "data-table-card",
+      "title": "DataTableCardBlock",
+      "category": "Business Dashboard",
+      "description": "A card with a heading, an optional description and a table of rows, with numeric and status columns and an optional footer for a link.",
+      "components": [
+        "Card",
+        "Table",
+        "Badge"
+      ],
+      "limitations": "Presentation only. The host supplies the rows, the sort and filter state, paging and any row links. Status columns show every value in one badge style; the host decides the wording. The table has a caption for screen readers, and wide tables scroll sideways inside the card. The default slot takes host content in the footer, such as a link to the full list.",
+      "entry": "dmf-ui/blocks",
+      "framework": "Astro",
+      "source": "src/components/dmf-ui/blocks/data-table-card.astro",
+      "sha256": "47e5986e982fcd08b5e396fbd38b025d30d308358bf2400f65a40c48cad57c79",
+      "declaration": "interface Props extends Omit<HTMLAttributes<'div'>, 'id' | 'title'> {\n id: string;\n /** Visible and accessible heading for the card, for example \"Recent orders\". */\n title: string;\n /** Optional line under the heading that says what the table lists and over which period. */\n description?: string;\n /** Accessible name of the table. Read by screen readers and shown as the table's caption. */\n caption: string;\n headingLevel?: 'h2' | 'h3';\n columns: Column[];\n rows: Row[];\n /** Shown in place of rows when there are none. */\n emptyText?: string;\n}",
+      "defaults": {
+        "headingLevel": "'h2'",
+        "emptyText": "'No results.'"
+      },
+      "slots": [
+        "default"
+      ],
+      "status": "partial",
+      "acceptance": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate.",
+      "support": {
+        "astro": {
+          "status": "experimental",
+          "entry": "dmf-ui/blocks"
+        },
+        "react": {
+          "status": "not-implemented",
+          "entry": null,
+          "exportName": null
+        },
+        "platform": "web",
+        "verification": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate."
+      }
     }
   ],
   "schemaVersion": 1,
@@ -3899,6 +3938,7 @@
           "tests/react-parity.test.mjs",
           "tests/browser/dmf-ui-content-docs.mjs",
           "tests/browser/dmf-ui-content.mjs",
+          "tests/browser/dmf-ui-data-table-card.mjs",
           "tests/browser/dmf-ui-react-consumer.mjs"
         ]
       },
@@ -6057,6 +6097,7 @@
           "tests/browser/dmf-ui-chart-card.mjs",
           "tests/browser/dmf-ui-content-docs.mjs",
           "tests/browser/dmf-ui-content.mjs",
+          "tests/browser/dmf-ui-data-table-card.mjs",
           "tests/browser/dmf-ui-discovery-consumer.mjs",
           "tests/browser/dmf-ui-fulldev-interactions.mjs",
           "tests/browser/dmf-ui-m5.mjs",
@@ -15093,6 +15134,7 @@
           "tests/dmf-ui-browser.test.mjs",
           "tests/m5-documentation.test.mjs",
           "tests/browser/dmf-ui-block-viewer.mjs",
+          "tests/browser/dmf-ui-data-table-card.mjs",
           "tests/browser/dmf-ui-documentation-layout.mjs",
           "tests/browser/dmf-ui-documentation.mjs",
           "tests/browser/dmf-ui-fulldev-interactions.mjs",
@@ -18231,6 +18273,7 @@
           "tests/browser/dmf-ui-authentication.mjs",
           "tests/browser/dmf-ui-block-viewer.mjs",
           "tests/browser/dmf-ui-chart-card.mjs",
+          "tests/browser/dmf-ui-data-table-card.mjs",
           "tests/browser/dmf-ui-disclosures.mjs",
           "tests/browser/dmf-ui-documentation.mjs",
           "tests/browser/dmf-ui-feedback.mjs",
@@ -29807,6 +29850,7 @@
       "tests": {
         "status": "references-only",
         "sources": [
+          "tests/blocks.test.mjs",
           "tests/data-display.test.mjs",
           "tests/m5-documentation.test.mjs",
           "tests/preset-records.test.mjs",
@@ -29818,6 +29862,7 @@
           "tests/browser/dmf-ui-block-viewer.mjs",
           "tests/browser/dmf-ui-chart-card.mjs",
           "tests/browser/dmf-ui-data-display.mjs",
+          "tests/browser/dmf-ui-data-table-card.mjs",
           "tests/browser/dmf-ui-feedback.mjs",
           "tests/browser/dmf-ui-m1-architecture.mjs",
           "tests/browser/dmf-ui-m5.mjs",
@@ -30860,6 +30905,7 @@
           "tests/browser/dmf-ui-content.mjs",
           "tests/browser/dmf-ui-create.mjs",
           "tests/browser/dmf-ui-data-display.mjs",
+          "tests/browser/dmf-ui-data-table-card.mjs",
           "tests/browser/dmf-ui-disclosures.mjs",
           "tests/browser/dmf-ui-discovery-consumer.mjs",
           "tests/browser/dmf-ui-documentation-layout.mjs",

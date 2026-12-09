@@ -1,8 +1,5 @@
 ---
-import {Card, CardHeader, CardTitle, CardContent} from '../dmf-ui/card';
-import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from '../dmf-ui/table';
-import {Badge} from '../dmf-ui/badge';
-import {ChartCardBlock, StatRowBlock} from '../dmf-ui/blocks';
+import {ChartCardBlock, DataTableCardBlock, StatRowBlock} from '../dmf-ui/blocks';
 
 const labels = ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5'];
 const series = [
@@ -25,22 +22,6 @@ const orders = [
   ]} />
   <div class="grid gap-4 lg:grid-cols-[2fr_1fr]">
     <ChartCardBlock id="dashboard-orders-chart" title="Orders by week" description="Completed and returned orders, December." chartLabel="Orders by week, completed and returned" labels={labels} series={series} />
-    <Card>
-      <CardHeader><CardTitle>Recent orders</CardTitle></CardHeader>
-      <CardContent>
-        <Table caption="Recent orders">
-          <TableHeader><TableRow><TableHead>Order</TableHead><TableHead>Status</TableHead><TableHead data-align="end">Total</TableHead></TableRow></TableHeader>
-          <TableBody>
-            {orders.map(order => (
-              <TableRow>
-                <TableCell>#{order.id}</TableCell>
-                <TableCell><Badge variant={order.status === 'Returned' ? 'destructive' : 'secondary'}>{order.status}</Badge></TableCell>
-                <TableCell data-align="end" class="text-right tabular-nums">{order.total}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </CardContent>
-    </Card>
+    <DataTableCardBlock id="dashboard-recent-orders" title="Recent orders" caption="Recent orders" columns={[{key:'order',label:'Order'},{key:'status',label:'Status',format:'badge'},{key:'total',label:'Total',format:'numeric'}]} rows={orders.map(order => ({order: `#${order.id}`, status: order.status, total: order.total}))} />
   </div>
 </div>
