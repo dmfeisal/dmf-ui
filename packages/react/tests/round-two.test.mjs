@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {act,createElement} from 'react';
+import {act,createElement,useState} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {
  Accordion,AccordionItem,AccordionTrigger,AccordionContent,
@@ -9,7 +9,7 @@ import {
  Pagination,PaginationContent,PaginationItem,PaginationLink,PaginationPrevious,PaginationNext,PaginationEllipsis,
  Table,TableHeader,TableBody,TableFooter,TableRow,TableHead,TableCell,TableCaption,
  Sheet,SheetTrigger,SheetContent,SheetHeader,SheetFooter,SheetTitle,SheetDescription,SheetClose,
- Combobox,ComboboxInput,ComboboxContent,ComboboxList,ComboboxItem,ComboboxEmpty,
+ Combobox,ComboboxInput,ComboboxClear,ComboboxTrigger,ComboboxValue,ComboboxCollection,ComboboxChips,ComboboxChip,ComboboxChipsInput,ComboboxContent,ComboboxList,ComboboxItem,ComboboxEmpty,
  NumberField,validateNumberField,
 } from '../.test-dist/index.mjs';
 
@@ -292,4 +292,132 @@ test('Sheet moves focus into the panel, traps Tab, and returns focus on close',(
 test('Sheet parts must be rendered inside Sheet',()=>{
  assert.throws(()=>renderToStaticMarkup(createElement(SheetTrigger,null,'Open')),/inside Sheet/);
  assert.equal(typeof SheetClose,'function');
+});
+
+test('Combobox trigger toggles the list from the chevron, keeps focus on the input and shows the value',()=>withDom(async dom=>{
+ const document = dom.window.document;
+ const root = createRoot(document.getElementById('root'));
+ const choices = createElement(Combobox,{defaultValue:'pear'},
+  createElement('div',{},
+   createElement(ComboboxInput,{id:'pick-input','aria-label':'Fruit',showTrigger:false}),
+   createElement(ComboboxTrigger,{id:'pick-trigger'})),
+  createElement('span',{id:'pick-value'},createElement(ComboboxValue)),
+  createElement('span',{id:'pick-chosen'},createElement(ComboboxValue,null,value=>`Chosen: ${value ?? 'none'}`)),
+  createElement(ComboboxContent,null,
+   createElement(ComboboxList,null,
+    createElement(ComboboxItem,{value:'apple'},'Apple'),
+    createElement(ComboboxItem,{value:'pear'},'Pear'))));
+ await act(async()=>{root.render(choices);});
+ const trigger = document.getElementById('pick-trigger');
+ const input = document.getElementById('pick-input');
+ const content = () => document.querySelector('[data-slot=combobox-content]');
+ assert.equal(trigger.getAttribute('aria-label'),'Show options');
+ assert.equal(trigger.getAttribute('tabindex'),'-1','the chevron is out of the tab order');
+ assert.equal(trigger.getAttribute('aria-expanded'),'false');
+ assert.equal(document.getElementById('pick-value').textContent,'Pear','value shows the chosen text');
+ assert.equal(document.getElementById('pick-chosen').textContent,'Chosen: pear','a function child receives the value');
+
+ await click(dom,trigger);
+ assert.equal(content().hidden,false,'the chevron opens the list');
+ assert.equal(trigger.getAttribute('aria-expanded'),'true');
+ assert.equal(document.activeElement===input,true,'focus moves to the input');
+ await click(dom,trigger);
+ assert.equal(content().hidden,true,'the chevron closes the list');
+ assert.equal(trigger.getAttribute('aria-expanded'),'false');
+
+ await click(dom,document.querySelector('[role=option][data-value=apple]'));
+ assert.equal(document.getElementById('pick-value').textContent,'Apple','value follows the selection');
+ await act(async()=>root.unmount());
+}));
+
+test('Combobox trigger can be disabled and renders as a labelled, non-tabbable control',()=>{
+ const html = renderToStaticMarkup(createElement(Combobox,{disabled:true},createElement(ComboboxTrigger),createElement(ComboboxValue,null,'Fallback')));
+ assert.match(html,/<button[^>]+disabled=""[^>]+data-slot="combobox-trigger"/);
+ assert.match(html,/<button[^>]+aria-label="Show options"/);
+ assert.match(html,/<span[^>]+data-slot="combobox-value"[^>]*>Fallback<\/span>/);
+});
+
+test('Combobox clear empties the selection and the search text, and is hidden when there is nothing to clear',()=>withDom(async dom=>{
+ const document = dom.window.document;
+ const root = createRoot(document.getElementById('root'));
+ const changes = [];
+ await act(async()=>{root.render(createElement(Combobox,{name:'fruit',defaultValue:'pear',onValueChange:next=>changes.push(next)},
+  createElement(ComboboxInput,{id:'clear-input','aria-label':'Fruit',showClear:true}),
+  createElement(ComboboxContent,null,
+   createElement(ComboboxList,null,
+    createElement(ComboboxItem,{value:'apple'},'Apple'),
+    createElement(ComboboxItem,{value:'pear'},'Pear')))));});
+ const input = document.getElementById('clear-input');
+ const clear = () => document.querySelector('[data-slot=combobox-clear]');
+ assert.equal(clear().hidden,false,'clear shows while a value is chosen');
+ assert.equal(document.querySelector('[data-slot=combobox-trigger]').getAttribute('aria-label'),'Show options','the field shows its chevron by default');
+
+ await click(dom,clear());
+ assert.equal(input.value,'','the field is emptied');
+ assert.equal(document.querySelector('input[name=fruit]').value,'');
+ assert.equal(clear().hidden,true,'clear hides once there is nothing to clear');
+ assert.equal(changes.at(-1),undefined,'the change reports no value');
+ assert.equal(isActive(document,input),true,'focus returns to the input');
+}));
+
+test('Combobox with multiple selection toggles chips and removes them with the chip button or Backspace',()=>withDom(async dom=>{
+ const document = dom.window.document;
+ const root = createRoot(document.getElementById('root'));
+ const fruits = {apple:'Apple',pear:'Pear',plum:'Plum'};
+ function Picker(){
+  const [values,setValues] = useState(['apple']);
+  return createElement(Combobox,{multiple:true,value:values,onValueChange:setValues,name:'fruits'},
+   createElement(ComboboxChips,null,
+    values.map(value=>createElement(ComboboxChip,{key:value,value},fruits[value])),
+    createElement(ComboboxChipsInput,{id:'chips-input','aria-label':'Fruits'})),
+   createElement(ComboboxContent,null,
+    createElement(ComboboxList,null,
+     createElement(ComboboxCollection,null,
+      Object.entries(fruits).map(([value,label])=>createElement(ComboboxItem,{key:value,value},label))))));
+ }
+ await act(async()=>{root.render(createElement(Picker));});
+ const input = document.getElementById('chips-input');
+ const option = value => document.querySelector(`[role=option][data-value="${value}"]`);
+ const content = () => document.querySelector('[data-slot=combobox-content]');
+ const hiddenValues = () => [...document.querySelectorAll('input[name=fruits]')].map(item=>item.value);
+ const chips = () => [...document.querySelectorAll('[data-slot=combobox-chip]')].map(chip=>chip.dataset.value);
+ assert.deepEqual(hiddenValues(),['apple']);
+ assert.deepEqual(chips(),['apple']);
+ assert.equal(document.querySelector('[role=listbox]').getAttribute('aria-multiselectable'),'true');
+
+ await click(dom,input);
+ assert.equal(content().hidden,false,'the list opens from the chips input');
+ await click(dom,option('pear'));
+ assert.equal(content().hidden,false,'the list stays open in multiple mode');
+ assert.deepEqual(hiddenValues(),['apple','pear']);
+ assert.deepEqual(chips(),['apple','pear'],'chips follow the selection');
+ assert.equal(option('pear').getAttribute('aria-selected'),'true');
+ assert.equal(isActive(document,input),true,'focus stays in the input');
+
+ await click(dom,option('apple'));
+ assert.deepEqual(hiddenValues(),['pear'],'choosing a selected option deselects it');
+
+ await click(dom,document.querySelector('[data-value=pear] [data-slot=combobox-chip-remove]'));
+ assert.deepEqual(hiddenValues(),[],'the chip remove button removes the value');
+ assert.deepEqual(chips(),[]);
+
+ await click(dom,option('plum'));
+ await key(dom,input,'Backspace');
+ assert.deepEqual(chips(),[],'Backspace on an empty search removes the last chip');
+ assert.deepEqual(hiddenValues(),[]);
+}));
+
+test('server markup for the new Combobox parts renders the trigger, a hidden clear and linked chips',()=>{
+ const html = renderToStaticMarkup(createElement(Combobox,{name:'fruit',defaultValue:'pear'},
+  createElement(ComboboxInput,{showClear:true,'aria-label':'Fruit'}),
+  createElement(ComboboxCollection,null,createElement(ComboboxItem,{value:'pear'},'Pear'))));
+ assert.match(html,/<div[^>]+data-slot="input-group"/);
+ assert.match(html,/<button[^>]+aria-label="Show options"[^>]+data-slot="combobox-trigger"/);
+ assert.match(html,/<button[^>]+aria-label="Clear"[^>]+data-slot="combobox-clear"/);
+ assert.match(html,/<div[^>]+data-slot="combobox-collection"[^>]+style="display:contents"/);
+ const chips = renderToStaticMarkup(createElement(Combobox,{multiple:true,defaultValue:['pear'],name:'fruits'},
+  createElement(ComboboxChips,null,createElement(ComboboxChip,{value:'pear'},'Pear'),createElement(ComboboxChipsInput,{'aria-label':'Fruits'}))));
+ assert.match(chips,/<span[^>]+data-slot="combobox-chip"[^>]+data-value="pear"[^>]*>Pear<button[^>]+aria-label="Remove"/);
+ assert.match(chips,/<input[^>]+data-slot="combobox-chip-input"[^>]+role="combobox"/);
+ assert.match(chips,/<input[^>]+type="hidden"[^>]+name="[^"]*"[^>]+value="pear"|<input[^>]+value="pear"[^>]+type="hidden"/,'the value is submitted');
 });

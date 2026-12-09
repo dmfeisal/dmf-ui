@@ -871,6 +871,13 @@
       "BreadcrumbEllipsis",
       "Combobox",
       "ComboboxInput",
+      "ComboboxClear",
+      "ComboboxTrigger",
+      "ComboboxValue",
+      "ComboboxCollection",
+      "ComboboxChips",
+      "ComboboxChip",
+      "ComboboxChipsInput",
       "ComboboxContent",
       "ComboboxList",
       "ComboboxItem",
@@ -1119,12 +1126,48 @@
         "declaration": "export type BreadcrumbEllipsisProps = ComponentPropsWithRef<'span'>;"
       },
       {
+        "name": "ComboboxSingleProps",
+        "declaration": "export type ComboboxSingleProps = {\n multiple?:false;\n value?:string;\n defaultValue?:string;\n onValueChange?:(value:string|undefined)=>void;\n};"
+      },
+      {
+        "name": "ComboboxMultipleProps",
+        "declaration": "export type ComboboxMultipleProps = {\n multiple:true;\n value?:string[];\n defaultValue?:string[];\n onValueChange?:(value:string[])=>void;\n};"
+      },
+      {
         "name": "ComboboxProps",
-        "declaration": "export type ComboboxProps = Omit<ComponentPropsWithoutRef<'div'>,'defaultValue'> & {\n value?:string;\n defaultValue?:string;\n onValueChange?:(value:string)=>void;\n name?:string;\n disabled?:boolean;\n};"
+        "declaration": "export type ComboboxProps = ComboboxBaseProps & (ComboboxSingleProps|ComboboxMultipleProps);"
       },
       {
         "name": "ComboboxInputProps",
-        "declaration": "export type ComboboxInputProps = ComponentPropsWithoutRef<'input'>;"
+        "declaration": "export type ComboboxInputProps = ComponentPropsWithoutRef<'input'> & {\n // The chevron that opens and closes the list, placed inside the field.\n showTrigger?:boolean;\n // The button that clears the selection and the search text, placed inside the field when there is something to clear.\n showClear?:boolean;\n};"
+      },
+      {
+        "name": "ComboboxClearProps",
+        "declaration": "export type ComboboxClearProps = ComponentPropsWithoutRef<'button'>;"
+      },
+      {
+        "name": "ComboboxTriggerProps",
+        "declaration": "export type ComboboxTriggerProps = Omit<ComponentPropsWithoutRef<'button'>,'type'>;"
+      },
+      {
+        "name": "ComboboxValueProps",
+        "declaration": "export type ComboboxValueProps = Omit<ComponentPropsWithoutRef<'span'>,'children'> & {\n children?:ReactNode|((value:string|string[]|undefined)=>ReactNode);\n};"
+      },
+      {
+        "name": "ComboboxCollectionProps",
+        "declaration": "export type ComboboxCollectionProps = ComponentPropsWithoutRef<'div'>;"
+      },
+      {
+        "name": "ComboboxChipsProps",
+        "declaration": "export type ComboboxChipsProps = ComponentPropsWithoutRef<'div'>;"
+      },
+      {
+        "name": "ComboboxChipProps",
+        "declaration": "export type ComboboxChipProps = Omit<ComponentPropsWithoutRef<'span'>,'children'> & {\n // The option this chip stands for. Removing the chip removes this value.\n value:string;\n showRemove?:boolean;\n children?:ReactNode;\n};"
+      },
+      {
+        "name": "ComboboxChipsInputProps",
+        "declaration": "export type ComboboxChipsInputProps = ComponentPropsWithoutRef<'input'>;"
       },
       {
         "name": "ComboboxContentProps",
@@ -1256,7 +1299,7 @@
       }
     ],
     "source": "packages/react/src/index.tsx",
-    "sha256": "2838157bd35a01866214ba3ed97d2fe477303c66e632b318c50dc827a2323235",
+    "sha256": "5c1b181e23ea622ef262cd648e24ac49bb3e836fb271d1083f8d20d1de5b67d4",
     "status": "separate-web-alpha",
     "note": "React native props and controlled/uncontrolled patterns differ from Astro. No Astro parity claim."
   },
