@@ -1,3 +1,5 @@
+M19 follow-up, 9 December 2026: Accordion, Breadcrumb, Combobox, Number Field, Pagination, Sheet and Table join the adapter as source. Coverage is now 22 component families including MerchantCard, with 94 runtime exports. Combobox is single-select without its trigger, value, clear or chips parts. See [M19](DMF-UI-M19.md).
+
 OTP verification follow-up, 30 October 2026: OTPVerificationBlock adds single-field numeric code verification with separate resend forms. Coverage is now 15 component families, eight Blocks and 44 runtime exports. See [OTPVerificationBlock acceptance](DMF-UI-M6-3-OTP.md). Versions remain unchanged; earlier checkpoints retain their scope.
 
 Reset-password follow-up, 27 October 2026: ResetPasswordBlock adds host-state-gated native password entry. Coverage is now 15 component families, seven Blocks and 43 runtime exports. See [ResetPasswordBlock acceptance](DMF-UI-M6-2-RESET.md). Versions remain unchanged; earlier checkpoints retain their scope.

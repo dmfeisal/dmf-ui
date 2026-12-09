@@ -51,6 +51,39 @@
       "props.SelectContent.alignOffset": "The listbox is positioned below the trigger with CSS (top-full); the Radix-style placement prop is not implemented.",
       "props.SelectContent.side": "The listbox is positioned below the trigger with CSS (top-full); the Radix-style placement prop is not implemented.",
       "props.SelectContent.sideOffset": "The listbox is positioned below the trigger with CSS (top-full); the Radix-style placement prop is not implemented."
+    },
+    "dialog": {
+      "parts:DialogOverlay": "The native dialog element renders in the browser's top layer with its own ::backdrop, so no portal or overlay element is needed.",
+      "parts:DialogPortal": "The native dialog element renders in the browser's top layer with its own ::backdrop, so no portal or overlay element is needed.",
+      "slots:dialog-overlay": "The native dialog element renders in the browser's top layer with its own ::backdrop, so no portal or overlay element is needed.",
+      "slots:dialog-portal": "The native dialog element renders in the browser's top layer with its own ::backdrop, so no portal or overlay element is needed.",
+      "slots:dialog": "Dialog is a context provider and renders no element; the data-slot is on DialogContent, the element that is shown."
+    },
+    "tooltip": {
+      "slots:tooltip-provider": "TooltipProvider renders no element; it passes the delay to the tooltips inside it through React context."
+    },
+    "dropdown-menu": {
+      "slots:dropdown-menu-portal": "DropdownMenuPortal renders its children in place with no element; menus stay inside the page's DOM and are positioned against their trigger, so no portal wrapper is needed."
+    },
+    "toast": {
+      "slots:toast-portal": "ToastPortal renders its children in place with no element; the toast viewport is an ordinary fixed-position region in the page, so no portal wrapper is needed."
+    },
+    "pagination": {
+      "props.PaginationPrevious.href": "Optional. Without an href the control is the first page and renders as a disabled item rather than a link; shadcn's Previous always takes a link.",
+      "props.PaginationNext.href": "Optional. Without an href the control is the last page and renders as a disabled item rather than a link; shadcn's Next always takes a link."
+    },
+    "sheet": {
+      "slots:sheet": "Sheet renders no wrapper element; its open state lives in context and the panel is the element that carries data-slot=sheet-content.",
+      "slots:sheet-portal": "The panel renders in place rather than in a portal, so the adapter has no portal element.",
+      "props.SheetContent.side": "Defaults to inline-end, DMF UI's logical side, so the panel follows reading direction. left and right are accepted as the same sides, as the Astro Sheet does."
+    },
+    "combobox": {
+      "slots:input-group-button": "shadcn's combobox input sits inside an InputGroup. The React input is a plain input with its own slot, combobox-input.",
+      "props.ComboboxContent.side": "The list is placed below the input with CSS, as the React Select is; the anchor placement props are not implemented.",
+      "props.ComboboxContent.align": "The list is placed below the input with CSS, as the React Select is; the anchor placement props are not implemented.",
+      "props.ComboboxContent.alignOffset": "The list is placed below the input with CSS, as the React Select is; the anchor placement props are not implemented.",
+      "props.ComboboxContent.sideOffset": "The list is placed below the input with CSS, as the React Select is; the anchor placement props are not implemented.",
+      "props.ComboboxContent.anchor": "The list is placed below the input with CSS, as the React Select is; the anchor placement props are not implemented."
     }
   }
 }
