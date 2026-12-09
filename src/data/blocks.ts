@@ -22,6 +22,18 @@ export const blocks=[
 ]}>
   <a href="/reports/orders">Open the order report</a>
 </ChartCardBlock>`},
+ {slug:'data-table-card',title:'DataTableCardBlock',category:'Business Dashboard',description:'A card with a heading, an optional description and a table of rows, with numeric and status columns and an optional footer for a link.',components:['Card','Table','Badge'],limitations:'Presentation only. The host supplies the rows, the sort and filter state, paging and any row links. Status columns show every value in one badge style; the host decides the wording. The table has a caption for screen readers, and wide tables scroll sideways inside the card. The default slot takes host content in the footer, such as a link to the full list.',usage:`import { DataTableCardBlock } from 'dmf-ui/blocks';
+
+<DataTableCardBlock id="recent-orders" title="Recent orders" description="The latest orders, newest first." caption="Recent orders" columns={[
+  { key: 'order', label: 'Order' },
+  { key: 'status', label: 'Status', format: 'badge' },
+  { key: 'total', label: 'Total', format: 'numeric' },
+]} rows={[
+  { order: '#1041', status: 'Delivered', total: '£42.50' },
+  { order: '#1042', status: 'Preparing', total: '£18.00' },
+]}>
+  <a href="/reports/orders">View all orders</a>
+</DataTableCardBlock>`},
  {slug:'page-header',title:'PageHeaderBlock',category:'Business Dashboard',description:'A page title with an optional description and period label, an actions slot for buttons, and a content slot below the header.',components:['Section','Text'],limitations:'Presentation only. The host supplies the title, the period, the actions and any filters placed in the content slot. Actions are placed in the order given, and wrap onto a new line on narrow screens.',usage:`import { PageHeaderBlock } from 'dmf-ui/blocks';
 import { Button } from 'dmf-ui/button';
 
