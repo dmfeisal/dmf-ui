@@ -43,3 +43,9 @@
 
 .dmf-ui .dmf-react-select-trigger { box-sizing:border-box; display:flex; align-items:center; justify-content:space-between; width:100%; min-width:0; max-width:100%; text-align:left; white-space:normal; overflow-wrap:anywhere; }
 .dmf-ui .dmf-react-select-content[hidden] { display:none; }
+
+/* Sheet parts use React's data-slot names; these match the core stylesheet's dialog-part rules for the Astro Sheet. */
+.dmf-ui .dmf-sheet-content [data-slot=sheet-header] { padding-inline-end:3rem; }
+.dmf-ui .dmf-sheet-content [data-slot=sheet-footer] { display:flex; flex-wrap:wrap; gap:.75rem; }
+.dmf-ui .dmf-sheet-content [data-slot=sheet-title] { font-size:1.25rem; line-height:1.3; overflow-wrap:anywhere; }
+.dmf-ui .dmf-sheet-content [data-slot=sheet-description] { line-height:1.65; }

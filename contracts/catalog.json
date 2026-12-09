@@ -703,6 +703,51 @@
       "SelectGroup",
       "SelectLabel",
       "SelectSeparator",
+      "Accordion",
+      "AccordionItem",
+      "AccordionTrigger",
+      "AccordionContent",
+      "Breadcrumb",
+      "BreadcrumbList",
+      "BreadcrumbItem",
+      "BreadcrumbLink",
+      "BreadcrumbPage",
+      "BreadcrumbSeparator",
+      "BreadcrumbEllipsis",
+      "Combobox",
+      "ComboboxInput",
+      "ComboboxContent",
+      "ComboboxList",
+      "ComboboxItem",
+      "ComboboxGroup",
+      "ComboboxLabel",
+      "ComboboxSeparator",
+      "ComboboxEmpty",
+      "validateNumberField",
+      "NumberField",
+      "Pagination",
+      "PaginationContent",
+      "PaginationItem",
+      "PaginationLink",
+      "PaginationPrevious",
+      "PaginationNext",
+      "PaginationEllipsis",
+      "Sheet",
+      "SheetTrigger",
+      "SheetClose",
+      "SheetContent",
+      "SheetHeader",
+      "SheetFooter",
+      "SheetTitle",
+      "SheetDescription",
+      "Table",
+      "TableHeader",
+      "TableBody",
+      "TableFooter",
+      "TableRow",
+      "TableHead",
+      "TableCell",
+      "TableCaption",
       "SignInBlock",
       "SignUpBlock",
       "PasswordRecoveryBlock",
@@ -845,10 +890,218 @@
       {
         "name": "RadioGroupItemProps",
         "declaration": "export type RadioGroupItemProps=Omit<ComponentPropsWithRef<'input'>,'name'|'type'|'role'|'checked'|'defaultChecked'|'required'|'readOnly'|'children'|'size'|'value'> & {value:string};"
+      },
+      {
+        "name": "SelectProps",
+        "declaration": "export type SelectProps = {\n value?:string;\n defaultValue?:string;\n onValueChange?:(value:string)=>void;\n name?:string;\n disabled?:boolean;\n required?:boolean;\n children?:ReactNode;\n className?:string;\n};"
+      },
+      {
+        "name": "SelectTriggerProps",
+        "declaration": "export type SelectTriggerProps = Omit<ComponentPropsWithRef<'button'>,'type'|'role'> & {size?:'default'|'sm'};"
+      },
+      {
+        "name": "SelectContentProps",
+        "declaration": "export type SelectContentProps = ComponentPropsWithRef<'div'>;"
+      },
+      {
+        "name": "SelectItemProps",
+        "declaration": "export type SelectItemProps = Omit<ComponentPropsWithRef<'div'>,'value'> & {value:string;disabled?:boolean};"
+      },
+      {
+        "name": "SelectGroupProps",
+        "declaration": "export type SelectGroupProps = ComponentPropsWithRef<'div'>;"
+      },
+      {
+        "name": "SelectLabelProps",
+        "declaration": "export type SelectLabelProps = ComponentPropsWithRef<'div'>;"
+      },
+      {
+        "name": "SelectSeparatorProps",
+        "declaration": "export type SelectSeparatorProps = ComponentPropsWithRef<'div'>;"
+      },
+      {
+        "name": "AccordionProps",
+        "declaration": "export type AccordionProps = Omit<ComponentPropsWithoutRef<'div'>,'defaultValue'> & {\n multiple?:boolean;\n value?:string[];\n defaultValue?:string[];\n onValueChange?:(value:string[])=>void;\n disabled?:boolean;\n orientation?:'vertical'|'horizontal';\n loopFocus?:boolean;\n};"
+      },
+      {
+        "name": "AccordionItemProps",
+        "declaration": "export type AccordionItemProps = ComponentPropsWithoutRef<'div'> & {value:string;disabled?:boolean};"
+      },
+      {
+        "name": "AccordionTriggerProps",
+        "declaration": "export type AccordionTriggerProps = ComponentPropsWithoutRef<'button'>;"
+      },
+      {
+        "name": "AccordionContentProps",
+        "declaration": "export type AccordionContentProps = ComponentPropsWithoutRef<'div'>;"
+      },
+      {
+        "name": "BreadcrumbProps",
+        "declaration": "export type BreadcrumbProps = ComponentPropsWithRef<'nav'>;"
+      },
+      {
+        "name": "BreadcrumbListProps",
+        "declaration": "export type BreadcrumbListProps = ComponentPropsWithRef<'ol'>;"
+      },
+      {
+        "name": "BreadcrumbItemProps",
+        "declaration": "export type BreadcrumbItemProps = ComponentPropsWithRef<'li'>;"
+      },
+      {
+        "name": "BreadcrumbLinkProps",
+        "declaration": "export type BreadcrumbLinkProps = ComponentPropsWithRef<'a'> & {href:string};"
+      },
+      {
+        "name": "BreadcrumbPageProps",
+        "declaration": "export type BreadcrumbPageProps = ComponentPropsWithRef<'span'>;"
+      },
+      {
+        "name": "BreadcrumbSeparatorProps",
+        "declaration": "export type BreadcrumbSeparatorProps = ComponentPropsWithRef<'li'>;"
+      },
+      {
+        "name": "BreadcrumbEllipsisProps",
+        "declaration": "export type BreadcrumbEllipsisProps = ComponentPropsWithRef<'span'>;"
+      },
+      {
+        "name": "ComboboxProps",
+        "declaration": "export type ComboboxProps = Omit<ComponentPropsWithoutRef<'div'>,'defaultValue'> & {\n value?:string;\n defaultValue?:string;\n onValueChange?:(value:string)=>void;\n name?:string;\n disabled?:boolean;\n};"
+      },
+      {
+        "name": "ComboboxInputProps",
+        "declaration": "export type ComboboxInputProps = ComponentPropsWithoutRef<'input'>;"
+      },
+      {
+        "name": "ComboboxContentProps",
+        "declaration": "export type ComboboxContentProps = ComponentPropsWithoutRef<'div'>;"
+      },
+      {
+        "name": "ComboboxListProps",
+        "declaration": "export type ComboboxListProps = ComponentPropsWithoutRef<'div'>;"
+      },
+      {
+        "name": "ComboboxItemProps",
+        "declaration": "export type ComboboxItemProps = Omit<ComponentPropsWithoutRef<'div'>,'children'> & {value:string;textValue?:string;disabled?:boolean;children?:ReactNode};"
+      },
+      {
+        "name": "ComboboxGroupProps",
+        "declaration": "export type ComboboxGroupProps = ComponentPropsWithoutRef<'div'>;"
+      },
+      {
+        "name": "ComboboxLabelProps",
+        "declaration": "export type ComboboxLabelProps = ComponentPropsWithoutRef<'div'>;"
+      },
+      {
+        "name": "ComboboxSeparatorProps",
+        "declaration": "export type ComboboxSeparatorProps = ComponentPropsWithoutRef<'div'>;"
+      },
+      {
+        "name": "ComboboxEmptyProps",
+        "declaration": "export type ComboboxEmptyProps = ComponentPropsWithoutRef<'div'>;"
+      },
+      {
+        "name": "NumberFieldPresentation",
+        "declaration": "export type NumberFieldPresentation = 'label'|'icon-label'|'icon';"
+      },
+      {
+        "name": "NumberFieldProps",
+        "declaration": "export type NumberFieldProps = Omit<ComponentPropsWithoutRef<'input'>,'id'|'type'|'value'|'defaultValue'|'min'|'max'|'step'|'onChange'|'size'|'readOnly'> & {\n id:string;\n label:string;\n value?:number|null;\n defaultValue?:number;\n min?:number;\n max?:number;\n step?:number;\n readOnly?:boolean;\n presentation?:NumberFieldPresentation;\n onValueChange?:(value:number|null)=>void;\n};"
+      },
+      {
+        "name": "PaginationProps",
+        "declaration": "export type PaginationProps = ComponentPropsWithRef<'nav'>;"
+      },
+      {
+        "name": "PaginationContentProps",
+        "declaration": "export type PaginationContentProps = ComponentPropsWithRef<'ul'>;"
+      },
+      {
+        "name": "PaginationItemProps",
+        "declaration": "export type PaginationItemProps = ComponentPropsWithRef<'li'>;"
+      },
+      {
+        "name": "PaginationLinkProps",
+        "declaration": "export type PaginationLinkProps = ComponentPropsWithRef<'a'> & {href:string;isActive?:boolean;size?:'default'|'icon'};"
+      },
+      {
+        "name": "PaginationPreviousProps",
+        "declaration": "export type PaginationPreviousProps = Omit<ComponentPropsWithRef<'a'>,'children'|'href'> & {href?:string;text?:string};"
+      },
+      {
+        "name": "PaginationNextProps",
+        "declaration": "export type PaginationNextProps = PaginationPreviousProps;"
+      },
+      {
+        "name": "PaginationEllipsisProps",
+        "declaration": "export type PaginationEllipsisProps = ComponentPropsWithRef<'span'>;"
+      },
+      {
+        "name": "SheetProps",
+        "declaration": "export type SheetProps = {open?:boolean;defaultOpen?:boolean;onOpenChange?:(open:boolean)=>void;children?:ReactNode};"
+      },
+      {
+        "name": "SheetTriggerProps",
+        "declaration": "export type SheetTriggerProps = ComponentPropsWithoutRef<'button'>;"
+      },
+      {
+        "name": "SheetCloseProps",
+        "declaration": "export type SheetCloseProps = ComponentPropsWithoutRef<'button'>;"
+      },
+      {
+        "name": "SheetContentProps",
+        "declaration": "export type SheetContentProps = ComponentPropsWithoutRef<'div'> & {side?:'top'|'right'|'bottom'|'left'|'inline-start'|'inline-end';showCloseButton?:boolean};"
+      },
+      {
+        "name": "SheetHeaderProps",
+        "declaration": "export type SheetHeaderProps = ComponentPropsWithoutRef<'div'>;"
+      },
+      {
+        "name": "SheetFooterProps",
+        "declaration": "export type SheetFooterProps = ComponentPropsWithoutRef<'div'>;"
+      },
+      {
+        "name": "SheetTitleProps",
+        "declaration": "export type SheetTitleProps = ComponentPropsWithoutRef<'h2'>;"
+      },
+      {
+        "name": "SheetDescriptionProps",
+        "declaration": "export type SheetDescriptionProps = ComponentPropsWithoutRef<'p'>;"
+      },
+      {
+        "name": "TableProps",
+        "declaration": "export type TableProps = Omit<ComponentPropsWithRef<'table'>,'children'> & {caption?:string;density?:'default'|'compact';striped?:boolean;children?:ReactNode};"
+      },
+      {
+        "name": "TableHeaderProps",
+        "declaration": "export type TableHeaderProps = ComponentPropsWithRef<'thead'>;"
+      },
+      {
+        "name": "TableBodyProps",
+        "declaration": "export type TableBodyProps = ComponentPropsWithRef<'tbody'>;"
+      },
+      {
+        "name": "TableFooterProps",
+        "declaration": "export type TableFooterProps = ComponentPropsWithRef<'tfoot'>;"
+      },
+      {
+        "name": "TableRowProps",
+        "declaration": "export type TableRowProps = ComponentPropsWithRef<'tr'>;"
+      },
+      {
+        "name": "TableHeadProps",
+        "declaration": "export type TableHeadProps = ComponentPropsWithRef<'th'>;"
+      },
+      {
+        "name": "TableCellProps",
+        "declaration": "export type TableCellProps = ComponentPropsWithRef<'td'>;"
+      },
+      {
+        "name": "TableCaptionProps",
+        "declaration": "export type TableCaptionProps = ComponentPropsWithRef<'caption'>;"
       }
     ],
     "source": "packages/react/src/index.tsx",
-    "sha256": "eea833cd697002672ef67f3bdca6be12a6727c7ebd08ab625e4f067d6bef5d1e",
+    "sha256": "2838157bd35a01866214ba3ed97d2fe477303c66e632b318c50dc827a2323235",
     "status": "separate-web-alpha",
     "note": "React native props and controlled/uncontrolled patterns differ from Astro. No Astro parity claim."
   },
@@ -1216,9 +1469,9 @@
           "entry": "dmf-ui/accordion"
         },
         "react": {
-          "status": "not-implemented",
-          "entry": null,
-          "exportName": null
+          "status": "experimental",
+          "entry": "@dmf-ui/react",
+          "exportName": "Accordion"
         },
         "platform": "web",
         "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
@@ -3253,6 +3506,7 @@
           "tests/navigation-patterns.test.mjs",
           "tests/product-details.test.mjs",
           "tests/shadcn-parity.test.mjs",
+          "tests/browser/dmf-ui-m5.mjs",
           "tests/browser/dmf-ui-navigation-patterns.mjs",
           "tests/browser/dmf-ui-parts.mjs",
           "tests/browser/dmf-ui-product-details.mjs"
@@ -4317,9 +4571,9 @@
           "entry": "dmf-ui/breadcrumb"
         },
         "react": {
-          "status": "not-implemented",
-          "entry": null,
-          "exportName": null
+          "status": "experimental",
+          "entry": "@dmf-ui/react",
+          "exportName": "Breadcrumb"
         },
         "platform": "web",
         "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
@@ -8271,9 +8525,9 @@
           "entry": "dmf-ui/combobox"
         },
         "react": {
-          "status": "not-implemented",
-          "entry": null,
-          "exportName": null
+          "status": "experimental",
+          "entry": "@dmf-ui/react",
+          "exportName": "Combobox"
         },
         "platform": "web",
         "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
@@ -20882,9 +21136,9 @@
           "entry": "dmf-ui/number-field"
         },
         "react": {
-          "status": "not-implemented",
-          "entry": null,
-          "exportName": null
+          "status": "experimental",
+          "entry": "@dmf-ui/react",
+          "exportName": "NumberField"
         },
         "platform": "web",
         "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
@@ -21339,9 +21593,9 @@
           "entry": "dmf-ui/pagination"
         },
         "react": {
-          "status": "not-implemented",
-          "entry": null,
-          "exportName": null
+          "status": "experimental",
+          "entry": "@dmf-ui/react",
+          "exportName": "Pagination"
         },
         "platform": "web",
         "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
@@ -26311,9 +26565,9 @@
           "entry": "dmf-ui/sheet"
         },
         "react": {
-          "status": "not-implemented",
-          "entry": null,
-          "exportName": null
+          "status": "experimental",
+          "entry": "@dmf-ui/react",
+          "exportName": "Sheet"
         },
         "platform": "web",
         "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."
@@ -28865,9 +29119,9 @@
           "entry": "dmf-ui/table"
         },
         "react": {
-          "status": "not-implemented",
-          "entry": null,
-          "exportName": null
+          "status": "experimental",
+          "entry": "@dmf-ui/react",
+          "exportName": "Table"
         },
         "platform": "web",
         "verification": "Scoped automated/browser evidence; manual platform and spoken AT acceptance remain separate."

@@ -35,8 +35,14 @@ export const families={
  tooltip:{exports:['Tooltip','TooltipTrigger','TooltipContent','TooltipProvider']},
  popover:{exports:['Popover','PopoverTrigger','PopoverContent','PopoverHeader','PopoverTitle','PopoverDescription']},
  dialog:{exports:['Dialog','DialogTrigger','DialogContent','DialogClose','DialogHeader','DialogFooter','DialogTitle','DialogDescription']},
+ accordion:{exports:['Accordion','AccordionItem','AccordionTrigger','AccordionContent']},
+ breadcrumb:{exports:['Breadcrumb','BreadcrumbList','BreadcrumbItem','BreadcrumbLink','BreadcrumbPage','BreadcrumbSeparator','BreadcrumbEllipsis']},
+ pagination:{exports:['Pagination','PaginationContent','PaginationItem','PaginationLink','PaginationPrevious','PaginationNext','PaginationEllipsis']},
+ table:{exports:['Table','TableHeader','TableBody','TableFooter','TableRow','TableHead','TableCell','TableCaption']},
+ sheet:{exports:['Sheet','SheetTrigger','SheetClose','SheetContent','SheetHeader','SheetFooter','SheetTitle','SheetDescription']},
+ combobox:{exports:['Combobox','ComboboxInput','ComboboxContent','ComboboxList','ComboboxItem','ComboboxGroup','ComboboxLabel','ComboboxSeparator','ComboboxEmpty']},
 };
-export const dmfOnly=['Text','OTPVerificationBlock','ResetPasswordBlock','SignUpBlock','PasswordRecoveryBlock','SearchFiltersBlock','SignInBlock','HeroBlock','MerchantListingBlock','MerchantCard'];
+export const dmfOnly=['Text','NumberField','validateNumberField','OTPVerificationBlock','ResetPasswordBlock','SignUpBlock','PasswordRecoveryBlock','SearchFiltersBlock','SignInBlock','HeroBlock','MerchantListingBlock','MerchantCard'];
 
 // Reads each exported function: its props (destructured with defaults), the data-slot and classes of its root JSX,
 // and the data-* attributes it writes.
@@ -72,7 +78,8 @@ export async function build(){
  const nova=novaRules(await read('vendor/shadcn/style-nova.css'));
  const manifest=await json('vendor/shadcn/MANIFEST.json');
  const decisions=await json(decisionsPath).catch(()=>({families:{}}));
- const react=readReact(await read('packages/react/src/index.tsx')+'\n'+await read('packages/react/src/select.tsx')+'\n'+await read('packages/react/src/tabs.tsx')+'\n'+await read('packages/react/src/dialog.tsx')+'\n'+await read('packages/react/src/popover.tsx')+'\n'+await read('packages/react/src/tooltip.tsx')+'\n'+await read('packages/react/src/dropdown-menu.tsx')+'\n'+await read('packages/react/src/toast.tsx'));
+ const sources=['index.tsx','select.tsx','tabs.tsx','dialog.tsx','popover.tsx','tooltip.tsx','dropdown-menu.tsx','toast.tsx','accordion.tsx','breadcrumb.tsx','combobox.tsx','number-field.tsx','pagination.tsx','sheet.tsx','table.tsx'];
+ const react=readReact((await Promise.all(sources.map(file=>read(`packages/react/src/${file}`)))).join('\n'));
  const buttonVariants=readShadcn('button-variants.ts',await read('src/components/dmf-ui/button/button-variants.ts'),nova);
  const out={};
  for(const [slug,map] of Object.entries(families)){
