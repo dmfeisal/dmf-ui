@@ -41,4 +41,9 @@ import { Button } from 'dmf-ui/button';
   <Button slot="actions" variant="outline">Export</Button>
   <Button slot="actions">New order</Button>
 </PageHeaderBlock>`},
+ {slug:'empty-state-card',title:'EmptyStateCardBlock',category:'Business Dashboard',description:'A card that says why it has no content: empty, loading or failed to load, with a plain message and an optional action.',components:['Card'],limitations:'Presentation only. The host decides which status applies and writes the message. Loading and failure are announced to screen readers, and loading uses a spinner that stops when the user prefers reduced motion. The action slot takes host links or buttons, and the default slot takes a footer note.',usage:`import { EmptyStateCardBlock } from 'dmf-ui/blocks';
+
+<EmptyStateCardBlock id="top-products" title="Top products" status="empty" message="No products sold this week.">
+  <a slot="action" href="/reports/products">Open the product report</a>
+</EmptyStateCardBlock>`},
 ];

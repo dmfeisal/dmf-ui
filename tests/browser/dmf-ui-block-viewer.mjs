@@ -44,7 +44,7 @@ export async function run({page,baseURL,navigate,mobile,resetBrowser}){
  await mobile();assert(await noOverflow()&&await page.evaluate(()=>document.querySelector('[data-slot=sign-in-block]').getBoundingClientRect().right<=390),'Full-screen view at 390px');
 
  await resetBrowser();await navigate(baseURL+'/blocks/');
- assert(await page.evaluate(()=>{const viewers=[...document.querySelectorAll('[data-block-viewer]')];return viewers.length===12&&viewers.every(root=>{const slug=root.id.replace('block-viewer-',''),iframe=root.querySelector('iframe');return iframe.getAttribute('src')===`/blocks/${slug}/view/`&&iframe.title.endsWith(' preview')&&root.querySelector(`.docs-block-viewer-title a[href="/blocks/${slug}/"]`);});}),'Every block on the index sits in a framed viewer');
+ assert(await page.evaluate(()=>{const viewers=[...document.querySelectorAll('[data-block-viewer]')];return viewers.length===13&&viewers.every(root=>{const slug=root.id.replace('block-viewer-',''),iframe=root.querySelector('iframe');return iframe.getAttribute('src')===`/blocks/${slug}/view/`&&iframe.title.endsWith(' preview')&&root.querySelector(`.docs-block-viewer-title a[href="/blocks/${slug}/"]`);});}),'Every block on the index sits in a framed viewer');
  const hero='#block-viewer-hero';await page.evaluate(hero=>document.querySelector(hero).scrollIntoView({behavior:'instant'}),hero);
  await waitForFn(hero=>document.querySelector(`${hero} iframe`).contentDocument?.querySelector('[data-slot=hero-block]')&&parseFloat(document.querySelector(`${hero} iframe`).style.blockSize)>200,hero);
  await clickCentred(`${hero} [data-viewer-size=mobile]`);await waitForFn(hero=>document.querySelector(`${hero} iframe`).contentWindow.innerWidth===375,hero);

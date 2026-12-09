@@ -614,6 +614,44 @@
         "platform": "web",
         "verification": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate."
       }
+    },
+    {
+      "slug": "empty-state-card",
+      "title": "EmptyStateCardBlock",
+      "category": "Business Dashboard",
+      "description": "A card that says why it has no content: empty, loading or failed to load, with a plain message and an optional action.",
+      "components": [
+        "Card"
+      ],
+      "limitations": "Presentation only. The host decides which status applies and writes the message. Loading and failure are announced to screen readers, and loading uses a spinner that stops when the user prefers reduced motion. The action slot takes host links or buttons, and the default slot takes a footer note.",
+      "entry": "dmf-ui/blocks",
+      "framework": "Astro",
+      "source": "src/components/dmf-ui/blocks/empty-state-card.astro",
+      "sha256": "48334a154d8e0a6009b71a21bb99fd3f75d13c664a4296719b9ca50d9f00ae46",
+      "declaration": "interface Props extends Omit<HTMLAttributes<'div'>, 'id' | 'title'> {\n id: string;\n /** Visible and accessible heading for the card, for example \"Recent orders\". */\n title: string;\n /**\n  * What the card is in. `empty` means there is nothing to show yet, `loading` means the data is on its way,\n  * and `error` means the data could not be loaded. Loading and error are announced to screen readers.\n  */\n status?: 'empty' | 'loading' | 'error';\n /** Explains the state in plain words, for example \"No orders match this week's filters.\" */\n message: string;\n headingLevel?: 'h2' | 'h3';\n}",
+      "defaults": {
+        "status": "'empty'",
+        "headingLevel": "'h2'"
+      },
+      "slots": [
+        "action",
+        "default"
+      ],
+      "status": "partial",
+      "acceptance": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate.",
+      "support": {
+        "astro": {
+          "status": "experimental",
+          "entry": "dmf-ui/blocks"
+        },
+        "react": {
+          "status": "not-implemented",
+          "entry": null,
+          "exportName": null
+        },
+        "platform": "web",
+        "verification": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate."
+      }
     }
   ],
   "schemaVersion": 1,
@@ -6181,6 +6219,7 @@
           "tests/browser/dmf-ui-content.mjs",
           "tests/browser/dmf-ui-data-table-card.mjs",
           "tests/browser/dmf-ui-discovery-consumer.mjs",
+          "tests/browser/dmf-ui-empty-state-card.mjs",
           "tests/browser/dmf-ui-fulldev-interactions.mjs",
           "tests/browser/dmf-ui-m5.mjs",
           "tests/browser/dmf-ui-merchant-card-consumer.mjs",
@@ -13520,11 +13559,13 @@
       "tests": {
         "status": "references-only",
         "sources": [
+          "tests/blocks.test.mjs",
           "tests/dmf-ui-browser.test.mjs",
           "tests/feedback.test.mjs",
           "tests/foundations.test.mjs",
           "tests/browser/dmf-ui-discovery-consumer.mjs",
           "tests/browser/dmf-ui-documentation.mjs",
+          "tests/browser/dmf-ui-empty-state-card.mjs",
           "tests/browser/dmf-ui-feedback.mjs",
           "tests/browser/dmf-ui-form-composition.mjs",
           "tests/browser/dmf-ui-hero-consumer.mjs",
@@ -13855,7 +13896,9 @@
       "tests": {
         "status": "references-only",
         "sources": [
+          "tests/blocks.test.mjs",
           "tests/feedback.test.mjs",
+          "tests/browser/dmf-ui-empty-state-card.mjs",
           "tests/browser/dmf-ui-feedback.mjs",
           "tests/browser/dmf-ui-large-text-reflow.mjs"
         ]
@@ -15940,6 +15983,7 @@
           "tests/shadcn-parity.test.mjs",
           "tests/taxonomy.test.mjs",
           "tests/browser/dmf-ui-documentation.mjs",
+          "tests/browser/dmf-ui-empty-state-card.mjs",
           "tests/browser/dmf-ui-feedback.mjs",
           "tests/browser/dmf-ui-form-composition.mjs",
           "tests/browser/dmf-ui-foundations.mjs",
@@ -18360,6 +18404,7 @@
           "tests/browser/dmf-ui-data-table-card.mjs",
           "tests/browser/dmf-ui-disclosures.mjs",
           "tests/browser/dmf-ui-documentation.mjs",
+          "tests/browser/dmf-ui-empty-state-card.mjs",
           "tests/browser/dmf-ui-feedback.mjs",
           "tests/browser/dmf-ui-form-composition.mjs",
           "tests/browser/dmf-ui-forms.mjs",
@@ -30996,6 +31041,7 @@
           "tests/browser/dmf-ui-discovery-consumer.mjs",
           "tests/browser/dmf-ui-documentation-layout.mjs",
           "tests/browser/dmf-ui-documentation.mjs",
+          "tests/browser/dmf-ui-empty-state-card.mjs",
           "tests/browser/dmf-ui-feedback.mjs",
           "tests/browser/dmf-ui-form-composition.mjs",
           "tests/browser/dmf-ui-forms.mjs",
