@@ -40,7 +40,7 @@ export const families={
  pagination:{exports:['Pagination','PaginationContent','PaginationItem','PaginationLink','PaginationPrevious','PaginationNext','PaginationEllipsis']},
  table:{exports:['Table','TableHeader','TableBody','TableFooter','TableRow','TableHead','TableCell','TableCaption']},
  sheet:{exports:['Sheet','SheetTrigger','SheetClose','SheetContent','SheetHeader','SheetFooter','SheetTitle','SheetDescription']},
- combobox:{exports:['Combobox','ComboboxInput','ComboboxContent','ComboboxList','ComboboxItem','ComboboxGroup','ComboboxLabel','ComboboxSeparator','ComboboxEmpty']},
+ combobox:{exports:['Combobox','ComboboxInput','ComboboxTrigger','ComboboxValue','ComboboxContent','ComboboxList','ComboboxItem','ComboboxGroup','ComboboxLabel','ComboboxSeparator','ComboboxEmpty']},
 };
 export const dmfOnly=['Text','NumberField','validateNumberField','OTPVerificationBlock','ResetPasswordBlock','SignUpBlock','PasswordRecoveryBlock','SearchFiltersBlock','SignInBlock','HeroBlock','MerchantListingBlock','MerchantCard'];
 

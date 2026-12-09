@@ -1,6 +1,6 @@
 import {createContext,useCallback,useContext,useId,useLayoutEffect,useRef,useState} from 'react';
 import type {ComponentPropsWithoutRef,KeyboardEvent,ReactNode,RefObject} from 'react';
-import {CheckIcon} from './icons';
+import {CheckIcon,ChevronDownIcon} from './icons';
 import {join,useControllableState} from './shared';
 
 type ItemInfo = {text:string;visible:boolean};
@@ -110,6 +110,30 @@ export function ComboboxInput({id,className,disabled=false,onBlur,onClick,onChan
   onClick={event=>{onClick?.(event);if(!ctx.disabled)ctx.setOpen(true);}}
   onKeyDown={handleKeyDown}
   onBlur={event=>{onBlur?.(event);const next = event.relatedTarget as Node|null;if(!ctx.rootRef.current?.contains(next))ctx.setOpen(false);}}/>;
+}
+
+export type ComboboxTriggerProps = Omit<ComponentPropsWithoutRef<'button'>,'type'>;
+// The chevron button opens and closes the list. It stays out of the tab order: keyboard users open the list with the
+// arrow keys on the input, which keeps focus. Clicking it moves focus to the input, as the Astro trigger does.
+export function ComboboxTrigger({className,children,onClick,onMouseDown,'aria-label':ariaLabel='Show options',...props}:ComboboxTriggerProps){
+ const ctx = useCombobox();
+ const disabled = ctx.disabled || props.disabled === true;
+ return <button {...props} type="button" tabIndex={-1} disabled={disabled} aria-label={ariaLabel} aria-expanded={ctx.open} aria-controls={ctx.listId} data-slot="combobox-trigger" data-open={ctx.open?'':undefined}
+  onMouseDown={event=>{onMouseDown?.(event);event.preventDefault();}}
+  onClick={event=>{onClick?.(event);if(disabled||event.defaultPrevented)return;ctx.setOpen(!ctx.open);ctx.inputRef.current?.focus();}}
+  className={join('inline-flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4',className)}>
+  {children}
+  <ChevronDownIcon className="pointer-events-none" aria-hidden="true"/>
+ </button>;
+}
+
+export type ComboboxValueProps = Omit<ComponentPropsWithoutRef<'span'>,'children'> & {children?:ReactNode|((value:string|undefined)=>ReactNode)};
+// Shows the chosen option's text anywhere inside the Combobox. A function child receives the chosen value instead.
+export function ComboboxValue({children,className,...props}:ComboboxValueProps){
+ const ctx = useCombobox();
+ const text = ctx.value!==undefined ? (ctx.items[ctx.value]?.text ?? ctx.value) : '';
+ const content = typeof children==='function' ? children(ctx.value) : (children ?? text);
+ return <span {...props} data-slot="combobox-value" className={join('min-w-0 truncate',className)}>{content}</span>;
 }
 
 export type ComboboxContentProps = ComponentPropsWithoutRef<'div'>;

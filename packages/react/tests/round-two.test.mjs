@@ -9,7 +9,7 @@ import {
  Pagination,PaginationContent,PaginationItem,PaginationLink,PaginationPrevious,PaginationNext,PaginationEllipsis,
  Table,TableHeader,TableBody,TableFooter,TableRow,TableHead,TableCell,TableCaption,
  Sheet,SheetTrigger,SheetContent,SheetHeader,SheetFooter,SheetTitle,SheetDescription,SheetClose,
- Combobox,ComboboxInput,ComboboxContent,ComboboxList,ComboboxItem,ComboboxEmpty,
+ Combobox,ComboboxInput,ComboboxTrigger,ComboboxValue,ComboboxContent,ComboboxList,ComboboxItem,ComboboxEmpty,
  NumberField,validateNumberField,
 } from '../.test-dist/index.mjs';
 
@@ -292,4 +292,47 @@ test('Sheet moves focus into the panel, traps Tab, and returns focus on close',(
 test('Sheet parts must be rendered inside Sheet',()=>{
  assert.throws(()=>renderToStaticMarkup(createElement(SheetTrigger,null,'Open')),/inside Sheet/);
  assert.equal(typeof SheetClose,'function');
+});
+
+test('Combobox trigger toggles the list from the chevron, keeps focus on the input and shows the value',()=>withDom(async dom=>{
+ const document = dom.window.document;
+ const root = createRoot(document.getElementById('root'));
+ const choices = createElement(Combobox,{defaultValue:'pear'},
+  createElement('div',{},
+   createElement(ComboboxInput,{id:'pick-input','aria-label':'Fruit'}),
+   createElement(ComboboxTrigger,{id:'pick-trigger'})),
+  createElement('span',{id:'pick-value'},createElement(ComboboxValue)),
+  createElement('span',{id:'pick-chosen'},createElement(ComboboxValue,null,value=>`Chosen: ${value ?? 'none'}`)),
+  createElement(ComboboxContent,null,
+   createElement(ComboboxList,null,
+    createElement(ComboboxItem,{value:'apple'},'Apple'),
+    createElement(ComboboxItem,{value:'pear'},'Pear'))));
+ await act(async()=>{root.render(choices);});
+ const trigger = document.getElementById('pick-trigger');
+ const input = document.getElementById('pick-input');
+ const content = () => document.querySelector('[data-slot=combobox-content]');
+ assert.equal(trigger.getAttribute('aria-label'),'Show options');
+ assert.equal(trigger.getAttribute('tabindex'),'-1','the chevron is out of the tab order');
+ assert.equal(trigger.getAttribute('aria-expanded'),'false');
+ assert.equal(document.getElementById('pick-value').textContent,'Pear','value shows the chosen text');
+ assert.equal(document.getElementById('pick-chosen').textContent,'Chosen: pear','a function child receives the value');
+
+ await click(dom,trigger);
+ assert.equal(content().hidden,false,'the chevron opens the list');
+ assert.equal(trigger.getAttribute('aria-expanded'),'true');
+ assert.equal(document.activeElement===input,true,'focus moves to the input');
+ await click(dom,trigger);
+ assert.equal(content().hidden,true,'the chevron closes the list');
+ assert.equal(trigger.getAttribute('aria-expanded'),'false');
+
+ await click(dom,document.querySelector('[role=option][data-value=apple]'));
+ assert.equal(document.getElementById('pick-value').textContent,'Apple','value follows the selection');
+ await act(async()=>root.unmount());
+}));
+
+test('Combobox trigger can be disabled and renders as a labelled, non-tabbable control',()=>{
+ const html = renderToStaticMarkup(createElement(Combobox,{disabled:true},createElement(ComboboxTrigger),createElement(ComboboxValue,null,'Fallback')));
+ assert.match(html,/<button[^>]+disabled=""[^>]+data-slot="combobox-trigger"/);
+ assert.match(html,/<button[^>]+aria-label="Show options"/);
+ assert.match(html,/<span[^>]+data-slot="combobox-value"[^>]*>Fallback<\/span>/);
 });

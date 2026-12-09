@@ -27,11 +27,11 @@
  ],
  "totals": {
   "families": 25,
-  "match": 303,
+  "match": 307,
   "intentional": 50,
-  "gap": 16,
+  "gap": 12,
   "differs": 0,
-  "extra": 117
+  "extra": 120
  },
  "families": {
   "button": {
@@ -4392,6 +4392,8 @@
    "exports": [
     "Combobox",
     "ComboboxInput",
+    "ComboboxTrigger",
+    "ComboboxValue",
     "ComboboxContent",
     "ComboboxList",
     "ComboboxItem",
@@ -4402,11 +4404,11 @@
    ],
    "missingExports": [],
    "counts": {
-    "match": 17,
+    "match": 21,
     "intentional": 6,
-    "gap": 16,
+    "gap": 12,
     "differs": 0,
-    "extra": 13
+    "extra": 16
    },
    "parts": [
     {
@@ -4504,15 +4506,15 @@
      "id": "parts:ComboboxTrigger",
      "value": "ComboboxTrigger",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
     },
     {
      "id": "parts:ComboboxValue",
      "value": "ComboboxValue",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
     }
    ],
    "slots": [
@@ -4625,15 +4627,15 @@
      "id": "slots:combobox-trigger",
      "value": "combobox-trigger",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
     },
     {
      "id": "slots:combobox-value",
      "value": "combobox-value",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
     },
     {
      "id": "slots:input-group-button",
@@ -4726,6 +4728,36 @@
      },
      "react": null,
      "status": "gap"
+    },
+    {
+     "id": "props.ComboboxTrigger.'aria-label'",
+     "component": "ComboboxTrigger",
+     "prop": "'aria-label'",
+     "shadcn": null,
+     "react": {
+      "default": "Show options"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxTrigger.onClick",
+     "component": "ComboboxTrigger",
+     "prop": "onClick",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxTrigger.onMouseDown",
+     "component": "ComboboxTrigger",
+     "prop": "onMouseDown",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
     },
     {
      "id": "props.ComboboxContent.align",
