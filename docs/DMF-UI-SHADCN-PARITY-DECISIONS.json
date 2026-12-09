@@ -1076,7 +1076,10 @@
       "stateHooks:data-range-end": "Range selection is deferred, not intentional: this Calendar picks one day. Range state hooks arrive with range mode in a later round, so they are recorded as open here.",
       "stateHooks:data-range-middle": "Range selection is deferred, not intentional: this Calendar picks one day. Range state hooks arrive with range mode in a later round, so they are recorded as open here.",
       "stateHooks:data-range-start": "Range selection is deferred, not intentional: this Calendar picks one day. Range state hooks arrive with range mode in a later round, so they are recorded as open here.",
-      "stateHooks:data-selected-single": "Range selection is deferred, not intentional: this Calendar picks one day. Range state hooks arrive with range mode in a later round, so they are recorded as open here."
+      "stateHooks:data-selected-single": "Range selection is deferred, not intentional: this Calendar picks one day. Range state hooks arrive with range mode in a later round, so they are recorded as open here.",
+      "props.Calendar.form": "Calendar prop of DMF UI for form association. Needed when the Calendar is portalled (for example, inside a Popover) so its hidden input still submits with the form it belongs to. shadcn has no equivalent because it does not render a native form field.",
+      "dataAttributes:data-default-selected": "Records the authored selection so a form reset can restore it. Internal state hook for the Calendar runtime; not a styling hook.",
+      "dataAttributes:data-default-view": "Records the authored month so a form reset can restore it. Internal state hook for the Calendar runtime; not a styling hook."
     },
     "chart": {
       "parts:Chart": "DMF UI's Chart is the whole component: an SVG built from the labels and series props. shadcn's Chart is a Recharts container around Recharts components.",

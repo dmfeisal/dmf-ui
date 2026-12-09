@@ -1,6 +1,7 @@
 import {
   calendarRows,
   clampToView,
+  focusDayFor,
   monthCaption,
   shiftDay,
   shiftView,
@@ -108,6 +109,20 @@ function initialize() {
     const signal = abort.signal;
     root.addEventListener('keydown', event => onKeydown(root, event), {signal});
     root.addEventListener('click', event => onClick(root, event), {signal});
+    // A form reset restores the input's default value, and the grid should follow it. The reset event fires before
+    // the controls reset, so the redraw waits a tick and then writes the authored selection back.
+    root.querySelector<HTMLInputElement>('[data-calendar-value]')?.form?.addEventListener(
+      'reset',
+      () =>
+        setTimeout(() => {
+          if (signal.aborted) return;
+          const selected = root.dataset.defaultSelected || undefined;
+          root.dataset.selected = selected ?? '';
+          root.dataset.view = root.dataset.defaultView!;
+          draw(root, focusDayFor(viewFromText(root.dataset.defaultView!), selected));
+        }, 0),
+      {signal},
+    );
   }
 }
 

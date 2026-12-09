@@ -5436,6 +5436,11 @@
               "optional": true
             },
             {
+              "name": "form",
+              "type": "string",
+              "optional": true
+            },
+            {
               "name": "locale",
               "type": "string",
               "optional": true
@@ -5444,7 +5449,7 @@
           "native": [
             "HTMLAttributes<'div'>"
           ],
-          "declaration": "type Props = Omit<HTMLAttributes<'div'>, 'id'> & {\n  /** Accessible name of the grid, for example \"Delivery date\". */\n  label: string;\n  /** Month to show, as YYYY-MM or YYYY-MM-DD. Defaults to the month of `selected`. */\n  month?: string;\n  /** The selected day, as YYYY-MM-DD. */\n  selected?: string;\n  /** Earliest day that can be chosen, as YYYY-MM-DD. Earlier days are shown but unavailable. */\n  min?: string;\n  /** Latest day that can be chosen, as YYYY-MM-DD. Later days are shown but unavailable. */\n  max?: string;\n  /** Today, as YYYY-MM-DD. Passed in so the markup does not depend on the build date. */\n  today?: string;\n  /** Name for a hidden input that carries the selected day into a form. */\n  name?: string;\n  /** BCP 47 locale for month names and day labels. */\n  locale?: string;\n};"
+          "declaration": "type Props = Omit<HTMLAttributes<'div'>, 'id'> & {\n  /** Accessible name of the grid, for example \"Delivery date\". */\n  label: string;\n  /** Month to show, as YYYY-MM or YYYY-MM-DD. Defaults to the month of `selected`. */\n  month?: string;\n  /** The selected day, as YYYY-MM-DD. */\n  selected?: string;\n  /** Earliest day that can be chosen, as YYYY-MM-DD. Earlier days are shown but unavailable. */\n  min?: string;\n  /** Latest day that can be chosen, as YYYY-MM-DD. Later days are shown but unavailable. */\n  max?: string;\n  /** Today, as YYYY-MM-DD. Passed in so the markup does not depend on the build date. */\n  today?: string;\n  /** Name for a hidden input that carries the selected day into a form. */\n  name?: string;\n  /** The id of the form that owns the hidden input. Needed when the Calendar is portalled (for example, inside a Popover) so it stays outside the form in the DOM. */\n  form?: string;\n  /** BCP 47 locale for month names and day labels. */\n  locale?: string;\n};"
         }
       ],
       "variants": {},
@@ -5632,7 +5637,7 @@
       "sources": [
         {
           "path": "src/components/dmf-ui/calendar/calendar.astro",
-          "sha256": "ca5e768ea91007db6c726c4b48a5659e6166ba2e7b7053a59a2c39fdc1fe6714"
+          "sha256": "e43f12f3cbee6084db8d28dc90278918b18ea3dd90d0901344cb8ddc7846dd6f"
         },
         {
           "path": "src/components/dmf-ui/calendar/grid.ts",
@@ -5644,7 +5649,7 @@
         },
         {
           "path": "src/components/dmf-ui/calendar/runtime.ts",
-          "sha256": "9ded98090005c79e29d1bae4353e75463de6ed074b61e86563af6c91e1ecf6e5"
+          "sha256": "267e43730e9782655c5c93ecddd295ac0ed55b2629f3ee1b1c9b68fb45007bc0"
         }
       ],
       "gaps": [
@@ -6569,8 +6574,8 @@
           "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
         },
         "focus-visible": {
-          "status": "not-established",
-          "note": "No automatic support claim. Native or child composition may apply; otherwise unsupported until reviewed."
+          "status": "source-evidence",
+          "note": "Source contains this state vocabulary; not a certification of every part or combination."
         },
         "disabled": {
           "status": "not-established",
@@ -6705,7 +6710,8 @@
         "border",
         "chart-",
         "foreground",
-        "muted-foreground"
+        "muted-foreground",
+        "ring"
       ],
       "reviewedContract": null,
       "presets": {
@@ -6726,7 +6732,7 @@
       "sources": [
         {
           "path": "src/components/dmf-ui/chart/chart.astro",
-          "sha256": "1ac1b376bd864c4b82a5c51f56073fcf16c54c165eb7f7ced63f710bc92d4f3c"
+          "sha256": "d202b5464bc9d47f5c598d2344f35a3f8d098206509d9960d26909661ba0388a"
         },
         {
           "path": "src/components/dmf-ui/chart/index.ts",
@@ -14728,6 +14734,7 @@
           "tests/browser/dmf-ui-authentication-consumer.mjs",
           "tests/browser/dmf-ui-baseline.mjs",
           "tests/browser/dmf-ui-blocks.mjs",
+          "tests/browser/dmf-ui-calendar.mjs",
           "tests/browser/dmf-ui-create.mjs",
           "tests/browser/dmf-ui-disclosures.mjs",
           "tests/browser/dmf-ui-form-composition.mjs",

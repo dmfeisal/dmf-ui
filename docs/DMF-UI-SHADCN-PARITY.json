@@ -28,7 +28,7 @@
  "totals": {
   "families": 56,
   "match": 998,
-  "intentional": 1020,
+  "intentional": 1023,
   "gap": 0,
   "differs": 0,
   "extra": 0
@@ -3266,7 +3266,7 @@
    },
    "counts": {
     "match": 5,
-    "intentional": 34,
+    "intentional": 37,
     "gap": 0,
     "differs": 0,
     "extra": 0
@@ -3342,6 +3342,17 @@
      "dmf": null,
      "status": "intentional",
      "reason": "Base UI DayPicker option with no equivalent in DMF UI. The Calendar fixes its markup and class hooks, so the option is not exposed."
+    },
+    {
+     "id": "props.Calendar.form",
+     "component": "Calendar",
+     "prop": "form",
+     "shadcn": null,
+     "dmf": {
+      "default": null
+     },
+     "status": "intentional",
+     "reason": "Calendar prop of DMF UI for form association. Needed when the Calendar is portalled (for example, inside a Popover) so its hidden input still submits with the form it belongs to. shadcn has no equivalent because it does not render a native form field."
     },
     {
      "id": "props.Calendar.formatters",
@@ -3471,6 +3482,22 @@
      "dmf": false,
      "status": "intentional",
      "reason": "The day is carried by data-calendar-day as an ISO date, so shadcn's day marker is not needed."
+    },
+    {
+     "id": "dataAttributes:data-default-selected",
+     "value": "data-default-selected",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "Records the authored selection so a form reset can restore it. Internal state hook for the Calendar runtime; not a styling hook."
+    },
+    {
+     "id": "dataAttributes:data-default-view",
+     "value": "data-default-view",
+     "shadcn": false,
+     "dmf": true,
+     "status": "intentional",
+     "reason": "Records the authored month so a form reset can restore it. Internal state hook for the Calendar runtime; not a styling hook."
     },
     {
      "id": "dataAttributes:data-focus",

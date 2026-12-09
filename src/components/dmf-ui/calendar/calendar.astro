@@ -19,11 +19,13 @@ type Props = Omit<HTMLAttributes<'div'>, 'id'> & {
   today?: string;
   /** Name for a hidden input that carries the selected day into a form. */
   name?: string;
+  /** The id of the form that owns the hidden input. Needed when the Calendar is portalled (for example, inside a Popover) so it stays outside the form in the DOM. */
+  form?: string;
   /** BCP 47 locale for month names and day labels. */
   locale?: string;
 };
 
-const {class: className, label, month, selected, min, max, today, name, locale = 'en-US', ...props} = Astro.props;
+const {class: className, label, month, selected, min, max, today, name, form, locale = 'en-US', ...props} = Astro.props;
 
 const viewSource = month ?? selected;
 if (!viewSource) throw new Error('Calendar needs a `month` or a `selected` day to show.');
@@ -41,6 +43,8 @@ const body = calendarRows(view, {selected, min, max, today, focus, locale});
   data-max={max}
   data-today={today}
   data-focus={focus}
+  data-default-selected={selected}
+  data-default-view={viewKey(view)}
   data-locale={locale}
   class={cn('w-fit p-3', className)}
   {...props}
@@ -72,7 +76,7 @@ const body = calendarRows(view, {selected, min, max, today, focus, locale});
     </thead>
     <tbody data-calendar-body set:html={body} />
   </table>
-  {name && <input type="hidden" name={name} value={selected ?? ''} data-calendar-value />}
+  {name && <input type="hidden" name={name} form={form} value={selected ?? ''} data-calendar-value />}
 </div>
 
 <script>

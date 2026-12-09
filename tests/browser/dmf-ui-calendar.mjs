@@ -46,4 +46,22 @@ export async function run({page,baseURL,navigate,settle,resetBrowser}){
  assert(await page.evaluate(root=>document.querySelector(root+' [data-calendar-day="2027-01-05"]').getAttribute('aria-disabled')==='true',root),'Days after max are not marked unavailable');
  await page.click(`${root} [data-calendar-prev]`);await settle();
  assert(await caption()==='December 2026','The previous button did not return to December');
+
+ // A form reset returns a Calendar to its authored selection and month. The documented grid is not inside a form, so
+ // the check adds a copy inside a form and binds it through the page-load hook, as a page would after a swap.
+ const copy='#calendar-reset-check [data-slot=calendar]';
+ await page.evaluate(root=>{
+  const original=document.querySelector(root);
+  const form=document.createElement('form');
+  form.id='calendar-reset-check';
+  form.append(original.cloneNode(true));
+  original.parentNode.insertBefore(form,original.nextSibling);
+  document.dispatchEvent(new Event('astro:page-load'));
+ },root);
+ await page.evaluate(copy=>document.querySelector(copy+' [data-calendar-day="2026-12-15"]').click(),copy);await settle();
+ const copyValue=()=>page.evaluate(copy=>document.querySelector(copy+' [data-calendar-value]').value,copy);
+ assert(await copyValue()==='2026-12-15','The copy did not select 2026-12-15 before the reset');
+ await page.evaluate(()=>document.getElementById('calendar-reset-check').reset());await settle();
+ assert(await copyValue()==='2026-12-09','A form reset did not restore the authored value');
+ assert(await page.evaluate(copy=>document.querySelector(copy+' [data-calendar-body] button[tabindex="0"]')?.dataset.calendarDay,copy)==='2026-12-09','A form reset did not restore the tab stop');
 }
