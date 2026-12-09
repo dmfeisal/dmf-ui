@@ -27,11 +27,11 @@
  ],
  "totals": {
   "families": 25,
-  "match": 303,
+  "match": 320,
   "intentional": 50,
-  "gap": 16,
+  "gap": 0,
   "differs": 0,
-  "extra": 117
+  "extra": 122
  },
  "families": {
   "button": {
@@ -4392,6 +4392,13 @@
    "exports": [
     "Combobox",
     "ComboboxInput",
+    "ComboboxClear",
+    "ComboboxTrigger",
+    "ComboboxValue",
+    "ComboboxCollection",
+    "ComboboxChips",
+    "ComboboxChip",
+    "ComboboxChipsInput",
     "ComboboxContent",
     "ComboboxList",
     "ComboboxItem",
@@ -4402,11 +4409,11 @@
    ],
    "missingExports": [],
    "counts": {
-    "match": 17,
+    "match": 34,
     "intentional": 6,
-    "gap": 16,
+    "gap": 0,
     "differs": 0,
-    "extra": 13
+    "extra": 18
    },
    "parts": [
     {
@@ -4420,29 +4427,36 @@
      "id": "parts:ComboboxChip",
      "value": "ComboboxChip",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
     },
     {
      "id": "parts:ComboboxChips",
      "value": "ComboboxChips",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
     },
     {
      "id": "parts:ComboboxChipsInput",
      "value": "ComboboxChipsInput",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "parts:ComboboxClear",
+     "value": "ComboboxClear",
+     "shadcn": false,
+     "dmf": true,
+     "status": "extra"
     },
     {
      "id": "parts:ComboboxCollection",
      "value": "ComboboxCollection",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
     },
     {
      "id": "parts:ComboboxContent",
@@ -4504,15 +4518,15 @@
      "id": "parts:ComboboxTrigger",
      "value": "ComboboxTrigger",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
     },
     {
      "id": "parts:ComboboxValue",
      "value": "ComboboxValue",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
     }
    ],
    "slots": [
@@ -4527,43 +4541,43 @@
      "id": "slots:combobox-chip",
      "value": "combobox-chip",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
     },
     {
      "id": "slots:combobox-chip-input",
      "value": "combobox-chip-input",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
     },
     {
      "id": "slots:combobox-chip-remove",
      "value": "combobox-chip-remove",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
     },
     {
      "id": "slots:combobox-chips",
      "value": "combobox-chips",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
     },
     {
      "id": "slots:combobox-clear",
      "value": "combobox-clear",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
     },
     {
      "id": "slots:combobox-collection",
      "value": "combobox-collection",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
     },
     {
      "id": "slots:combobox-content",
@@ -4625,15 +4639,22 @@
      "id": "slots:combobox-trigger",
      "value": "combobox-trigger",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
     },
     {
      "id": "slots:combobox-value",
      "value": "combobox-value",
      "shadcn": true,
-     "dmf": false,
-     "status": "gap"
+     "dmf": true,
+     "status": "match"
+    },
+    {
+     "id": "slots:input-group",
+     "value": "input-group",
+     "shadcn": false,
+     "dmf": true,
+     "status": "extra"
     },
     {
      "id": "slots:input-group-button",
@@ -4658,64 +4679,16 @@
      "status": "match"
     },
     {
-     "id": "props.ComboboxInput.id",
-     "component": "ComboboxInput",
-     "prop": "id",
-     "shadcn": null,
-     "react": {
-      "default": null
-     },
-     "status": "extra"
-    },
-    {
-     "id": "props.ComboboxInput.onBlur",
-     "component": "ComboboxInput",
-     "prop": "onBlur",
-     "shadcn": null,
-     "react": {
-      "default": null
-     },
-     "status": "extra"
-    },
-    {
-     "id": "props.ComboboxInput.onChange",
-     "component": "ComboboxInput",
-     "prop": "onChange",
-     "shadcn": null,
-     "react": {
-      "default": null
-     },
-     "status": "extra"
-    },
-    {
-     "id": "props.ComboboxInput.onClick",
-     "component": "ComboboxInput",
-     "prop": "onClick",
-     "shadcn": null,
-     "react": {
-      "default": null
-     },
-     "status": "extra"
-    },
-    {
-     "id": "props.ComboboxInput.onKeyDown",
-     "component": "ComboboxInput",
-     "prop": "onKeyDown",
-     "shadcn": null,
-     "react": {
-      "default": null
-     },
-     "status": "extra"
-    },
-    {
      "id": "props.ComboboxInput.showClear",
      "component": "ComboboxInput",
      "prop": "showClear",
      "shadcn": {
       "default": "false"
      },
-     "react": null,
-     "status": "gap"
+     "react": {
+      "default": "false"
+     },
+     "status": "match"
     },
     {
      "id": "props.ComboboxInput.showTrigger",
@@ -4724,8 +4697,102 @@
      "shadcn": {
       "default": "true"
      },
-     "react": null,
-     "status": "gap"
+     "react": {
+      "default": "true"
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.ComboboxClear.disabled",
+     "component": "ComboboxClear",
+     "prop": "disabled",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxClear.onClick",
+     "component": "ComboboxClear",
+     "prop": "onClick",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxTrigger.'aria-label'",
+     "component": "ComboboxTrigger",
+     "prop": "'aria-label'",
+     "shadcn": null,
+     "react": {
+      "default": "Show options"
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxTrigger.onClick",
+     "component": "ComboboxTrigger",
+     "prop": "onClick",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxTrigger.onMouseDown",
+     "component": "ComboboxTrigger",
+     "prop": "onMouseDown",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxChips.onClick",
+     "component": "ComboboxChips",
+     "prop": "onClick",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxChip.showRemove",
+     "component": "ComboboxChip",
+     "prop": "showRemove",
+     "shadcn": {
+      "default": "true"
+     },
+     "react": {
+      "default": "true"
+     },
+     "status": "match"
+    },
+    {
+     "id": "props.ComboboxChip.value",
+     "component": "ComboboxChip",
+     "prop": "value",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
+    },
+    {
+     "id": "props.ComboboxChipsInput.onKeyDown",
+     "component": "ComboboxChipsInput",
+     "prop": "onKeyDown",
+     "shadcn": null,
+     "react": {
+      "default": null
+     },
+     "status": "extra"
     },
     {
      "id": "props.ComboboxContent.align",
