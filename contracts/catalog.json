@@ -5570,6 +5570,11 @@
           "None"
         ],
         [
+          "form",
+          "string (id of a form)",
+          "None"
+        ],
+        [
           "locale",
           "string",
           "en-US"
@@ -5581,6 +5586,7 @@
         "Days before min and after max are shown but unavailable (aria-disabled), so the grid keeps its shape.",
         "Dates are ISO strings and all arithmetic runs in UTC, so the grid does not shift with the viewer's time zone.",
         "Weeks start on Sunday. Days outside the month are left blank rather than shown as neighbouring-month days.",
+        "Inside a Popover the Calendar renders outside its form, so the hidden input would not submit. Pass form with the id of the form that should receive the value; the Date Picker example does this.",
         "Pass today when you want it marked. The component does not read the clock, so the server render matches the client render.",
         "Date Picker is a composition, not a separate family, as in the shadcn/ui documentation: a Popover trigger that holds this Calendar. The popover content is portalled to the end of the page, so listen for calendarchange on the document, not on the picker root. Write the chosen day into the trigger text, as the preview on this page does."
       ],
@@ -22937,6 +22943,7 @@
         "status": "references-only",
         "sources": [
           "tests/browser/dmf-ui-accessibility.mjs",
+          "tests/browser/dmf-ui-calendar.mjs",
           "tests/browser/dmf-ui-documentation.mjs",
           "tests/browser/dmf-ui-navigation.mjs",
           "tests/browser/dmf-ui-overlays.mjs"

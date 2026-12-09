@@ -5,16 +5,16 @@ import {buttonVariants} from '../dmf-ui/button/button-variants';
 const id = 'docs-date-picker';
 ---
 
-<div class="docs-preview-stack">
+<form id="docs-date-picker-form" class="docs-preview-stack">
   <Popover id={id}>
     <PopoverTrigger class={buttonVariants({variant: 'outline'})} aria-label="Due date: 9 December 2026">
       <span data-date-picker-value>9 December 2026</span>
     </PopoverTrigger>
     <PopoverContent role="dialog" aria-label="Choose a date">
-      <Calendar label="Due date" selected="2026-12-09" today="2026-12-09" min="2026-12-01" max="2026-12-31" name="due-date" />
+      <Calendar label="Due date" selected="2026-12-09" today="2026-12-09" min="2026-12-01" max="2026-12-31" name="due-date" form="docs-date-picker-form" />
     </PopoverContent>
   </Popover>
-</div>
+</form>
 
 <script>
   // The popover content is portalled to the end of the page, so calendarchange never bubbles to the picker root.

@@ -47,6 +47,10 @@ export async function run({page,baseURL,navigate,settle,resetBrowser}){
  await page.click(`${root} [data-calendar-prev]`);await settle();
  assert(await caption()==='December 2026','The previous button did not return to December');
 
+ // A Calendar inside a Popover is portalled outside its form, so its hidden input must name the form by id.
+ const pickerForm=await page.evaluate(()=>document.querySelector('[data-slot=popover-content] [data-calendar-value]')?.form?.id??null);
+ assert(pickerForm==='docs-date-picker-form','The Date Picker calendar input does not belong to its form');
+
  // A form reset returns a Calendar to its authored selection and month. The documented grid is not inside a form, so
  // the check adds a copy inside a form and binds it through the page-load hook, as a page would after a swap.
  const copy='#calendar-reset-check [data-slot=calendar]';
