@@ -54,7 +54,7 @@ M15 (parity audit) and M16 (parity fixes) are done for Astro and listed under "W
 
 - **M18 — React parity, round 1. Done in source** ([report](DMF-UI-M18.md)). Dialog, Tabs, Tooltip, Popover, Dropdown Menu and Toast match their audited shadcn entries in the React parity record, with 0 gaps. React has 20 families; Astro has 84. Browser checks of the native modal path and packing are still open.
   - *Ships in:* `@dmf-ui/react` 0.2.0-alpha.n. These are not recorded until a consumer exists.
-- **M19 — React parity, round 2.** Form and data families: Combobox, Number Field, Table, Pagination, Breadcrumb, Accordion and Sheet. Done as source; Combobox leaves out its clear, chips and collection parts ([status](DMF-UI-M19.md)).
+- **M19 — React parity, round 2.** Form and data families: Combobox, Number Field, Table, Pagination, Breadcrumb, Accordion and Sheet. Done as source; Combobox is complete for React parity ([status](DMF-UI-M19.md)).
   - *Ships in:* `@dmf-ui/react` 0.2.0-alpha.n.
 - **M20 — first recorded core and React release.** Pack and record both packages for a real consumer, the way `dmf-ui` is recorded.
   - **Needs:** a React consumer.
