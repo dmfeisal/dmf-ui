@@ -9,7 +9,7 @@ const built=existsSync('dist/index.html');
 test('every block has a viewer, a standalone view route and a no-JavaScript fallback',{skip:!built&&'run npm run build first'},async()=>{
  const index=await readFile('dist/blocks/index.html','utf8');
  const blocks=catalog.blocks.filter(block=>block.slug!=='merchant-card');
- assert.equal(blocks.length,8);
+ assert.equal(blocks.length,9);
  for(const block of blocks){
   const page=await readFile(`dist/blocks/${block.slug}/index.html`,'utf8'),view=await readFile(`dist/blocks/${block.slug}/view/index.html`,'utf8');
   for(const html of [index,page]){

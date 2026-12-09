@@ -1,0 +1,84 @@
+---
+import type {HTMLAttributes} from 'astro/types';
+import {ChevronLeft, ChevronRight} from '@lucide/astro';
+import {calendarRows, focusDayFor, monthCaption, viewFromText, viewKey, weekdayNames} from './grid';
+import {cn} from '../utils';
+
+type Props = Omit<HTMLAttributes<'div'>, 'id'> & {
+  /** Accessible name of the grid, for example "Delivery date". */
+  label: string;
+  /** Month to show, as YYYY-MM or YYYY-MM-DD. Defaults to the month of `selected`. */
+  month?: string;
+  /** The selected day, as YYYY-MM-DD. */
+  selected?: string;
+  /** Earliest day that can be chosen, as YYYY-MM-DD. Earlier days are shown but unavailable. */
+  min?: string;
+  /** Latest day that can be chosen, as YYYY-MM-DD. Later days are shown but unavailable. */
+  max?: string;
+  /** Today, as YYYY-MM-DD. Passed in so the markup does not depend on the build date. */
+  today?: string;
+  /** Name for a hidden input that carries the selected day into a form. */
+  name?: string;
+  /** The id of the form that owns the hidden input. Needed when the Calendar is portalled (for example, inside a Popover) so it stays outside the form in the DOM. */
+  form?: string;
+  /** BCP 47 locale for month names and day labels. */
+  locale?: string;
+};
+
+const {class: className, label, month, selected, min, max, today, name, form, locale = 'en-US', ...props} = Astro.props;
+
+const viewSource = month ?? selected;
+if (!viewSource) throw new Error('Calendar needs a `month` or a `selected` day to show.');
+const view = viewFromText(viewSource);
+const focus = focusDayFor(view, selected);
+const weekdays = weekdayNames(locale);
+const body = calendarRows(view, {selected, min, max, today, focus, locale});
+---
+
+<div
+  data-slot="calendar"
+  data-view={viewKey(view)}
+  data-selected={selected}
+  data-min={min}
+  data-max={max}
+  data-today={today}
+  data-focus={focus}
+  data-default-selected={selected}
+  data-default-view={viewKey(view)}
+  data-locale={locale}
+  class={cn('w-fit p-3', className)}
+  {...props}
+>
+  <div class="flex items-center justify-between gap-2 pb-3">
+    <button
+      type="button"
+      data-calendar-prev
+      aria-label="Previous month"
+      class="inline-flex size-9 items-center justify-center rounded-md text-foreground transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 outline-none"
+    >
+      <ChevronLeft aria-hidden="true" class="size-4" />
+    </button>
+    <div data-calendar-caption aria-live="polite" class="text-sm font-medium">{monthCaption(view, locale)}</div>
+    <button
+      type="button"
+      data-calendar-next
+      aria-label="Next month"
+      class="inline-flex size-9 items-center justify-center rounded-md text-foreground transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 outline-none"
+    >
+      <ChevronRight aria-hidden="true" class="size-4" />
+    </button>
+  </div>
+  <table role="grid" aria-label={label} class="w-full border-collapse">
+    <thead>
+      <tr role="row">
+        {weekdays.map(day => <th scope="col" abbr={day.long} class="pb-2 text-center text-[0.8rem] font-normal text-muted-foreground">{day.short}</th>)}
+      </tr>
+    </thead>
+    <tbody data-calendar-body set:html={body} />
+  </table>
+  {name && <input type="hidden" name={name} form={form} value={selected ?? ''} data-calendar-value />}
+</div>
+
+<script>
+  import './runtime';
+</script>

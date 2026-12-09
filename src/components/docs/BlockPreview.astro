@@ -1,5 +1,5 @@
 ---
-import {SignInBlock,SearchFiltersBlock} from 'dmf-ui/blocks';
+import {SignInBlock,SearchFiltersBlock,StatRowBlock} from 'dmf-ui/blocks';
 import {Input} from 'dmf-ui/input';
 interface Props {slug:string;}
 const {slug}=Astro.props;
@@ -8,7 +8,12 @@ const options=[{value:'forms',label:'Forms'},{value:'navigation',label:'Navigati
 <section class="dmf-ui docs-preview" data-docs-preview data-system="dmf" aria-label="Block preview">
  <p class="docs-note">Local preview. Nothing is sent or saved.</p>
  <noscript><p class="docs-note">Inspection requires JavaScript. The exported forms use native submission to your own endpoint.</p></noscript>
- {slug==='sign-in'?<>
+ {slug==='stat-row'?<StatRowBlock id="block-stat-row" title="Key metrics" items={[
+  {label:'Orders',value:'1,284',description:'Week of 7 December',change:{value:'+12%',direction:'up',label:'from last week'}},
+  {label:'Average order',value:'£38.10',description:'Excludes returns',change:{value:'0%',direction:'flat',label:'from last week'}},
+  {label:'Returns',value:'26',description:'Week of 7 December',change:{value:'-3',direction:'down',label:'from last week'}},
+  {label:'Open tickets',value:'7'}
+]} />:slug==='sign-in'?<>
   <SignInBlock id="block-sign-in" action="/blocks/sign-in/" submitDisabled data-block-demo>
    <p class="docs-note">Submission is intercepted by this demonstration.</p>
    <a slot="footer" href="/docs/installation/">Form integration guide</a>

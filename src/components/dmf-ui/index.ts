@@ -66,6 +66,8 @@ export * from "./image/index";
 export * from "./item/index";
 export * from "./kbd/index";
 export * from "./scroll-area/index";
+export * from "./calendar/index";
+export * from "./chart/index";
 export * from "./menubar/index";
 export * from "./context-menu/index";
 export * from "./input-otp/index";

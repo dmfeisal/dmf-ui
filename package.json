@@ -171,6 +171,8 @@
     "./input-otp": "./src/components/dmf-ui/input-otp/index.ts",
     "./kbd": "./src/components/dmf-ui/kbd/index.ts",
     "./scroll-area": "./src/components/dmf-ui/scroll-area/index.ts",
+    "./calendar": "./src/components/dmf-ui/calendar/index.ts",
+    "./chart": "./src/components/dmf-ui/chart/index.ts",
     "./menubar": "./src/components/dmf-ui/menubar/index.ts",
     "./context-menu": "./src/components/dmf-ui/context-menu/index.ts",
     "./layout": "./src/components/dmf-ui/layout/index.ts",

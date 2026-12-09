@@ -17,31 +17,31 @@
   "note": "dmf-ui.css compiled without utilities: theme, tokens, presets and hand-written rules. componentRules is the part attributed to a family; the rest is shared."
  },
  "totals": {
-  "families": 84,
-  "withScripts": 35,
+  "families": 86,
+  "withScripts": 36,
   "js": {
-   "bytes": 358106,
-   "gzip": 129888
+   "bytes": 363205,
+   "gzip": 132053
   },
   "sharedFamilies": {
-   "count": 54,
+   "count": 56,
    "dmfCss": {
-    "bytes": 357620,
-    "gzip": 82133
+    "bytes": 367536,
+    "gzip": 84819
    },
    "shadcnCss": {
-    "bytes": 372503,
-    "gzip": 78265
+    "bytes": 388026,
+    "gzip": 81917
    },
-   "smallerThanShadcn": 19
+   "smallerThanShadcn": 21
   },
   "axe": {
-   "audited": 83,
+   "audited": 85,
    "withViolations": 0
   },
   "withoutJs": {
-   "static": 34,
-   "same": 12,
+   "static": 35,
+   "same": 13,
    "reduced": 21,
    "more": 16,
    "no-preview": 1
@@ -525,6 +525,50 @@
     }
    }
   },
+  "calendar": {
+   "shadcn": true,
+   "css": {
+    "utilities": {
+     "bytes": 5336,
+     "gzip": 1410
+    },
+    "rules": {
+     "bytes": 0,
+     "gzip": 20
+    },
+    "total": {
+     "bytes": 5336,
+     "gzip": 1410
+    }
+   },
+   "shadcnCss": {
+    "bytes": 9169,
+    "gzip": 2064
+   },
+   "js": {
+    "scripts": 1,
+    "consumerRuntime": false,
+    "bytes": 5099,
+    "gzip": 2165
+   },
+   "axe": {
+    "light": [],
+    "dark": []
+   },
+   "withoutJs": {
+    "status": "same",
+    "js": {
+     "visible": 98,
+     "focusable": 34,
+     "text": 148
+    },
+    "noJs": {
+     "visible": 98,
+     "focusable": 34,
+     "text": 148
+    }
+   }
+  },
   "card": {
    "shadcn": true,
    "css": {
@@ -605,6 +649,45 @@
      "visible": 22,
      "focusable": 2,
      "text": 95
+    }
+   }
+  },
+  "chart": {
+   "shadcn": true,
+   "css": {
+    "utilities": {
+     "bytes": 4580,
+     "gzip": 1276
+    },
+    "rules": {
+     "bytes": 0,
+     "gzip": 20
+    },
+    "total": {
+     "bytes": 4580,
+     "gzip": 1276
+    }
+   },
+   "shadcnCss": {
+    "bytes": 6354,
+    "gzip": 1588
+   },
+   "js": null,
+   "axe": {
+    "light": [],
+    "dark": []
+   },
+   "withoutJs": {
+    "status": "static",
+    "js": {
+     "visible": 42,
+     "focusable": 2,
+     "text": 87
+    },
+    "noJs": {
+     "visible": 42,
+     "focusable": 2,
+     "text": 87
     }
    }
   },
