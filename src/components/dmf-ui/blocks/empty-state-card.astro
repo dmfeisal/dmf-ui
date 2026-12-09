@@ -1,0 +1,56 @@
+---
+import type {HTMLAttributes} from 'astro/types';
+import {CircleAlert, Inbox, LoaderCircle} from '@lucide/astro';
+import {Card, CardContent, CardFooter, CardHeader, CardTitle} from '../card';
+import {cn} from '../utils';
+
+interface Props extends Omit<HTMLAttributes<'div'>, 'id' | 'title'> {
+ id: string;
+ /** Visible and accessible heading for the card, for example "Recent orders". */
+ title: string;
+ /**
+  * What the card is in. `empty` means there is nothing to show yet, `loading` means the data is on its way,
+  * and `error` means the data could not be loaded. Loading and error are announced to screen readers.
+  */
+ status?: 'empty' | 'loading' | 'error';
+ /** Explains the state in plain words, for example "No orders match this week's filters." */
+ message: string;
+ headingLevel?: 'h2' | 'h3';
+}
+
+const {id, title, status = 'empty', message, headingLevel = 'h2', class: className, ...props} = Astro.props;
+if (!id?.trim() || !title?.trim() || !message?.trim()) {
+ throw Error('EmptyStateCardBlock needs a unique id, a nonempty title and a nonempty message.');
+}
+if (!['empty', 'loading', 'error'].includes(status)) throw Error('EmptyStateCardBlock received an unsupported status.');
+if (!['h2', 'h3'].includes(headingLevel)) throw Error('EmptyStateCardBlock received an unsupported heading level.');
+
+const live = status === 'empty' ? undefined : status === 'error' ? 'alert' : 'status';
+---
+
+<Card
+ {...props}
+ id={id}
+ aria-labelledby={`${id}-title`}
+ data-slot="empty-state-card-block"
+ data-status={status}
+ class={cn('dmf-empty-state-card-block', className)}
+>
+ <CardHeader>
+  <CardTitle as={headingLevel} id={`${id}-title`}>{title}</CardTitle>
+ </CardHeader>
+ <CardContent>
+  <div role={live} aria-busy={status === 'loading' ? 'true' : undefined} data-slot="empty-state" class="flex flex-col items-center gap-3 py-6 text-center">
+   {status === 'empty' && <Inbox aria-hidden="true" class="size-8 text-muted-foreground" />}
+   {status === 'loading' && <LoaderCircle aria-hidden="true" class="size-8 text-muted-foreground motion-safe:animate-spin" />}
+   {status === 'error' && <CircleAlert aria-hidden="true" class="size-8 text-destructive" />}
+   <p class="m-0 max-w-prose text-sm text-muted-foreground">{message}</p>
+   {Astro.slots.has('action') && <div data-slot="empty-state-action" class="flex flex-wrap justify-center gap-2"><slot name="action" /></div>}
+  </div>
+ </CardContent>
+ {Astro.slots.has('default') && (
+  <CardFooter>
+   <slot />
+  </CardFooter>
+ )}
+</Card>

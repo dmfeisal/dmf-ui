@@ -11,3 +11,4 @@ export {default as StatRowBlock} from './stat-row.astro';
 export {default as ChartCardBlock} from './chart-card.astro';
 export {default as DataTableCardBlock} from './data-table-card.astro';
 export {default as PageHeaderBlock} from './page-header.astro';
+export {default as EmptyStateCardBlock} from './empty-state-card.astro';
