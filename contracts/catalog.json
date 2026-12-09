@@ -537,6 +537,44 @@
         "platform": "web",
         "verification": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate."
       }
+    },
+    {
+      "slug": "page-header",
+      "title": "PageHeaderBlock",
+      "category": "Business Dashboard",
+      "description": "A page title with an optional description and period label, an actions slot for buttons, and a content slot below the header.",
+      "components": [
+        "Section",
+        "Text"
+      ],
+      "limitations": "Presentation only. The host supplies the title, the period, the actions and any filters placed in the content slot. Actions are placed in the order given, and wrap onto a new line on narrow screens.",
+      "entry": "dmf-ui/blocks",
+      "framework": "Astro",
+      "source": "src/components/dmf-ui/blocks/page-header.astro",
+      "sha256": "eba28ea7e3a9c68e8876821b215b296a7fcd166049b7c1f619b48079916ff57c",
+      "declaration": "interface Props extends Omit<HTMLAttributes<'section'>, 'id' | 'title'> {\n id: string;\n /** Visible and accessible heading for the page, for example \"Orders\". */\n title: string;\n /** Optional line under the heading that says what the page shows. */\n description?: string;\n /** Optional period label, already formatted by the host, for example \"1 to 7 December 2026\". */\n period?: string;\n headingLevel?: 'h1' | 'h2';\n}",
+      "defaults": {
+        "headingLevel": "'h2'"
+      },
+      "slots": [
+        "actions",
+        "default"
+      ],
+      "status": "partial",
+      "acceptance": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate.",
+      "support": {
+        "astro": {
+          "status": "experimental",
+          "entry": "dmf-ui/blocks"
+        },
+        "react": {
+          "status": "not-implemented",
+          "entry": null,
+          "exportName": null
+        },
+        "platform": "web",
+        "verification": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate."
+      }
     }
   ],
   "schemaVersion": 1,
@@ -4980,6 +5018,7 @@
           "tests/browser/dmf-ui-modal-components.mjs",
           "tests/browser/dmf-ui-navigation-patterns.mjs",
           "tests/browser/dmf-ui-nova-docs.mjs",
+          "tests/browser/dmf-ui-page-header.mjs",
           "tests/browser/dmf-ui-parts.mjs",
           "tests/browser/dmf-ui-pilot.mjs",
           "tests/browser/dmf-ui-product-details.mjs",
@@ -15090,6 +15129,7 @@
         "status": "references-only",
         "sources": [
           "tests/block-viewer.test.mjs",
+          "tests/blocks.test.mjs",
           "tests/dmf-ui-browser.test.mjs",
           "tests/m5-documentation.test.mjs",
           "tests/browser/dmf-ui-block-viewer.mjs",
@@ -15099,6 +15139,7 @@
           "tests/browser/dmf-ui-m5.mjs",
           "tests/browser/dmf-ui-modal-components.mjs",
           "tests/browser/dmf-ui-nova-docs.mjs",
+          "tests/browser/dmf-ui-page-header.mjs",
           "tests/browser/dmf-ui-selection.mjs"
         ]
       },
@@ -18245,6 +18286,7 @@
           "tests/browser/dmf-ui-navigation-patterns.mjs",
           "tests/browser/dmf-ui-nova-docs.mjs",
           "tests/browser/dmf-ui-overlays.mjs",
+          "tests/browser/dmf-ui-page-header.mjs",
           "tests/browser/dmf-ui-parts.mjs",
           "tests/browser/dmf-ui-product-details.mjs",
           "tests/browser/dmf-ui-react-consumer.mjs",
@@ -25772,6 +25814,7 @@
           "tests/portfolio.test.mjs",
           "tests/browser/dmf-ui-documentation.mjs",
           "tests/browser/dmf-ui-navigation-patterns.mjs",
+          "tests/browser/dmf-ui-page-header.mjs",
           "tests/browser/dmf-ui-portfolio.mjs",
           "tests/browser/dmf-ui-react-consumer.mjs",
           "tests/browser/dmf-ui-shadcn-parity.mjs"
@@ -30884,6 +30927,7 @@
           "tests/browser/dmf-ui-navigation-patterns.mjs",
           "tests/browser/dmf-ui-nova-docs.mjs",
           "tests/browser/dmf-ui-overlays.mjs",
+          "tests/browser/dmf-ui-page-header.mjs",
           "tests/browser/dmf-ui-parts.mjs",
           "tests/browser/dmf-ui-pilot.mjs",
           "tests/browser/dmf-ui-portfolio.mjs",

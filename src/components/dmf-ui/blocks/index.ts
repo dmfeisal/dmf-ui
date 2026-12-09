@@ -9,3 +9,4 @@ export {default as ResetPasswordBlock} from './reset-password.astro';
 export {default as OTPVerificationBlock} from './otp-verification.astro';
 export {default as StatRowBlock} from './stat-row.astro';
 export {default as ChartCardBlock} from './chart-card.astro';
+export {default as PageHeaderBlock} from './page-header.astro';

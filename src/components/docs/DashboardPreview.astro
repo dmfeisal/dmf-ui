@@ -2,7 +2,8 @@
 import {Card, CardHeader, CardTitle, CardContent} from '../dmf-ui/card';
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from '../dmf-ui/table';
 import {Badge} from '../dmf-ui/badge';
-import {ChartCardBlock, StatRowBlock} from '../dmf-ui/blocks';
+import {ChartCardBlock, PageHeaderBlock, StatRowBlock} from '../dmf-ui/blocks';
+import {Button} from '../dmf-ui/button';
 
 const labels = ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5'];
 const series = [
@@ -17,6 +18,9 @@ const orders = [
 ---
 
 <div class="grid gap-4">
+  <PageHeaderBlock id="dashboard-header" title="Dashboard" description="Orders and returns for your shop." period="1 to 7 December 2026">
+    <Button slot="actions" variant="outline">Export</Button>
+  </PageHeaderBlock>
   <StatRowBlock id="dashboard-stats" title="Key metrics" items={[
     {label:'Orders this week',value:'1,284',change:{value:'+12%',direction:'up',label:'from last week'}},
     {label:'Average order',value:'£38.10',change:{value:'0%',direction:'flat',label:'from last week'}},
