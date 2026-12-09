@@ -3,6 +3,7 @@ import {Card, CardHeader, CardTitle, CardDescription, CardContent} from '../dmf-
 import {Chart} from '../dmf-ui/chart';
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from '../dmf-ui/table';
 import {Badge} from '../dmf-ui/badge';
+import {StatRowBlock} from '../dmf-ui/blocks';
 
 const labels = ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5'];
 const series = [
@@ -17,12 +18,12 @@ const orders = [
 ---
 
 <div class="grid gap-4">
-  <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-    <Card size="sm"><CardHeader><CardDescription>Orders this week</CardDescription><CardTitle>1,284</CardTitle></CardHeader></Card>
-    <Card size="sm"><CardHeader><CardDescription>Average order</CardDescription><CardTitle>£38.10</CardTitle></CardHeader></Card>
-    <Card size="sm"><CardHeader><CardDescription>Returns</CardDescription><CardTitle>26</CardTitle></CardHeader></Card>
-    <Card size="sm"><CardHeader><CardDescription>Open tickets</CardDescription><CardTitle>7</CardTitle></CardHeader></Card>
-  </div>
+  <StatRowBlock id="dashboard-stats" title="Key metrics" items={[
+    {label:'Orders this week',value:'1,284',change:{value:'+12%',direction:'up',label:'from last week'}},
+    {label:'Average order',value:'£38.10',change:{value:'0%',direction:'flat',label:'from last week'}},
+    {label:'Returns',value:'26',change:{value:'-3',direction:'down',label:'from last week'}},
+    {label:'Open tickets',value:'7'}
+  ]} />
   <div class="grid gap-4 lg:grid-cols-[2fr_1fr]">
     <Card>
       <CardHeader><CardTitle>Orders by week</CardTitle><CardDescription>Completed and returned orders, December.</CardDescription></CardHeader>

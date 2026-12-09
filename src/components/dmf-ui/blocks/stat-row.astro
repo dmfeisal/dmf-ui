@@ -1,0 +1,86 @@
+---
+import type {HTMLAttributes} from 'astro/types';
+import {ArrowDown, ArrowUp, Minus} from '@lucide/astro';
+import {Section} from '../section';
+import {Text} from '../text';
+import {cn} from '../utils';
+
+type StatChange = {
+ /** The amount of change as displayed, for example "+12%" or "-3". */
+ value: string;
+ /** Which way the value moved. Read aloud as "Up", "Down" or "No change"; never conveyed by colour alone. */
+ direction: 'up' | 'down' | 'flat';
+ /** Context for the change, for example "from last week". */
+ label?: string;
+};
+
+type Stat = {
+ /** The name of the measure, for example "Orders". Shown above the value. */
+ label: string;
+ /** The current value, already formatted by the host, for example "1,284" or "£38.10". */
+ value: string;
+ change?: StatChange;
+ /** Optional supporting line, for example "Last updated 09:40". */
+ description?: string;
+};
+
+interface Props extends Omit<HTMLAttributes<'section'>, 'id' | 'title'> {
+ id: string;
+ /** Visible and accessible heading for the group, for example "Key metrics". */
+ title: string;
+ headingLevel?: 'h2' | 'h3';
+ items: Stat[];
+ /** Maximum columns at wide widths. Narrower containers and screens use fewer. */
+ columns?: 2 | 3 | 4;
+}
+
+const {id, title, headingLevel = 'h2', items, columns = 4, class: className, ...props} = Astro.props;
+if (!id?.trim() || !title?.trim()) throw Error('StatRowBlock needs a unique id and nonempty title.');
+if (!Array.isArray(items) || items.length === 0) throw Error('StatRowBlock needs at least one item.');
+if (!['h2', 'h3'].includes(headingLevel) || ![2, 3, 4].includes(columns)) {
+ throw Error('StatRowBlock received an unsupported heading level or column count.');
+}
+for (const item of items) {
+ if (!item.label?.trim() || !item.value?.trim()) throw Error('Every StatRowBlock item needs a label and a value.');
+ if (item.change && !['up', 'down', 'flat'].includes(item.change.direction)) {
+  throw Error(`StatRowBlock change for "${item.label}" has an unsupported direction.`);
+ }
+}
+
+const grid = {
+ 2: 'sm:grid-cols-2',
+ 3: 'sm:grid-cols-2 xl:grid-cols-3',
+ 4: 'sm:grid-cols-2 xl:grid-cols-4',
+}[columns];
+const directionText = {up: 'Up', down: 'Down', flat: 'No change'} as const;
+---
+
+<Section
+ {...props}
+ id={id}
+ aria-labelledby={`${id}-title`}
+ data-slot="stat-row-block"
+ class={cn('dmf-stat-row-block gap-4 py-0', className)}
+>
+ <Text as={headingLevel} id={`${id}-title`} size="title" weight="semibold">{title}</Text>
+ <dl class={cn('m-0 grid grid-cols-1 gap-4', grid)} data-slot="stat-row">
+  {items.map(item => (
+   <div data-slot="stat-row-item" class="flex min-w-0 flex-col gap-1 rounded-xl bg-card p-4 text-card-foreground ring-1 ring-foreground/10">
+    <dt class="text-sm text-muted-foreground">{item.label}</dt>
+    <dd class="m-0 text-2xl font-semibold tabular-nums">{item.value}</dd>
+    {item.change && (
+     <dd data-slot="stat-row-change" data-direction={item.change.direction} class="m-0 inline-flex flex-wrap items-center gap-1 text-sm">
+      {item.change.direction === 'up' && <ArrowUp aria-hidden="true" class="size-4 shrink-0" />}
+      {item.change.direction === 'down' && <ArrowDown aria-hidden="true" class="size-4 shrink-0" />}
+      {item.change.direction === 'flat' && <Minus aria-hidden="true" class="size-4 shrink-0" />}
+      <span class="sr-only">{directionText[item.change.direction]}: </span>
+      <span class="font-medium tabular-nums">{item.change.value}</span>
+      {item.change.label && <span class="text-muted-foreground">{item.change.label}</span>}
+     </dd>
+    )}
+    {item.description && <dd class="m-0 text-sm text-muted-foreground">{item.description}</dd>}
+   </div>
+  ))}
+ </dl>
+ <slot />
+</Section>

@@ -8,10 +8,10 @@ export const dashboardComponents: ComponentDoc[] = [
 export const dashboardGuide: Guide = {
  slug: 'dashboard-patterns',
  title: 'Dashboard patterns',
- description: 'Layout, filters, tables and charts for admin views, built from Card, Table, Chart, Calendar and Popover.',
+ description: 'Layout, filters, tables and charts for admin views, built from Stat Row, Card, Table, Chart, Calendar and Popover.',
  sections: [
   {id: 'layout', title: 'Layout', body: [
-   'Stat cards give one figure and its label each. They sit in a grid that has one column on small screens, two on tablets and four on wide screens. Keep the label visible: a number alone does not say what it counts.',
+   'The Stat Row block gives each figure its label, value, and an optional change with a direction. It sits in a grid of one column on small screens, two on tablets and up to four on wide screens. Keep the label visible: a number alone does not say what it counts.',
    'Put the most important chart first. Place the table beside the chart from large screens and below it on narrow ones. Stack everything on small screens, so no view needs horizontal scrolling of the whole page.',
   ]},
   {id: 'filters', title: 'Filters', body: [
@@ -28,11 +28,11 @@ export const dashboardGuide: Guide = {
    'Each card has its own loading state. Use Skeleton inside the card while data loads, and an Empty State when the result is empty, so the layout does not jump when data arrives.',
   ]},
   {id: 'code', title: 'Example', body: [
-   'A stat row above a split chart and table. The chart and the table are both inside cards, and each card wraps its own content.',
-  ], code: `<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-  <Card size="sm"><CardHeader><CardDescription>Orders this week</CardDescription><CardTitle>1,284</CardTitle></CardHeader></Card>
-  <!-- more stat cards -->
-</div>
+   'A Stat Row block above a split chart and table. The chart and the table are both inside cards, and each card wraps its own content.',
+  ], code: `<StatRowBlock id="orders-stats" title="Key metrics" items={[
+  {label: 'Orders this week', value: '1,284', change: {value: '+12%', direction: 'up', label: 'from last week'}},
+  {label: 'Returns', value: '26', change: {value: '-3', direction: 'down', label: 'from last week'}},
+]} />
 
 <div class="grid gap-4 lg:grid-cols-[2fr_1fr]">
   <Card>

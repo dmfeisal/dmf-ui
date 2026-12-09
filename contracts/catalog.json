@@ -459,6 +459,44 @@
         "platform": "web",
         "verification": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate."
       }
+    },
+    {
+      "slug": "stat-row",
+      "title": "StatRowBlock",
+      "category": "Business Dashboard",
+      "description": "A labelled row of key figures, each with its value, an optional direction-coded change and a supporting line.",
+      "components": [
+        "Section",
+        "Text"
+      ],
+      "limitations": "Presentation only. The host formats values and supplies the comparison period, data source, refresh and any drill-down links. Direction is read aloud and shown with an icon, never by colour alone. The default slot takes host content below the figures, such as a source note or link.",
+      "entry": "dmf-ui/blocks",
+      "framework": "Astro",
+      "source": "src/components/dmf-ui/blocks/stat-row.astro",
+      "sha256": "0cbecf02fc67c381297987f0ef91e78435c8648d07c9bd17ebce4cda45c9905f",
+      "declaration": "interface Props extends Omit<HTMLAttributes<'section'>, 'id' | 'title'> {\n id: string;\n /** Visible and accessible heading for the group, for example \"Key metrics\". */\n title: string;\n headingLevel?: 'h2' | 'h3';\n items: Stat[];\n /** Maximum columns at wide widths. Narrower containers and screens use fewer. */\n columns?: 2 | 3 | 4;\n}",
+      "defaults": {
+        "headingLevel": "'h2'",
+        "columns": "4"
+      },
+      "slots": [
+        "default"
+      ],
+      "status": "partial",
+      "acceptance": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate.",
+      "support": {
+        "astro": {
+          "status": "experimental",
+          "entry": "dmf-ui/blocks"
+        },
+        "react": {
+          "status": "not-implemented",
+          "entry": null,
+          "exportName": null
+        },
+        "platform": "web",
+        "verification": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate."
+      }
     }
   ],
   "schemaVersion": 1,
@@ -15480,6 +15518,7 @@
           "tests/browser/dmf-ui-modal-components.mjs",
           "tests/browser/dmf-ui-navigation-patterns.mjs",
           "tests/browser/dmf-ui-selection.mjs",
+          "tests/browser/dmf-ui-stat-row.mjs",
           "tests/browser/dmf-ui-taxonomy.mjs"
         ]
       },
@@ -17302,6 +17341,7 @@
           "tests/browser/dmf-ui-pilot.mjs",
           "tests/browser/dmf-ui-react-consumer.mjs",
           "tests/browser/dmf-ui-select.mjs",
+          "tests/browser/dmf-ui-stat-row.mjs",
           "tests/browser/dmf-ui-submenu.mjs"
         ]
       },
@@ -17904,6 +17944,7 @@
           "tests/browser/dmf-ui-search.mjs",
           "tests/browser/dmf-ui-select.mjs",
           "tests/browser/dmf-ui-selection.mjs",
+          "tests/browser/dmf-ui-stat-row.mjs",
           "tests/browser/dmf-ui-tabs.mjs",
           "tests/browser/preset-action-contrast.mjs"
         ]
@@ -30547,6 +30588,7 @@
           "tests/browser/dmf-ui-selection.mjs",
           "tests/browser/dmf-ui-shadcn-parity.mjs",
           "tests/browser/dmf-ui-sign-in-consumer.mjs",
+          "tests/browser/dmf-ui-stat-row.mjs",
           "tests/browser/dmf-ui-submenu.mjs",
           "tests/browser/dmf-ui-tabs.mjs",
           "tests/browser/dmf-ui-taxonomy.mjs",

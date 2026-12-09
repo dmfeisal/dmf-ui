@@ -7,3 +7,4 @@ export {default as SignUpBlock} from './sign-up.astro';
 export {default as PasswordRecoveryBlock} from './password-recovery.astro';
 export {default as ResetPasswordBlock} from './reset-password.astro';
 export {default as OTPVerificationBlock} from './otp-verification.astro';
+export {default as StatRowBlock} from './stat-row.astro';
