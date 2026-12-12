@@ -1,5 +1,5 @@
 ---
-import {SignInBlock,SearchFiltersBlock,StatRowBlock,ChartCardBlock,DataTableCardBlock,PageHeaderBlock,EmptyStateCardBlock} from 'dmf-ui/blocks';
+import {SignInBlock,SearchFiltersBlock,StatRowBlock,ChartCardBlock,DataTableCardBlock,PageHeaderBlock,EmptyStateCardBlock,SidebarBlock} from 'dmf-ui/blocks';
 import {Button} from 'dmf-ui/button';
 import {Input} from 'dmf-ui/input';
 interface Props {slug:string;}
@@ -21,7 +21,10 @@ const options=[{value:'forms',label:'Forms'},{value:'navigation',label:'Navigati
   <Button slot="actions">New order</Button>
   </PageHeaderBlock>:slug==='empty-state-card'?<EmptyStateCardBlock id="block-empty-state-card" title="Top products" status="empty" message="No products sold this week. Try a longer period.">
   <a slot="action" href="/docs/dashboard-patterns/">Dashboard patterns guide</a>
- </EmptyStateCardBlock>:slug==='chart-card'?<ChartCardBlock id="block-chart-card" title="Orders by week" description="Completed and returned orders, December." chartLabel="Orders by week, completed and returned" labels={['Week 1','Week 2','Week 3','Week 4','Week 5']} series={[{name:'Completed',values:[120,98,143,132,160]},{name:'Returned',values:[4,6,3,8,5]}]}>
+ </EmptyStateCardBlock>:slug==='sidebar-block'?<SidebarBlock id="block-sidebar" label="Dashboard" groups={[
+  {label:'Overview',items:[{label:'Home',href:'/docs/dashboard-patterns/',current:true},{label:'Orders',href:'/docs/dashboard-patterns/',badge:'12'}]},
+  {label:'Shop',items:[{label:'Products',href:'/docs/dashboard-patterns/'},{label:'Reports',href:'/docs/dashboard-patterns/',disabled:true}]}
+]} />:slug==='chart-card'?<ChartCardBlock id="block-chart-card" title="Orders by week" description="Completed and returned orders, December." chartLabel="Orders by week, completed and returned" labels={['Week 1','Week 2','Week 3','Week 4','Week 5']} series={[{name:'Completed',values:[120,98,143,132,160]},{name:'Returned',values:[4,6,3,8,5]}]}>
   <a href="/docs/dashboard-patterns/">Dashboard patterns guide</a>
  </ChartCardBlock>:slug==='sign-in'?<>
   <SignInBlock id="block-sign-in" action="/blocks/sign-in/" submitDisabled data-block-demo>
