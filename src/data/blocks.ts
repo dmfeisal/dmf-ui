@@ -46,4 +46,10 @@ import { Button } from 'dmf-ui/button';
 <EmptyStateCardBlock id="top-products" title="Top products" status="empty" message="No products sold this week.">
   <a slot="action" href="/reports/products">Open the product report</a>
 </EmptyStateCardBlock>`},
+ {slug:'sidebar-block',title:'SidebarBlock',category:'Business Dashboard',description:'A labelled navigation panel for a dashboard, with grouped links, one current page and optional counts.',components:['Badge'],limitations:'Presentation only. The host supplies the links and marks the current page; it does not route or track navigation. Only one item may be current. Disabled items are not links. The block is in flow, so it does not fix itself to the viewport. It is not the app-shell Sidebar, which is fixed.',usage:`import { SidebarBlock } from 'dmf-ui/blocks';
+
+<SidebarBlock id="dashboard-nav" label="Dashboard" groups={[
+  { label: 'Overview', items: [{ label: 'Home', href: '/dashboard/', current: true }, { label: 'Orders', href: '/dashboard/orders/', badge: '12' }] },
+  { label: 'Shop', items: [{ label: 'Products', href: '/dashboard/products/' }, { label: 'Reports', href: '/dashboard/reports/', disabled: true }] }
+]} />`},
 ];

@@ -652,6 +652,40 @@
         "platform": "web",
         "verification": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate."
       }
+    },
+    {
+      "slug": "sidebar-block",
+      "title": "SidebarBlock",
+      "category": "Business Dashboard",
+      "description": "A labelled navigation panel for a dashboard, with grouped links, one current page and optional counts.",
+      "components": [
+        "Badge"
+      ],
+      "limitations": "Presentation only. The host supplies the links and marks the current page; it does not route or track navigation. Only one item may be current. Disabled items are not links. The block is in flow, so it does not fix itself to the viewport. It is not the app-shell Sidebar, which is fixed.",
+      "entry": "dmf-ui/blocks",
+      "framework": "Astro",
+      "source": "src/components/dmf-ui/blocks/sidebar-block.astro",
+      "sha256": "b341648470feaaa1085a77c6a800c7d748d329e8e3229a83c128926078e871f1",
+      "declaration": "interface Props extends Omit<HTMLAttributes<'nav'>, 'id'> {\n id: string;\n /** Accessible name for the navigation, for example \"Dashboard\". */\n label: string;\n groups: SidebarBlockGroup[];\n}",
+      "defaults": {},
+      "slots": [
+        "default"
+      ],
+      "status": "partial",
+      "acceptance": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate.",
+      "support": {
+        "astro": {
+          "status": "experimental",
+          "entry": "dmf-ui/blocks"
+        },
+        "react": {
+          "status": "not-implemented",
+          "entry": null,
+          "exportName": null
+        },
+        "platform": "web",
+        "verification": "Native behavior and scoped browser evidence; cross-browser, real device and spoken AT remain separate."
+      }
     }
   ],
   "schemaVersion": 1,
@@ -4340,7 +4374,8 @@
           "tests/browser/dmf-ui-content-docs.mjs",
           "tests/browser/dmf-ui-content.mjs",
           "tests/browser/dmf-ui-data-table-card.mjs",
-          "tests/browser/dmf-ui-react-consumer.mjs"
+          "tests/browser/dmf-ui-react-consumer.mjs",
+          "tests/browser/dmf-ui-sidebar-block.mjs"
         ]
       },
       "status": "partial",
@@ -18106,6 +18141,7 @@
           "tests/browser/dmf-ui-pilot.mjs",
           "tests/browser/dmf-ui-react-consumer.mjs",
           "tests/browser/dmf-ui-select.mjs",
+          "tests/browser/dmf-ui-sidebar-block.mjs",
           "tests/browser/dmf-ui-stat-row.mjs",
           "tests/browser/dmf-ui-submenu.mjs"
         ]
@@ -18713,6 +18749,7 @@
           "tests/browser/dmf-ui-search.mjs",
           "tests/browser/dmf-ui-select.mjs",
           "tests/browser/dmf-ui-selection.mjs",
+          "tests/browser/dmf-ui-sidebar-block.mjs",
           "tests/browser/dmf-ui-stat-row.mjs",
           "tests/browser/dmf-ui-tabs.mjs",
           "tests/browser/preset-action-contrast.mjs"
@@ -28523,6 +28560,7 @@
           "tests/browser/dmf-ui-navigation-parts.mjs",
           "tests/browser/dmf-ui-navigation-patterns.mjs",
           "tests/browser/dmf-ui-search.mjs",
+          "tests/browser/dmf-ui-sidebar-block.mjs",
           "tests/browser/dmf-ui-taxonomy.mjs"
         ]
       },
@@ -31365,6 +31403,7 @@
           "tests/browser/dmf-ui-selection-contract.mjs",
           "tests/browser/dmf-ui-selection.mjs",
           "tests/browser/dmf-ui-shadcn-parity.mjs",
+          "tests/browser/dmf-ui-sidebar-block.mjs",
           "tests/browser/dmf-ui-sign-in-consumer.mjs",
           "tests/browser/dmf-ui-stat-row.mjs",
           "tests/browser/dmf-ui-submenu.mjs",

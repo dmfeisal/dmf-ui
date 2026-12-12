@@ -1,0 +1,72 @@
+---
+import type {HTMLAttributes} from 'astro/types';
+import {cn} from '../utils';
+
+interface SidebarBlockItem {
+ label: string;
+ href: string;
+ /** The page the user is on. Only one item may be current. */
+ current?: boolean;
+ /** Count or short status shown after the label, for example "12". */
+ badge?: string;
+ disabled?: boolean;
+}
+
+interface SidebarBlockGroup {
+ label: string;
+ items: SidebarBlockItem[];
+}
+
+interface Props extends Omit<HTMLAttributes<'nav'>, 'id'> {
+ id: string;
+ /** Accessible name for the navigation, for example "Dashboard". */
+ label: string;
+ groups: SidebarBlockGroup[];
+}
+
+const {id, label, groups, class: className, ...props} = Astro.props;
+if (!id?.trim() || !label?.trim()) throw Error('SidebarBlock needs a unique id and a nonempty label.');
+if (!Array.isArray(groups) || groups.length === 0) throw Error('SidebarBlock needs at least one group.');
+const currents = groups.flatMap(group => group.items).filter(item => item.current);
+if (currents.length > 1) throw Error('SidebarBlock allows only one current item.');
+for (const group of groups) {
+ if (!group.label?.trim() || group.items.length === 0) throw Error('SidebarBlock groups need a label and at least one item.');
+}
+const itemClass = 'flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm text-sidebar-foreground outline-none hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-ring data-[current=true]:bg-sidebar-accent data-[current=true]:font-medium data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50';
+---
+
+<nav
+ {...props}
+ id={id}
+ aria-label={label}
+ data-slot="sidebar-block"
+ class={cn('dmf-sidebar-block flex w-full flex-col gap-4 bg-sidebar p-3 text-sidebar-foreground', className)}
+>
+ {groups.map((group, groupIndex) => (
+  <div data-slot="sidebar-block-group" class="flex flex-col gap-1">
+   <p id={`${id}-group-${groupIndex}`} data-slot="sidebar-block-group-label" class="px-2 text-xs font-medium text-sidebar-foreground/70">{group.label}</p>
+   <ul aria-labelledby={`${id}-group-${groupIndex}`} class="m-0 flex list-none flex-col gap-0.5 p-0">
+    {group.items.map(item => (
+     <li>
+      {item.disabled ? (
+       <span class={itemClass} data-current={item.current ? 'true' : undefined} data-disabled="true" aria-disabled="true" data-slot="sidebar-block-item">
+        <span>{item.label}</span>
+        {item.badge && <span data-slot="sidebar-block-badge" class="text-xs text-sidebar-foreground/70">{item.badge}</span>}
+       </span>
+      ) : (
+       <a href={item.href} class={itemClass} data-current={item.current ? 'true' : undefined} aria-current={item.current ? 'page' : undefined} data-slot="sidebar-block-item">
+        <span>{item.label}</span>
+        {item.badge && <span data-slot="sidebar-block-badge" class="text-xs text-sidebar-foreground/70">{item.badge}</span>}
+       </a>
+      )}
+     </li>
+    ))}
+   </ul>
+  </div>
+ ))}
+ {Astro.slots.has('default') && (
+  <div data-slot="sidebar-block-footer" class="border-t border-sidebar-border pt-3">
+   <slot />
+  </div>
+ )}
+</nav>
